@@ -5,7 +5,6 @@ import {ArrowUpRight,ArrowRight,ArrowLeft,ChevronDown,ChevronRight,Globe,Link2,G
 import '@fontsource-variable/inter/wght.css'
 import './style.css'
 import Sculpture from './Sculpture'
-import examples from './examples.json'
 import register from './register.json'
 import rules from './rules.json'
 const areas=['SEO','AEO','GEO'],names={SEO:'Search engine optimization',AEO:'Answer engine optimization',GEO:'Generative engine optimization'}
@@ -81,7 +80,7 @@ function SearchBox({value,change,label}){
 }
 function HistoryView({list,open,action}){
  const [q,set]=state(''),[filter,choose]=state('all')
- return <section className="page"><h1>Audit history</h1><p className="sub">Reports are kept in this browser. Example audits come from saved site and repository checks.</p>
+ return <section className="page"><h1>Audit history</h1><p className="sub">Reports are private to this browser and stored locally.</p>
  <div className="tools"><SearchBox value={q} change={set} label="Search projects"/><select value={filter} onChange={e=>choose(e.target.value)}><option value="all">All sources</option><option value="live">Live URL</option><option value="github">GitHub</option></select></div>
  <ResultsList list={list.filter(r=>title(r).toLowerCase().includes(q.toLowerCase())&&(filter==='all'||r.mode===filter))} open={open} action={action} history/></section>
 }
@@ -139,7 +138,7 @@ function App(){
  const [history,save]=stored('history',[]),[hidden,hide]=stored('hidden',[]),[report,setReport]=state(null)
  const [busy,status]=state(null),[err,error]=state(''),[filter,settings]=state(false),[warning,warn]=state('')
  const controller=ref(null),field=ref(),config=ref()
- const list=[...history,...examples.filter(e=>!hidden.includes(e.id))]
+ const list=history
  effect(()=>{document.documentElement.dataset.mode=dark?'dark':'light'},[dark])
  effect(()=>{
   const outside=e=>{if(!config.current?.contains(e.target))settings(false)}
@@ -231,7 +230,7 @@ function App(){
  </form></div></div></section>
  <section className="wrap recent"><div className="section-title"><h2>Recent audits</h2><button disabled={!!busy} onClick={()=>navigate('History')}>View all <ArrowRight/></button></div>
  <ResultsList list={list.slice(0,3)} open={open} action={action}/>
- <p className="caption">{list.slice(0,3).some(x=>x.sample)?'Includes saved example audits. ':''}History stays in this browser.</p>
+ <p className="caption">History stays in this browser.</p>
  </section>
  </m.div>}
  </AnimatePresence>
