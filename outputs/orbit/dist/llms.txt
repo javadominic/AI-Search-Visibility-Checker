@@ -1,0 +1,24 @@
+# AI Search Visibility Checker | Arviq
+
+> Free SEO, AEO, and GEO audit tool by Arviq Digital Solution. Inspects live websites and public GitHub repositories across 22 automated signals for search engines and AI answer engines.
+
+## Overview
+
+AI Search Visibility Checker evaluates how well a site is structured for traditional search engines (SEO), answer engines (AEO), and generative AI search platforms (GEO) such as ChatGPT, Perplexity, Claude, and Google AI Overviews.
+
+## Capabilities
+
+- **Live URL Audits**: Crawls up to 40 public HTML pages, checking initial HTML, metadata, response timings, `robots.txt` policies, and XML sitemaps.
+- **GitHub Repository Audits**: Reads public source files directly via the GitHub API without executing repository code.
+- **22 Automated Checks**:
+  - **SEO (10 checks)**: Unique titles, meta descriptions, canonicals, `lang`, mobile viewport zoom, indexing controls, image `alt` text, internal links, distinct titles, and sitemap discovery.
+  - **AEO (6 checks)**: Main H1 heading, readable initial-HTML body text, H2/H3 section structure, direct question/summary answers, snippet eligibility, and scannable tables/lists.
+  - **GEO (6 checks)**: JSON-LD/Microdata/RDFa structured data, identifiable publisher/author, external supporting sources, explicit dates, Open Graph sharing metadata, and AI search bot access (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`).
+- **Privacy**: Audit reports and history stay in the user's browser (`localStorage`).
+- **IDE Skill**: Includes a downloadable `search-visibility.zip` skill for deeper local source, Lighthouse, and browser-rendered audits.
+
+## Links
+
+- [AI Search Visibility Checker | Arviq](https://aisearchvisibilitychecker.arviqdigitalsolution.live): Live audit tool.
+- [Arviq Digital Solution](https://www.arviqdigitalsolution.live): Parent company and digital agency.
+- [Download IDE Skill](https://aisearchvisibilitychecker.arviqdigitalsolution.live/search-visibility.zip): Local agent skill for Codex, Claude Code, GitHub Copilot, and Cursor.
