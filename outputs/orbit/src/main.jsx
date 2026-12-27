@@ -119,7 +119,21 @@ function Report({report:r,action,back,previous}){
  {!filtered.length&&tab!=='Inventory'&&<div className="empty">No {tab.toLowerCase()} for this selection.</div>}
  </div></section>
 }
+function IntroLoader({done}){
+ effect(()=>{const t=setTimeout(done,1500);return()=>clearTimeout(t)},[])
+ return <m.div className="intro-loader" aria-hidden="true" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0,scale:1.06}} transition={{duration:.45,ease:[.22,1,.36,1]}}>
+  <div className="intro-stack">
+   <m.svg className="intro-mark" viewBox="0 0 40 40" initial={{rotate:-35,scale:.86,opacity:0}} animate={{rotate:0,scale:1,opacity:1}} transition={{duration:.75,ease:[.22,1,.36,1]}}>
+    <g fill="none" stroke="#ff5c28" strokeWidth="3.4" strokeLinecap="round" transform="rotate(-42 20 20)">
+     {[17.7,14,9].map((ry,i)=><m.ellipse key={ry} cx="20" cy="20" rx="18" ry={ry} initial={{pathLength:0,opacity:.25}} animate={{pathLength:1,opacity:1}} transition={{duration:.55,delay:.1+i*.14,ease:[.22,1,.36,1]}}/>)}
+    </g>
+   </m.svg>
+   <m.div className="intro-title" initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} transition={{duration:.45,delay:.38,ease:[.22,1,.36,1]}}>AI Search Visibility Checker <span className="brand-sub">| Arviq</span></m.div>
+  </div>
+ </m.div>
+}
 function App(){
+ const [intro,setIntro]=state(()=>!matchMedia('(prefers-reduced-motion: reduce)').matches)
  const [page,go]=state('New audit'),[modal,show]=state(''),[pending,prompt]=state(),[dark,toggle]=stored('dark',false)
  const [mode,switchMode]=state('live'),[values,edit]=state({live:'',github:''}),[limit,setLimit]=state(10),[groups,setGroups]=state(areas)
  const [history,save]=stored('history',[]),[hidden,hide]=stored('hidden',[]),[report,setReport]=state(null)
@@ -176,6 +190,7 @@ function App(){
  }
  const active=report?'History':page
  return <MotionConfig reducedMotion="user">
+ <AnimatePresence>{intro&&<IntroLoader done={()=>setIntro(false)}/>}</AnimatePresence>
  <div className="app">
  <header><div className="wrap bar">
  <button className="brand" onClick={()=>navigate('New audit')}><img src="/mark.svg" alt=""/><span>AI Search Visibility Checker <small className="brand-sub">| Arviq</small></span></button>

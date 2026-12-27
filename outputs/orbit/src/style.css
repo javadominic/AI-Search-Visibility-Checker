@@ -4,6 +4,10 @@
 body{background:var(--bg);color:var(--ink);font-size:14px;margin:0}
 .app{min-height:100vh;display:flex;flex-direction:column}
 main{flex:1}
+.intro-loader{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:24px;pointer-events:none}
+.intro-stack{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.intro-mark{width:74px;height:74px;overflow:visible}
+.intro-title{font-size:20px;font-weight:700;letter-spacing:-.035em;color:var(--ink)}
 button,input,select,a{font:inherit;color:inherit}
 button,.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:none;border:none;padding:0;font-weight:550;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,box-shadow .2s,border .2s,transform .18s;text-decoration:none;letter-spacing:-.018em}
 button:active,.button:active{transform:scale(.975)}
