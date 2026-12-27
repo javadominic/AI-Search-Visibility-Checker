@@ -1,0 +1,824 @@
+{
+  "version": 2,
+  "started": "2026-12-27T06:14:25.490Z",
+  "options": {
+    "target": "https://gdgnoida.com/events/data-and-ai-nexus-8-0",
+    "origin": "https://gdgnoida.com",
+    "production": "https://gdgnoida.com",
+    "preview": false,
+    "field": true,
+    "pages": 1,
+    "render": 0,
+    "perf": 1,
+    "runs": 3,
+    "delay": 600,
+    "seeds": []
+  },
+  "pages": [
+    {
+      "url": "https://gdgnoida.com/events/data-and-ai-nexus-8-0",
+      "path": "/events/data-and-ai-nexus-8-0",
+      "hops": [],
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "link": "</assets/noida_long_logo0.svg>; rel=preload; as=\"image\"",
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "content-encoding": "br",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "age": "0"
+      },
+      "final": "https://gdgnoida.com/events/data-and-ai-nexus-8-0",
+      "headersMs": 463,
+      "bytes": 52932,
+      "access": {
+        "Googlebot": {
+          "allowed": true,
+          "line": -1
+        },
+        "Bingbot": {
+          "allowed": true,
+          "line": -1
+        },
+        "OAI-SearchBot": {
+          "allowed": true,
+          "line": -1
+        },
+        "Claude-SearchBot": {
+          "allowed": true,
+          "line": -1
+        },
+        "PerplexityBot": {
+          "allowed": true,
+          "line": -1
+        },
+        "GPTBot": {
+          "allowed": true,
+          "line": -1
+        },
+        "ClaudeBot": {
+          "allowed": true,
+          "line": -1
+        },
+        "Google-Extended": {
+          "allowed": true,
+          "line": -1
+        }
+      },
+      "listed": false,
+      "raw": {
+        "titles": [
+          "GDG Noida"
+        ],
+        "descriptions": [
+          "GDG Noida is a community of developers who are passionate about technology and innovation."
+        ],
+        "lang": "en",
+        "viewport": [
+          "width=device-width, initial-scale=1"
+        ],
+        "h1": [
+          "Data and AI Nexus 8.0"
+        ],
+        "canonicals": [],
+        "alternates": [],
+        "robots": [],
+        "googlebot": [],
+        "snippetExclusions": 0,
+        "openGraph": {
+          "title": [
+            "GDG Noida",
+            "GDG Noida"
+          ],
+          "url": [
+            "https://gdgnoida.com",
+            "https://gdgnoida.com"
+          ],
+          "image": [
+            "https://iili.io/fdmbmil.png",
+            "https://iili.io/fdmbmil.png"
+          ],
+          "card": [
+            "summary_large_image"
+          ]
+        },
+        "links": [
+          "https://gdgnoida.com/events/data-and-ai-nexus-8-0",
+          "https://gdgnoida.com/events",
+          "https://gdgnoida.com/teams",
+          "https://gdgnoida.com/events?year=2026",
+          "https://maps.app.goo.gl/9gvz9xuLaVJ6MBfNA",
+          "https://www.commudle.com/communities/gdg-noida",
+          "https://instagram.com/gdg_noida",
+          "https://twitter.com/gdg-noida",
+          "https://linkedin.com/company/noidagdg",
+          "https://youtube.com/@gdg_noida",
+          "https://gdgnoida.com/",
+          "https://gdgnoida.com/community-guidelines"
+        ],
+        "unnamed": 0,
+        "images": 3,
+        "missingAlt": 0,
+        "altExamples": [],
+        "noSize": 1,
+        "types": [],
+        "entities": [],
+        "malformed": [],
+        "issues": [],
+        "ldSignals": [],
+        "microdata": 0,
+        "rdfa": 0,
+        "questions": [],
+        "headings": [
+          "Data and AI Nexus 8.0",
+          "Event overview",
+          "About this event",
+          "Agenda",
+          "Registrations",
+          "Registrations",
+          "Opening Keynote",
+          "Opening Keynote",
+          "Building Autonomous AI Agents with ADK",
+          "Building Autonomous AI Agents with ADK",
+          "Activity",
+          "Activity",
+          "Scaling Open Models for your workload from zero to one",
+          "Scaling Open Models for your workload from zero to one",
+          "Illusion of Control: Psychology of Humans & AI Agents",
+          "Illusion of Control: Psychology of Humans & AI Agents",
+          "Lunch",
+          "Lunch",
+          "Networking",
+          "Networking",
+          "Open Source Discussion",
+          "Open Source Discussion",
+          "AI Hallucinations & the Future of Trust",
+          "AI Hallucinations & the Future of Trust",
+          "Secure AI: The Essence of Confidential Computing",
+          "Secure AI: The Essence of Confidential Computing",
+          "Building JARVIS: Real-Time 3D WebGL Telemetry with Custom Local AI Brains",
+          "Building JARVIS: Real-Time 3D WebGL Telemetry with Custom Local AI Brains",
+          "Closing Keynote",
+          "Closing Keynote",
+          "About",
+          "Resources"
+        ],
+        "chars": 1996,
+        "opening": "Back to all events2026upcomingData and AI Nexus 8.0WhenDecember 19, 2026WherePaytm Office, NoidaOpen mapEvent overviewSpeakersN/AAttendeesN/ARegisteredN/AAbout this eventWe’re bringing you a hands-on workshop and a full day of practical AI building at Data & AI Nexus 8.0 🚀AgendaAgenda10:00 - 10:30Registrations10:00 - 10:30Registrations10:30 - 11:00Opening Keynote10:30 - 11:00Opening Keynote11:00 - 12:00Building Autonomous AI Agents with ADKYatin BatraSoftware Engineer II11:0",
+        "hash": "eb3fe20cab57955592321ab9a5a7833db21a5b7a322311df6cc359e5bd5f06db",
+        "tables": 0,
+        "lists": 0,
+        "sources": [
+          "https://maps.app.goo.gl/9gvz9xuLaVJ6MBfNA"
+        ],
+        "authors": [],
+        "dates": [],
+        "refresh": []
+      },
+      "evidence": "1",
+      "links": [
+        "https://gdgnoida.com/events/data-and-ai-nexus-8-0",
+        "https://gdgnoida.com/events",
+        "https://gdgnoida.com/teams",
+        "https://gdgnoida.com/events?year=2026",
+        "https://gdgnoida.com/",
+        "https://gdgnoida.com/community-guidelines"
+      ],
+      "performance": {
+        "mobile": {
+          "lab": {
+            "samples": [
+              {
+                "file": "work/noida-event/evidence/1-lh-mobile-1.json",
+                "version": "13.9.1",
+                "final": "https://gdgnoida.com/events/data-and-ai-nexus-8-0",
+                "warnings": [],
+                "diagnostics": [
+                  [
+                    "first-contentful-paint",
+                    "2.9 s",
+                    null
+                  ],
+                  [
+                    "largest-contentful-paint",
+                    "3.9 s",
+                    null
+                  ],
+                  [
+                    "speed-index",
+                    "10.4 s",
+                    null
+                  ],
+                  [
+                    "total-blocking-time",
+                    "10,760 ms",
+                    null
+                  ],
+                  [
+                    "max-potential-fid",
+                    "9,950 ms",
+                    null
+                  ],
+                  [
+                    "errors-in-console",
+                    null,
+                    null
+                  ],
+                  [
+                    "interactive",
+                    "14.1 s",
+                    null
+                  ],
+                  [
+                    "mainthread-work-breakdown",
+                    "13.7 s",
+                    {
+                      "TBT": 10750
+                    }
+                  ],
+                  [
+                    "heading-order",
+                    null,
+                    null
+                  ],
+                  [
+                    "unused-javascript",
+                    "Est savings of 72 KiB",
+                    {
+                      "FCP": 0,
+                      "LCP": 0
+                    }
+                  ],
+                  [
+                    "lcp-breakdown-insight",
+                    null,
+                    {
+                      "LCP": 0
+                    }
+                  ],
+                  [
+                    "lcp-discovery-insight",
+                    null,
+                    {
+                      "LCP": 0
+                    }
+                  ],
+                  [
+                    "legacy-javascript-insight",
+                    "Est savings of 14 KiB",
+                    {
+                      "FCP": 0,
+                      "LCP": 0
+                    }
+                  ],
+                  [
+                    "network-dependency-tree-insight",
+                    null,
+                    {
+                      "LCP": 0
+                    }
+                  ],
+                  [
+                    "render-blocking-insight",
+                    "Est savings of 20 ms",
+                    {
+                      "FCP": 0,
+                      "LCP": 0
+                    }
+                  ]
+                ],
+                "LCPms": 3892.0035,
+                "CLS": 0,
+                "TBTms": 10759.5,
+                "FCPms": 2920.548,
+                "bytes": 530296
+              },
+              {
+                "file": "work/noida-event/evidence/1-lh-mobile-2.json",
+                "version": "13.9.1",
+                "final": "https://gdgnoida.com/events/data-and-ai-nexus-8-0",
+                "warnings": [],
+                "diagnostics": [
+                  [
+                    "speed-index",
+                    "3.7 s",
+                    null
+                  ],
+                  [
+                    "total-blocking-time",
+                    "1,270 ms",
+                    null
+                  ],
+                  [
+                    "max-potential-fid",
+                    "1,380 ms",
+                    null
+                  ],
+                  [
+                    "errors-in-console",
+                    null,
+                    null
+                  ],
+                  [
+                    "mainthread-work-breakdown",
+                    "2.8 s",
+                    {
+                      "TBT": 1250
+                    }
+                  ],
+                  [
+                    "heading-order",
+                    null,
+                    null
+                  ],
+                  [
+                    "unused-javascript",
+                    "Est savings of 72 KiB",
+                    {
+                      "FCP": 0,
+                      "LCP": 0
+                    }
+                  ],
+                  [
+                    "lcp-discovery-insight",
+                    null,
+                    {
+                      "LCP": 0
+                    }
+                  ],
+                  [
+                    "legacy-javascript-insight",
+                    "Est savings of 14 KiB",
+                    {
+                      "FCP": 0,
+                      "LCP": 0
+                    }
+                  ],
+                  [
+                    "network-dependency-tree-insight",
+                    null,
+                    {
+                      "LCP": 0
+                    }
+                  ],
+                  [
+                    "render-blocking-insight",
+                    "Est savings of 110 ms",
+                    {
+                      "FCP": 100,
+                      "LCP": 0
+                    }
+                  ]
+                ],
+                "LCPms": 1813.2920000000001,
+                "CLS": 0,
+                "TBTms": 1273.0479999999995,
+                "FCPms": 1321.3880000000001,
+                "bytes": 530348
+              },
+              {
+                "file": "work/noida-event/evidence/1-lh-mobile-3.json",
+                "version": "13.9.1",
+                "final": "https://gdgnoida.com/events/data-and-ai-nexus-8-0",
+                "warnings": [],
+                "diagnostics": [
+                  [
+                    "max-potential-fid",
+                    "130 ms",
+                    null
+                  ],
+                  [
+                    "errors-in-console",
+                    null,
+                    null
+                  ],
+                  [
+                    "heading-order",
+                    null,
+                    null
+                  ],
+                  [
+                    "unused-javascript",
+                    "Est savings of 72 KiB",
+                    {
+                      "FCP": 0,
+                      "LCP": 0
+                    }
+                  ],
+                  [
+                    "lcp-discovery-insight",
+                    null,
+                    {
+                      "LCP": 0
+                    }
+                  ],
+                  [
+                    "legacy-javascript-insight",
+                    "Est savings of 14 KiB",
+                    {
+                      "FCP": 0,
+                      "LCP": 0
+                    }
+                  ],
+                  [
+                    "network-dependency-tree-insight",
+                    null,
+                    {
+                      "LCP": 0
+                    }
+                  ],
+                  [
+                    "render-blocking-insight",
+                    "Est savings of 190 ms",
+                    {
+                      "FCP": 200,
+                      "LCP": 0
+                    }
+                  ]
+                ],
+                "LCPms": 1640.5824999999998,
+                "CLS": 0,
+                "TBTms": 40.5,
+                "FCPms": 1290.4299999999998,
+                "bytes": 530345
+              }
+            ],
+            "median": {
+              "LCPms": 1813.2920000000001,
+              "CLS": 0,
+              "TBTms": 1273.0479999999995,
+              "FCPms": 1321.3880000000001,
+              "bytes": 530345
+            },
+            "range": {
+              "LCPms": [
+                1640.5824999999998,
+                3892.0035
+              ],
+              "CLS": [
+                0,
+                0
+              ],
+              "TBTms": [
+                40.5,
+                10759.5
+              ],
+              "FCPms": [
+                1290.4299999999998,
+                2920.548
+              ],
+              "bytes": [
+                530296,
+                530348
+              ]
+            },
+            "errors": []
+          },
+          "field": {
+            "unavailable": "No CRUX_API_KEY"
+          }
+        },
+        "desktop": {
+          "lab": {
+            "samples": [
+              {
+                "file": "work/noida-event/evidence/1-lh-desktop-1.json",
+                "version": "13.9.1",
+                "final": "https://gdgnoida.com/events/data-and-ai-nexus-8-0",
+                "warnings": [],
+                "diagnostics": [
+                  [
+                    "errors-in-console",
+                    null,
+                    null
+                  ],
+                  [
+                    "heading-order",
+                    null,
+                    null
+                  ],
+                  [
+                    "unused-javascript",
+                    "Est savings of 72 KiB",
+                    {
+                      "FCP": 0,
+                      "LCP": 0
+                    }
+                  ],
+                  [
+                    "image-delivery-insight",
+                    "Est savings of 42 KiB",
+                    {
+                      "FCP": 0,
+                      "LCP": 100
+                    }
+                  ],
+                  [
+                    "lcp-discovery-insight",
+                    null,
+                    {
+                      "LCP": 0
+                    }
+                  ],
+                  [
+                    "legacy-javascript-insight",
+                    "Est savings of 14 KiB",
+                    {
+                      "FCP": 0,
+                      "LCP": 0
+                    }
+                  ],
+                  [
+                    "network-dependency-tree-insight",
+                    null,
+                    {
+                      "LCP": 0
+                    }
+                  ],
+                  [
+                    "render-blocking-insight",
+                    "Est savings of 80 ms",
+                    {
+                      "FCP": 100,
+                      "LCP": 0
+                    }
+                  ]
+                ],
+                "LCPms": 1003.9689999999998,
+                "CLS": 0,
+                "TBTms": 0,
+                "FCPms": 589.982,
+                "bytes": 596384
+              },
+              {
+                "file": "work/noida-event/evidence/1-lh-desktop-2.json",
+                "version": "13.9.1",
+                "final": "https://gdgnoida.com/events/data-and-ai-nexus-8-0",
+                "warnings": [],
+                "diagnostics": [
+                  [
+                    "errors-in-console",
+                    null,
+                    null
+                  ],
+                  [
+                    "heading-order",
+                    null,
+                    null
+                  ],
+                  [
+                    "unused-javascript",
+                    "Est savings of 72 KiB",
+                    {
+                      "FCP": 0,
+                      "LCP": 0
+                    }
+                  ],
+                  [
+                    "image-delivery-insight",
+                    "Est savings of 42 KiB",
+                    {
+                      "FCP": 0,
+                      "LCP": 100
+                    }
+                  ],
+                  [
+                    "lcp-discovery-insight",
+                    null,
+                    {
+                      "LCP": 0
+                    }
+                  ],
+                  [
+                    "legacy-javascript-insight",
+                    "Est savings of 14 KiB",
+                    {
+                      "FCP": 0,
+                      "LCP": 0
+                    }
+                  ],
+                  [
+                    "network-dependency-tree-insight",
+                    null,
+                    {
+                      "LCP": 0
+                    }
+                  ],
+                  [
+                    "render-blocking-insight",
+                    "Est savings of 70 ms",
+                    {
+                      "FCP": 50,
+                      "LCP": 0
+                    }
+                  ]
+                ],
+                "LCPms": 1069.9700000000003,
+                "CLS": 0,
+                "TBTms": 0,
+                "FCPms": 642.5540000000001,
+                "bytes": 596384
+              },
+              {
+                "file": "work/noida-event/evidence/1-lh-desktop-3.json",
+                "version": "13.9.1",
+                "final": "https://gdgnoida.com/events/data-and-ai-nexus-8-0",
+                "warnings": [],
+                "diagnostics": [
+                  [
+                    "speed-index",
+                    "1.6 s",
+                    null
+                  ],
+                  [
+                    "total-blocking-time",
+                    "310 ms",
+                    null
+                  ],
+                  [
+                    "max-potential-fid",
+                    "420 ms",
+                    null
+                  ],
+                  [
+                    "errors-in-console",
+                    null,
+                    null
+                  ],
+                  [
+                    "heading-order",
+                    null,
+                    null
+                  ],
+                  [
+                    "unused-javascript",
+                    "Est savings of 72 KiB",
+                    {
+                      "FCP": 0,
+                      "LCP": 0
+                    }
+                  ],
+                  [
+                    "image-delivery-insight",
+                    "Est savings of 42 KiB",
+                    {
+                      "FCP": 0,
+                      "LCP": 100
+                    }
+                  ],
+                  [
+                    "lcp-discovery-insight",
+                    null,
+                    {
+                      "LCP": 0
+                    }
+                  ],
+                  [
+                    "legacy-javascript-insight",
+                    "Est savings of 14 KiB",
+                    {
+                      "FCP": 0,
+                      "LCP": 0
+                    }
+                  ],
+                  [
+                    "network-dependency-tree-insight",
+                    null,
+                    {
+                      "LCP": 0
+                    }
+                  ],
+                  [
+                    "render-blocking-insight",
+                    "Est savings of 80 ms",
+                    {
+                      "FCP": 100,
+                      "LCP": 0
+                    }
+                  ]
+                ],
+                "LCPms": 1175.4130000000002,
+                "CLS": 0,
+                "TBTms": 308.5279999999999,
+                "FCPms": 693.5250000000001,
+                "bytes": 596409
+              }
+            ],
+            "median": {
+              "LCPms": 1069.9700000000003,
+              "CLS": 0,
+              "TBTms": 0,
+              "FCPms": 642.5540000000001,
+              "bytes": 596384
+            },
+            "range": {
+              "LCPms": [
+                1003.9689999999998,
+                1175.4130000000002
+              ],
+              "CLS": [
+                0,
+                0
+              ],
+              "TBTms": [
+                0,
+                308.5279999999999
+              ],
+              "FCPms": [
+                589.982,
+                693.5250000000001
+              ],
+              "bytes": [
+                596384,
+                596409
+              ]
+            },
+            "errors": []
+          },
+          "field": {
+            "unavailable": "No CRUX_API_KEY"
+          }
+        }
+      },
+      "inbound": 0
+    }
+  ],
+  "findings": [
+    {
+      "path": "/events/data-and-ai-nexus-8-0",
+      "rule": "canonical-missing",
+      "level": "review",
+      "evidence": "No HTML canonical",
+      "fix": "Check HTTP Link and duplication risk before adding a preferred URL.",
+      "subject": "",
+      "key": "[\"/events/data-and-ai-nexus-8-0\",\"canonical-missing\",\"\"]",
+      "delta": "observed"
+    }
+  ],
+  "limits": [
+    "4 known URLs outside this sample"
+  ],
+  "skipped": [],
+  "robots": {
+    "hops": [],
+    "status": 404,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-encoding": "br",
+      "age": "122"
+    },
+    "final": "https://gdgnoida.com/robots.txt",
+    "headersMs": 353
+  },
+  "sitemaps": [
+    {
+      "url": "https://gdgnoida.com/sitemap.xml",
+      "hops": [],
+      "status": 404,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-encoding": "br",
+        "age": "122"
+      },
+      "final": "https://gdgnoida.com/sitemap.xml",
+      "headersMs": 279
+    }
+  ],
+  "sitemapURLs": [],
+  "unvisited": [
+    "https://gdgnoida.com/events",
+    "https://gdgnoida.com/teams",
+    "https://gdgnoida.com/",
+    "https://gdgnoida.com/community-guidelines"
+  ],
+  "comparison": {
+    "changes": [],
+    "previousFindings": []
+  },
+  "ended": "2026-12-27T06:15:34.927Z",
+  "summary": {
+    "html": 1,
+    "attempted": 1,
+    "renderedBoth": 0,
+    "findings": 1,
+    "gateErrors": 0,
+    "incomplete": false
+  },
+  "groups": [
+    {
+      "path": "/events/data-and-ai-nexus-8-0",
+      "rule": "canonical-missing",
+      "level": "review",
+      "evidence": "No HTML canonical",
+      "fix": "Check HTTP Link and duplication risk before adding a preferred URL.",
+      "subject": "",
+      "key": "[\"/events/data-and-ai-nexus-8-0\",\"canonical-missing\",\"\"]",
+      "delta": "observed",
+      "paths": [
+        "/events/data-and-ai-nexus-8-0"
+      ]
+    }
+  ]
+}

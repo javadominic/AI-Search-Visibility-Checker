@@ -1,0 +1,2545 @@
+{
+  "version": 2,
+  "started": "2026-12-27T05:51:02.983Z",
+  "options": {
+    "target": "https://web.dev/articles/vitals",
+    "origin": "https://web.dev",
+    "production": "https://web.dev",
+    "preview": false,
+    "field": false,
+    "pages": 1,
+    "render": 1,
+    "perf": 1,
+    "runs": 3,
+    "delay": 600,
+    "seeds": []
+  },
+  "pages": [
+    {
+      "url": "https://web.dev/articles/vitals",
+      "path": "/articles/vitals",
+      "hops": [],
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-cache, must-revalidate",
+        "content-encoding": "gzip",
+        "vary": "Accept, Cookie, Accept-Encoding"
+      },
+      "final": "https://web.dev/articles/vitals",
+      "headersMs": 683,
+      "bytes": 145228,
+      "access": {
+        "Googlebot": {
+          "allowed": true,
+          "line": -1
+        },
+        "Bingbot": {
+          "allowed": true,
+          "line": -1
+        },
+        "OAI-SearchBot": {
+          "allowed": true,
+          "line": -1
+        },
+        "Claude-SearchBot": {
+          "allowed": true,
+          "line": -1
+        },
+        "PerplexityBot": {
+          "allowed": true,
+          "line": -1
+        },
+        "GPTBot": {
+          "allowed": true,
+          "line": -1
+        },
+        "ClaudeBot": {
+          "allowed": true,
+          "line": -1
+        },
+        "Google-Extended": {
+          "allowed": true,
+          "line": -1
+        }
+      },
+      "listed": false,
+      "raw": {
+        "titles": [
+          "Web Vitals | Articles | web.dev"
+        ],
+        "descriptions": [
+          "Essential metrics for a healthy site"
+        ],
+        "lang": "en",
+        "viewport": [
+          "width=device-width, initial-scale=1"
+        ],
+        "h1": [
+          "Web Vitals"
+        ],
+        "canonicals": [
+          "https://web.dev/articles/vitals"
+        ],
+        "alternates": [
+          [
+            "en",
+            "https://web.dev/articles/vitals"
+          ],
+          [
+            "x-default",
+            "https://web.dev/articles/vitals"
+          ],
+          [
+            "ar",
+            "https://web.dev/articles/vitals?hl=ar"
+          ],
+          [
+            "bn",
+            "https://web.dev/articles/vitals?hl=bn"
+          ],
+          [
+            "zh-hans",
+            "https://web.dev/articles/vitals?hl=zh-cn"
+          ],
+          [
+            "zh-hant",
+            "https://web.dev/articles/vitals?hl=zh-tw"
+          ],
+          [
+            "fa",
+            "https://web.dev/articles/vitals?hl=fa"
+          ],
+          [
+            "fr",
+            "https://web.dev/articles/vitals?hl=fr"
+          ],
+          [
+            "de",
+            "https://web.dev/articles/vitals?hl=de"
+          ],
+          [
+            "he",
+            "https://web.dev/articles/vitals?hl=he"
+          ],
+          [
+            "hi",
+            "https://web.dev/articles/vitals?hl=hi"
+          ],
+          [
+            "id",
+            "https://web.dev/articles/vitals?hl=id"
+          ],
+          [
+            "it",
+            "https://web.dev/articles/vitals?hl=it"
+          ],
+          [
+            "ja",
+            "https://web.dev/articles/vitals?hl=ja"
+          ],
+          [
+            "ko",
+            "https://web.dev/articles/vitals?hl=ko"
+          ],
+          [
+            "pl",
+            "https://web.dev/articles/vitals?hl=pl"
+          ],
+          [
+            "pt-br",
+            "https://web.dev/articles/vitals?hl=pt-br"
+          ],
+          [
+            "ru",
+            "https://web.dev/articles/vitals?hl=ru"
+          ],
+          [
+            "es-419",
+            "https://web.dev/articles/vitals?hl=es-419"
+          ],
+          [
+            "th",
+            "https://web.dev/articles/vitals?hl=th"
+          ],
+          [
+            "tr",
+            "https://web.dev/articles/vitals?hl=tr"
+          ],
+          [
+            "vi",
+            "https://web.dev/articles/vitals?hl=vi"
+          ],
+          [
+            "en-cn",
+            "https://web.developers.google.cn/articles/vitals"
+          ],
+          [
+            "x-default",
+            "https://web.developers.google.cn/articles/vitals"
+          ],
+          [
+            "ar-cn",
+            "https://web.developers.google.cn/articles/vitals?hl=ar"
+          ],
+          [
+            "bn-cn",
+            "https://web.developers.google.cn/articles/vitals?hl=bn"
+          ],
+          [
+            "zh-hans-cn",
+            "https://web.developers.google.cn/articles/vitals?hl=zh-cn"
+          ],
+          [
+            "zh-hant-cn",
+            "https://web.developers.google.cn/articles/vitals?hl=zh-tw"
+          ],
+          [
+            "fa-cn",
+            "https://web.developers.google.cn/articles/vitals?hl=fa"
+          ],
+          [
+            "fr-cn",
+            "https://web.developers.google.cn/articles/vitals?hl=fr"
+          ],
+          [
+            "de-cn",
+            "https://web.developers.google.cn/articles/vitals?hl=de"
+          ],
+          [
+            "he-cn",
+            "https://web.developers.google.cn/articles/vitals?hl=he"
+          ],
+          [
+            "hi-cn",
+            "https://web.developers.google.cn/articles/vitals?hl=hi"
+          ],
+          [
+            "id-cn",
+            "https://web.developers.google.cn/articles/vitals?hl=id"
+          ],
+          [
+            "it-cn",
+            "https://web.developers.google.cn/articles/vitals?hl=it"
+          ],
+          [
+            "ja-cn",
+            "https://web.developers.google.cn/articles/vitals?hl=ja"
+          ],
+          [
+            "ko-cn",
+            "https://web.developers.google.cn/articles/vitals?hl=ko"
+          ],
+          [
+            "pl-cn",
+            "https://web.developers.google.cn/articles/vitals?hl=pl"
+          ],
+          [
+            "pt-br-cn",
+            "https://web.developers.google.cn/articles/vitals?hl=pt-br"
+          ],
+          [
+            "ru-cn",
+            "https://web.developers.google.cn/articles/vitals?hl=ru"
+          ],
+          [
+            "es-419-cn",
+            "https://web.developers.google.cn/articles/vitals?hl=es-419"
+          ],
+          [
+            "th-cn",
+            "https://web.developers.google.cn/articles/vitals?hl=th"
+          ],
+          [
+            "tr-cn",
+            "https://web.developers.google.cn/articles/vitals?hl=tr"
+          ],
+          [
+            "vi-cn",
+            "https://web.developers.google.cn/articles/vitals?hl=vi"
+          ]
+        ],
+        "robots": [],
+        "googlebot": [],
+        "snippetExclusions": 10,
+        "openGraph": {
+          "title": [
+            "Web Vitals | Articles | web.dev"
+          ],
+          "url": [
+            "https://web.dev/articles/vitals"
+          ],
+          "image": [
+            "https://web.dev/static/articles/vitals/image/thumbnail.png"
+          ],
+          "card": [
+            "summary_large_image"
+          ]
+        },
+        "links": [
+          "https://web.dev/articles/vitals",
+          "https://web.dev/",
+          "https://web.dev/explore/ai",
+          "https://web.dev/discover",
+          "https://web.dev/baseline",
+          "https://web.dev/how-to-use-baseline",
+          "https://web.dev/blog",
+          "https://web.dev/case-studies",
+          "https://web.dev/articles",
+          "https://web.dev/explore/fast",
+          "https://web.dev/explore/learn-core-web-vitals",
+          "https://web.dev/identity",
+          "https://web.dev/explore/progressive-web-apps",
+          "https://web.dev/explore/payments",
+          "https://web.dev/explore/notifications",
+          "https://web.dev/explore/how-to-optimize-inp",
+          "https://web.dev/explore/reliable",
+          "https://web.dev/explore/react",
+          "https://web.dev/explore/animations",
+          "https://web.dev/explore/mini-apps",
+          "https://web.dev/explore/media",
+          "https://web.dev/explore/secure",
+          "https://web.dev/explore/webassembly",
+          "https://web.dev/explore/devices",
+          "https://web.dev/explore/discoverable",
+          "https://web.dev/explore/test-automation",
+          "https://web.dev/explore/angular",
+          "https://web.dev/case-studies/vitals-business-impact",
+          "https://web.dev/articles/optimize-cwv-business",
+          "https://web.dev/articles/lcp",
+          "https://web.dev/articles/cls",
+          "https://web.dev/articles/inp",
+          "https://web.dev/articles/defining-core-web-vitals-thresholds",
+          "https://web.dev/articles/vitals-measurement-getting-started",
+          "https://web.dev/articles/vitals-tools",
+          "https://web.dev/articles/vitals-field-measurement-best-practices",
+          "https://web.dev/articles/crux-and-rum-differences",
+          "https://web.dev/articles/lab-and-field-data-differences",
+          "https://web.dev/articles/debug-layout-shifts",
+          "https://web.dev/articles/debug-performance-in-the-field",
+          "https://web.dev/articles/optimize-lcp",
+          "https://web.dev/articles/optimize-cls",
+          "https://web.dev/articles/optimize-inp",
+          "https://web.dev/articles/top-cwv",
+          "https://web.dev/articles/carousel-best-practices",
+          "https://web.dev/articles/cookie-notice-best-practices",
+          "https://web.dev/articles/font-best-practices",
+          "https://web.dev/articles/tag-best-practices",
+          "https://web.dev/articles/embed-best-practices",
+          "https://addyosmani.com/blog/infinite-scroll-without-layout-shifts/",
+          "https://web.dev/articles/css-web-vitals",
+          "https://developer.chrome.com/blog/modern-web-guidance-v1",
+          "https://twitter.com/philwalton",
+          "https://github.com/philipwalton",
+          "https://www.linkedin.com/in/waltonphilip",
+          "https://toot.cafe/@philipwalton",
+          "https://bsky.app/profile/philipwalton.com",
+          "https://philipwalton.com/",
+          "https://web.dev/newsletter?nl_cta=true",
+          "https://web.dev/articles/user-centric-performance-metrics",
+          "https://web.dev/articles/fid",
+          "https://web.dev/blog/inp-cwv-launch",
+          "https://developer.chrome.com/docs/crux",
+          "https://developer.chrome.com/docs/devtools/performance/overview",
+          "https://pagespeed.web.dev/",
+          "https://support.google.com/webmasters/answer/9205520",
+          "https://developers.google.com/speed/pagespeed/insights/",
+          "https://github.com/GoogleChrome/web-vitals",
+          "https://developer.chrome.com/docs/devtools",
+          "https://developer.chrome.com/docs/lighthouse/overview",
+          "https://web.dev/articles/tbt",
+          "https://web.dev/articles/ttfb",
+          "https://web.dev/articles/fcp",
+          "https://web.dev/articles/overloaded-server",
+          "https://developer.chrome.com/docs/lighthouse/performance/render-blocking-resources",
+          "https://chromium.googlesource.com/chromium/src/+/main/docs/speed/metrics_changelog/README.md",
+          "https://creativecommons.org/licenses/by/4.0/",
+          "https://www.apache.org/licenses/LICENSE-2.0",
+          "https://developers.google.com/site-policies",
+          "https://issuetracker.google.com/issues/new?component=1400680&template=1857359",
+          "https://issuetracker.google.com/issues?q=status:open%20componentid:1400680&s=created_time:desc",
+          "https://developer.chrome.com/",
+          "https://blog.chromium.org/",
+          "https://web.dev/shows",
+          "https://twitter.com/ChromiumDev",
+          "https://www.youtube.com/user/ChromeDevelopers",
+          "https://www.linkedin.com/showcase/chrome-for-developers",
+          "https://web.dev/static/blog/feed.xml",
+          "https://policies.google.com/terms",
+          "https://policies.google.com/privacy"
+        ],
+        "unnamed": 0,
+        "images": 8,
+        "missingAlt": 0,
+        "altExamples": [],
+        "noSize": 2,
+        "types": [
+          "Article",
+          "BreadcrumbList",
+          "ListItem"
+        ],
+        "entities": [
+          {
+            "type": "Article",
+            "label": "Web Vitals",
+            "id": ""
+          },
+          {
+            "type": "BreadcrumbList",
+            "label": "",
+            "id": ""
+          },
+          {
+            "type": "ListItem",
+            "label": "Web Vitals",
+            "id": ""
+          },
+          {
+            "type": "ListItem",
+            "label": "Articles",
+            "id": ""
+          }
+        ],
+        "malformed": [],
+        "issues": [],
+        "ldSignals": [],
+        "microdata": 0,
+        "rdfa": 0,
+        "questions": [],
+        "headings": [
+          "Web Vitals",
+          "Overview",
+          "Core Web Vitals",
+          "Lifecycle",
+          "Experimental",
+          "Pending",
+          "Stable",
+          "Tools to measure and report Core Web Vitals",
+          "Field tools to measure Core Web Vitals",
+          "Measure Core Web Vitals in JavaScript",
+          "Lab tools to measure Core Web Vitals",
+          "Recommendations for improving your scores",
+          "Other Web Vitals",
+          "Changes to Web Vitals",
+          "web.dev",
+          "web.dev",
+          "Contribute",
+          "Related Content",
+          "Follow"
+        ],
+        "chars": 11728,
+        "opening": "Modern Web Guidance is now stable! Upgrade your coding agents with expert-vetted web development best practices. Read the announcement. Home Articles Resources Learn Core Web Vitals Web Vitals Philip Walton Published: May 4, 2020, Last updated: October 31, 2024 Optimizing for quality of user experience is key to the long-term success of any site on the web. Whether you're a business owner, marketer, or developer, Web Vitals can help you quantify the experience of your site an",
+        "hash": "6f5ef9c02a92ce02e9cc8be7c1a789e7dc440b2d4aa3440d65184c4060409fa1",
+        "tables": 2,
+        "lists": 6,
+        "sources": [
+          "https://developer.chrome.com/blog/modern-web-guidance-v1",
+          "https://twitter.com/philwalton",
+          "https://github.com/philipwalton",
+          "https://www.linkedin.com/in/waltonphilip",
+          "https://toot.cafe/@philipwalton",
+          "https://bsky.app/profile/philipwalton.com",
+          "https://philipwalton.com/",
+          "https://developer.chrome.com/docs/crux",
+          "https://developer.chrome.com/docs/devtools/performance/overview",
+          "https://pagespeed.web.dev/",
+          "https://support.google.com/webmasters/answer/9205520",
+          "https://developers.google.com/speed/pagespeed/insights/",
+          "https://github.com/GoogleChrome/web-vitals",
+          "https://developer.chrome.com/docs/devtools",
+          "https://developer.chrome.com/docs/lighthouse/overview",
+          "https://developer.chrome.com/docs/lighthouse/performance/render-blocking-resources",
+          "https://chromium.googlesource.com/chromium/src/+/main/docs/speed/metrics_changelog/README.md",
+          "https://creativecommons.org/licenses/by/4.0/",
+          "https://www.apache.org/licenses/LICENSE-2.0",
+          "https://developers.google.com/site-policies"
+        ],
+        "authors": [],
+        "dates": [],
+        "refresh": []
+      },
+      "evidence": "1",
+      "mobile": {
+        "facts": {
+          "titles": [
+            "Web Vitals | Articles | web.dev"
+          ],
+          "descriptions": [
+            "Essential metrics for a healthy site"
+          ],
+          "lang": "en",
+          "viewport": [
+            "width=device-width, initial-scale=1"
+          ],
+          "h1": [
+            "Web Vitals Stay organized with collections Save and categorize content based on your preferences."
+          ],
+          "canonicals": [
+            "https://web.dev/articles/vitals"
+          ],
+          "alternates": [
+            [
+              "en",
+              "https://web.dev/articles/vitals"
+            ],
+            [
+              "x-default",
+              "https://web.dev/articles/vitals"
+            ],
+            [
+              "ar",
+              "https://web.dev/articles/vitals?hl=ar"
+            ],
+            [
+              "bn",
+              "https://web.dev/articles/vitals?hl=bn"
+            ],
+            [
+              "zh-hans",
+              "https://web.dev/articles/vitals?hl=zh-cn"
+            ],
+            [
+              "zh-hant",
+              "https://web.dev/articles/vitals?hl=zh-tw"
+            ],
+            [
+              "fa",
+              "https://web.dev/articles/vitals?hl=fa"
+            ],
+            [
+              "fr",
+              "https://web.dev/articles/vitals?hl=fr"
+            ],
+            [
+              "de",
+              "https://web.dev/articles/vitals?hl=de"
+            ],
+            [
+              "he",
+              "https://web.dev/articles/vitals?hl=he"
+            ],
+            [
+              "hi",
+              "https://web.dev/articles/vitals?hl=hi"
+            ],
+            [
+              "id",
+              "https://web.dev/articles/vitals?hl=id"
+            ],
+            [
+              "it",
+              "https://web.dev/articles/vitals?hl=it"
+            ],
+            [
+              "ja",
+              "https://web.dev/articles/vitals?hl=ja"
+            ],
+            [
+              "ko",
+              "https://web.dev/articles/vitals?hl=ko"
+            ],
+            [
+              "pl",
+              "https://web.dev/articles/vitals?hl=pl"
+            ],
+            [
+              "pt-br",
+              "https://web.dev/articles/vitals?hl=pt-br"
+            ],
+            [
+              "ru",
+              "https://web.dev/articles/vitals?hl=ru"
+            ],
+            [
+              "es-419",
+              "https://web.dev/articles/vitals?hl=es-419"
+            ],
+            [
+              "th",
+              "https://web.dev/articles/vitals?hl=th"
+            ],
+            [
+              "tr",
+              "https://web.dev/articles/vitals?hl=tr"
+            ],
+            [
+              "vi",
+              "https://web.dev/articles/vitals?hl=vi"
+            ],
+            [
+              "en-cn",
+              "https://web.developers.google.cn/articles/vitals"
+            ],
+            [
+              "x-default",
+              "https://web.developers.google.cn/articles/vitals"
+            ],
+            [
+              "ar-cn",
+              "https://web.developers.google.cn/articles/vitals?hl=ar"
+            ],
+            [
+              "bn-cn",
+              "https://web.developers.google.cn/articles/vitals?hl=bn"
+            ],
+            [
+              "zh-hans-cn",
+              "https://web.developers.google.cn/articles/vitals?hl=zh-cn"
+            ],
+            [
+              "zh-hant-cn",
+              "https://web.developers.google.cn/articles/vitals?hl=zh-tw"
+            ],
+            [
+              "fa-cn",
+              "https://web.developers.google.cn/articles/vitals?hl=fa"
+            ],
+            [
+              "fr-cn",
+              "https://web.developers.google.cn/articles/vitals?hl=fr"
+            ],
+            [
+              "de-cn",
+              "https://web.developers.google.cn/articles/vitals?hl=de"
+            ],
+            [
+              "he-cn",
+              "https://web.developers.google.cn/articles/vitals?hl=he"
+            ],
+            [
+              "hi-cn",
+              "https://web.developers.google.cn/articles/vitals?hl=hi"
+            ],
+            [
+              "id-cn",
+              "https://web.developers.google.cn/articles/vitals?hl=id"
+            ],
+            [
+              "it-cn",
+              "https://web.developers.google.cn/articles/vitals?hl=it"
+            ],
+            [
+              "ja-cn",
+              "https://web.developers.google.cn/articles/vitals?hl=ja"
+            ],
+            [
+              "ko-cn",
+              "https://web.developers.google.cn/articles/vitals?hl=ko"
+            ],
+            [
+              "pl-cn",
+              "https://web.developers.google.cn/articles/vitals?hl=pl"
+            ],
+            [
+              "pt-br-cn",
+              "https://web.developers.google.cn/articles/vitals?hl=pt-br"
+            ],
+            [
+              "ru-cn",
+              "https://web.developers.google.cn/articles/vitals?hl=ru"
+            ],
+            [
+              "es-419-cn",
+              "https://web.developers.google.cn/articles/vitals?hl=es-419"
+            ],
+            [
+              "th-cn",
+              "https://web.developers.google.cn/articles/vitals?hl=th"
+            ],
+            [
+              "tr-cn",
+              "https://web.developers.google.cn/articles/vitals?hl=tr"
+            ],
+            [
+              "vi-cn",
+              "https://web.developers.google.cn/articles/vitals?hl=vi"
+            ]
+          ],
+          "robots": [],
+          "googlebot": [],
+          "snippetExclusions": 12,
+          "openGraph": {
+            "title": [
+              "Web Vitals | Articles | web.dev"
+            ],
+            "url": [
+              "https://web.dev/articles/vitals"
+            ],
+            "image": [
+              "https://web.dev/static/articles/vitals/image/thumbnail.png"
+            ],
+            "card": [
+              "summary_large_image"
+            ]
+          },
+          "links": [
+            "https://web.dev/articles/vitals",
+            "https://web.dev/",
+            "https://web.dev/explore/ai",
+            "https://web.dev/discover",
+            "https://web.dev/baseline",
+            "https://web.dev/how-to-use-baseline",
+            "https://web.dev/blog",
+            "https://web.dev/case-studies",
+            "https://web.dev/articles/vitals?hl=de",
+            "https://web.dev/articles/vitals?hl=es-419",
+            "https://web.dev/articles/vitals?hl=fr",
+            "https://web.dev/articles/vitals?hl=id",
+            "https://web.dev/articles/vitals?hl=it",
+            "https://web.dev/articles/vitals?hl=pl",
+            "https://web.dev/articles/vitals?hl=pt-br",
+            "https://web.dev/articles/vitals?hl=vi",
+            "https://web.dev/articles/vitals?hl=tr",
+            "https://web.dev/articles/vitals?hl=ru",
+            "https://web.dev/articles/vitals?hl=he",
+            "https://web.dev/articles/vitals?hl=ar",
+            "https://web.dev/articles/vitals?hl=fa",
+            "https://web.dev/articles/vitals?hl=hi",
+            "https://web.dev/articles/vitals?hl=bn",
+            "https://web.dev/articles/vitals?hl=th",
+            "https://web.dev/articles/vitals?hl=zh-cn",
+            "https://web.dev/articles/vitals?hl=zh-tw",
+            "https://web.dev/articles/vitals?hl=ja",
+            "https://web.dev/articles/vitals?hl=ko",
+            "https://web.dev/articles",
+            "https://web.dev/explore/fast",
+            "https://web.dev/explore/learn-core-web-vitals",
+            "https://web.dev/identity",
+            "https://web.dev/explore/progressive-web-apps",
+            "https://web.dev/explore/payments",
+            "https://web.dev/explore/notifications",
+            "https://web.dev/explore/how-to-optimize-inp",
+            "https://web.dev/explore/reliable",
+            "https://web.dev/explore/react",
+            "https://web.dev/explore/animations",
+            "https://web.dev/explore/mini-apps",
+            "https://web.dev/explore/media",
+            "https://web.dev/explore/secure",
+            "https://web.dev/explore/webassembly",
+            "https://web.dev/explore/devices",
+            "https://web.dev/explore/discoverable",
+            "https://web.dev/explore/test-automation",
+            "https://web.dev/explore/angular",
+            "https://web.dev/case-studies/vitals-business-impact",
+            "https://web.dev/articles/optimize-cwv-business",
+            "https://web.dev/articles/lcp",
+            "https://web.dev/articles/cls",
+            "https://web.dev/articles/inp",
+            "https://web.dev/articles/defining-core-web-vitals-thresholds",
+            "https://web.dev/articles/vitals-measurement-getting-started",
+            "https://web.dev/articles/vitals-tools",
+            "https://web.dev/articles/vitals-field-measurement-best-practices",
+            "https://web.dev/articles/crux-and-rum-differences",
+            "https://web.dev/articles/lab-and-field-data-differences",
+            "https://web.dev/articles/debug-layout-shifts",
+            "https://web.dev/articles/debug-performance-in-the-field",
+            "https://web.dev/articles/optimize-lcp",
+            "https://web.dev/articles/optimize-cls",
+            "https://web.dev/articles/optimize-inp",
+            "https://web.dev/articles/top-cwv",
+            "https://web.dev/articles/carousel-best-practices",
+            "https://web.dev/articles/cookie-notice-best-practices",
+            "https://web.dev/articles/font-best-practices",
+            "https://web.dev/articles/tag-best-practices",
+            "https://web.dev/articles/embed-best-practices",
+            "https://addyosmani.com/blog/infinite-scroll-without-layout-shifts/",
+            "https://web.dev/articles/css-web-vitals",
+            "https://developer.chrome.com/blog/modern-web-guidance-v1",
+            "https://twitter.com/philwalton",
+            "https://github.com/philipwalton",
+            "https://www.linkedin.com/in/waltonphilip",
+            "https://toot.cafe/@philipwalton",
+            "https://bsky.app/profile/philipwalton.com",
+            "https://philipwalton.com/",
+            "https://web.dev/newsletter?nl_cta=true",
+            "https://web.dev/articles/user-centric-performance-metrics",
+            "https://web.dev/articles/fid",
+            "https://web.dev/blog/inp-cwv-launch",
+            "https://developer.chrome.com/docs/crux",
+            "https://developer.chrome.com/docs/devtools/performance/overview",
+            "https://pagespeed.web.dev/",
+            "https://support.google.com/webmasters/answer/9205520",
+            "https://developers.google.com/speed/pagespeed/insights/",
+            "https://github.com/GoogleChrome/web-vitals",
+            "https://developer.chrome.com/docs/devtools",
+            "https://developer.chrome.com/docs/lighthouse/overview",
+            "https://web.dev/articles/tbt",
+            "https://web.dev/articles/ttfb",
+            "https://web.dev/articles/fcp",
+            "https://web.dev/articles/overloaded-server",
+            "https://developer.chrome.com/docs/lighthouse/performance/render-blocking-resources",
+            "https://chromium.googlesource.com/chromium/src/+/main/docs/speed/metrics_changelog/README.md",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://www.apache.org/licenses/LICENSE-2.0",
+            "https://developers.google.com/site-policies",
+            "https://issuetracker.google.com/issues/new?component=1400680&template=1857359",
+            "https://issuetracker.google.com/issues?q=status:open%20componentid:1400680&s=created_time:desc",
+            "https://developer.chrome.com/",
+            "https://blog.chromium.org/",
+            "https://web.dev/shows",
+            "https://twitter.com/ChromiumDev",
+            "https://www.youtube.com/user/ChromeDevelopers",
+            "https://www.linkedin.com/showcase/chrome-for-developers",
+            "https://web.dev/static/blog/feed.xml",
+            "https://policies.google.com/terms",
+            "https://policies.google.com/privacy"
+          ],
+          "unnamed": 0,
+          "images": 8,
+          "missingAlt": 0,
+          "altExamples": [],
+          "noSize": 2,
+          "types": [
+            "Article",
+            "BreadcrumbList",
+            "ListItem"
+          ],
+          "entities": [
+            {
+              "type": "Article",
+              "label": "Web Vitals",
+              "id": ""
+            },
+            {
+              "type": "BreadcrumbList",
+              "label": "",
+              "id": ""
+            },
+            {
+              "type": "ListItem",
+              "label": "Web Vitals",
+              "id": ""
+            },
+            {
+              "type": "ListItem",
+              "label": "Articles",
+              "id": ""
+            }
+          ],
+          "malformed": [],
+          "issues": [],
+          "ldSignals": [],
+          "microdata": 0,
+          "rdfa": 0,
+          "questions": [],
+          "headings": [
+            "Web Vitals Stay organized with collections Save and categorize content based on your preferences.",
+            "Overview",
+            "Core Web Vitals",
+            "Lifecycle",
+            "Experimental",
+            "Pending",
+            "Stable",
+            "Tools to measure and report Core Web Vitals",
+            "Field tools to measure Core Web Vitals",
+            "Measure Core Web Vitals in JavaScript",
+            "Lab tools to measure Core Web Vitals",
+            "Recommendations for improving your scores",
+            "Other Web Vitals",
+            "Changes to Web Vitals",
+            "web.dev",
+            "web.dev",
+            "Contribute",
+            "Related Content",
+            "Follow"
+          ],
+          "chars": 12147,
+          "opening": "On this pageOverviewCore Web VitalsLifecycleTools to measure and report Core Web VitalsRecommendations for improving your scoresOther Web VitalsChanges to Web Vitals Modern Web Guidance is now stable! Upgrade your coding agents with expert-vetted web development best practices. Read the announcement. Home Articles Resources Learn Core Web Vitals Web Vitals Stay organized with collections Save and categorize content based on your preferences. On this pageOverviewCore Web Vital",
+          "hash": "7028cee8e0c5666a08cc5d5fe44240b983e4bc2368d71495ca5aba99770df214",
+          "tables": 2,
+          "lists": 10,
+          "sources": [
+            "https://developer.chrome.com/blog/modern-web-guidance-v1",
+            "https://twitter.com/philwalton",
+            "https://github.com/philipwalton",
+            "https://www.linkedin.com/in/waltonphilip",
+            "https://toot.cafe/@philipwalton",
+            "https://bsky.app/profile/philipwalton.com",
+            "https://philipwalton.com/",
+            "https://developer.chrome.com/docs/crux",
+            "https://developer.chrome.com/docs/devtools/performance/overview",
+            "https://pagespeed.web.dev/",
+            "https://support.google.com/webmasters/answer/9205520",
+            "https://developers.google.com/speed/pagespeed/insights/",
+            "https://github.com/GoogleChrome/web-vitals",
+            "https://developer.chrome.com/docs/devtools",
+            "https://developer.chrome.com/docs/lighthouse/overview",
+            "https://developer.chrome.com/docs/lighthouse/performance/render-blocking-resources",
+            "https://chromium.googlesource.com/chromium/src/+/main/docs/speed/metrics_changelog/README.md",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://www.apache.org/licenses/LICENSE-2.0",
+            "https://developers.google.com/site-policies"
+          ],
+          "authors": [],
+          "dates": [],
+          "refresh": []
+        },
+        "url": "https://web.dev/articles/vitals",
+        "failures": [],
+        "visibleOpening": "Modern Web Guidance is now stable! Upgrade your coding agents with expert-vetted web development best practices. Read the announcement.\nHome\nArticles\nResources\nLearn Core Web Vitals\nWeb Vitals \nOn this page\nOverview\nCore Web Vitals\nLifecycle\nTools to measure and report Core Web Vitals\nRecommendations for improving your scores\nOther Web Vitals\nChanges to Web Vitals\n\nPhilip Walton\n\nPublished: May 4, 2020, Last updated: October 31, 2024\n\nOptimizing for quality of user experience is key to the long-term success of any site on the web. Whether you're a business owner, marketer, or developer, Web Vitals can help you quantify the experience of your site and identify opportunities to improve.\n\nOverview\n\nWeb Vitals is an initiative by Google to provide unified guidance for quality signals that are essential to delivering a great user experience on the web.\n\nGoogle has provided a number of tools over the years to measure and report on performance. Some developers are experts at using these tools, while others have found the abundance of both tools and metrics challenging to keep up with.\n\nSite owners shouldn't have to be performance experts to understand the quality of experience they are delivering to their users. The Web Vitals initiative aims to simplify the landscape, and help sites focus on the metrics that matter most, the Core Web Vitals.\n\nCore Web Vitals\n\nCore Web Vitals are the ",
+        "visibleChars": 13066,
+        "overflow": 0,
+        "browserTTFBms": 880,
+        "domMs": 1302,
+        "heavy": [
+          [
+            "https://web.dev/static/images/newsletter/opt2_banner.png",
+            56555
+          ],
+          [
+            "https://web.dev/static/articles/vitals/image/largest-contentful-paint-ea2e6ec5569b6.svg",
+            38551
+          ],
+          [
+            "https://web.dev/static/articles/vitals/image/cumulative-layout-shift-t-5d49b9b883de4.svg",
+            36651
+          ],
+          [
+            "https://web.dev/static/articles/vitals/image/inp-thresholds.svg",
+            19647
+          ],
+          [
+            "https://web.dev/images/authors/philipwalton.jpg",
+            12261
+          ],
+          [
+            "https://web.dev/static/articles/vitals/image/the-three-lifecycle-phase-0d329be3158f9.svg",
+            10348
+          ]
+        ]
+      },
+      "desktop": {
+        "facts": {
+          "titles": [
+            "Web Vitals | Articles | web.dev"
+          ],
+          "descriptions": [
+            "Essential metrics for a healthy site"
+          ],
+          "lang": "en",
+          "viewport": [
+            "width=device-width, initial-scale=1"
+          ],
+          "h1": [
+            "Web Vitals Stay organized with collections Save and categorize content based on your preferences."
+          ],
+          "canonicals": [
+            "https://web.dev/articles/vitals"
+          ],
+          "alternates": [
+            [
+              "en",
+              "https://web.dev/articles/vitals"
+            ],
+            [
+              "x-default",
+              "https://web.dev/articles/vitals"
+            ],
+            [
+              "ar",
+              "https://web.dev/articles/vitals?hl=ar"
+            ],
+            [
+              "bn",
+              "https://web.dev/articles/vitals?hl=bn"
+            ],
+            [
+              "zh-hans",
+              "https://web.dev/articles/vitals?hl=zh-cn"
+            ],
+            [
+              "zh-hant",
+              "https://web.dev/articles/vitals?hl=zh-tw"
+            ],
+            [
+              "fa",
+              "https://web.dev/articles/vitals?hl=fa"
+            ],
+            [
+              "fr",
+              "https://web.dev/articles/vitals?hl=fr"
+            ],
+            [
+              "de",
+              "https://web.dev/articles/vitals?hl=de"
+            ],
+            [
+              "he",
+              "https://web.dev/articles/vitals?hl=he"
+            ],
+            [
+              "hi",
+              "https://web.dev/articles/vitals?hl=hi"
+            ],
+            [
+              "id",
+              "https://web.dev/articles/vitals?hl=id"
+            ],
+            [
+              "it",
+              "https://web.dev/articles/vitals?hl=it"
+            ],
+            [
+              "ja",
+              "https://web.dev/articles/vitals?hl=ja"
+            ],
+            [
+              "ko",
+              "https://web.dev/articles/vitals?hl=ko"
+            ],
+            [
+              "pl",
+              "https://web.dev/articles/vitals?hl=pl"
+            ],
+            [
+              "pt-br",
+              "https://web.dev/articles/vitals?hl=pt-br"
+            ],
+            [
+              "ru",
+              "https://web.dev/articles/vitals?hl=ru"
+            ],
+            [
+              "es-419",
+              "https://web.dev/articles/vitals?hl=es-419"
+            ],
+            [
+              "th",
+              "https://web.dev/articles/vitals?hl=th"
+            ],
+            [
+              "tr",
+              "https://web.dev/articles/vitals?hl=tr"
+            ],
+            [
+              "vi",
+              "https://web.dev/articles/vitals?hl=vi"
+            ],
+            [
+              "en-cn",
+              "https://web.developers.google.cn/articles/vitals"
+            ],
+            [
+              "x-default",
+              "https://web.developers.google.cn/articles/vitals"
+            ],
+            [
+              "ar-cn",
+              "https://web.developers.google.cn/articles/vitals?hl=ar"
+            ],
+            [
+              "bn-cn",
+              "https://web.developers.google.cn/articles/vitals?hl=bn"
+            ],
+            [
+              "zh-hans-cn",
+              "https://web.developers.google.cn/articles/vitals?hl=zh-cn"
+            ],
+            [
+              "zh-hant-cn",
+              "https://web.developers.google.cn/articles/vitals?hl=zh-tw"
+            ],
+            [
+              "fa-cn",
+              "https://web.developers.google.cn/articles/vitals?hl=fa"
+            ],
+            [
+              "fr-cn",
+              "https://web.developers.google.cn/articles/vitals?hl=fr"
+            ],
+            [
+              "de-cn",
+              "https://web.developers.google.cn/articles/vitals?hl=de"
+            ],
+            [
+              "he-cn",
+              "https://web.developers.google.cn/articles/vitals?hl=he"
+            ],
+            [
+              "hi-cn",
+              "https://web.developers.google.cn/articles/vitals?hl=hi"
+            ],
+            [
+              "id-cn",
+              "https://web.developers.google.cn/articles/vitals?hl=id"
+            ],
+            [
+              "it-cn",
+              "https://web.developers.google.cn/articles/vitals?hl=it"
+            ],
+            [
+              "ja-cn",
+              "https://web.developers.google.cn/articles/vitals?hl=ja"
+            ],
+            [
+              "ko-cn",
+              "https://web.developers.google.cn/articles/vitals?hl=ko"
+            ],
+            [
+              "pl-cn",
+              "https://web.developers.google.cn/articles/vitals?hl=pl"
+            ],
+            [
+              "pt-br-cn",
+              "https://web.developers.google.cn/articles/vitals?hl=pt-br"
+            ],
+            [
+              "ru-cn",
+              "https://web.developers.google.cn/articles/vitals?hl=ru"
+            ],
+            [
+              "es-419-cn",
+              "https://web.developers.google.cn/articles/vitals?hl=es-419"
+            ],
+            [
+              "th-cn",
+              "https://web.developers.google.cn/articles/vitals?hl=th"
+            ],
+            [
+              "tr-cn",
+              "https://web.developers.google.cn/articles/vitals?hl=tr"
+            ],
+            [
+              "vi-cn",
+              "https://web.developers.google.cn/articles/vitals?hl=vi"
+            ]
+          ],
+          "robots": [],
+          "googlebot": [],
+          "snippetExclusions": 12,
+          "openGraph": {
+            "title": [
+              "Web Vitals | Articles | web.dev"
+            ],
+            "url": [
+              "https://web.dev/articles/vitals"
+            ],
+            "image": [
+              "https://web.dev/static/articles/vitals/image/thumbnail.png"
+            ],
+            "card": [
+              "summary_large_image"
+            ]
+          },
+          "links": [
+            "https://web.dev/articles/vitals",
+            "https://web.dev/",
+            "https://web.dev/explore/ai",
+            "https://web.dev/discover",
+            "https://web.dev/baseline",
+            "https://web.dev/how-to-use-baseline",
+            "https://web.dev/blog",
+            "https://web.dev/articles/vitals?hl=de",
+            "https://web.dev/articles/vitals?hl=es-419",
+            "https://web.dev/articles/vitals?hl=fr",
+            "https://web.dev/articles/vitals?hl=id",
+            "https://web.dev/articles/vitals?hl=it",
+            "https://web.dev/articles/vitals?hl=pl",
+            "https://web.dev/articles/vitals?hl=pt-br",
+            "https://web.dev/articles/vitals?hl=vi",
+            "https://web.dev/articles/vitals?hl=tr",
+            "https://web.dev/articles/vitals?hl=ru",
+            "https://web.dev/articles/vitals?hl=he",
+            "https://web.dev/articles/vitals?hl=ar",
+            "https://web.dev/articles/vitals?hl=fa",
+            "https://web.dev/articles/vitals?hl=hi",
+            "https://web.dev/articles/vitals?hl=bn",
+            "https://web.dev/articles/vitals?hl=th",
+            "https://web.dev/articles/vitals?hl=zh-cn",
+            "https://web.dev/articles/vitals?hl=zh-tw",
+            "https://web.dev/articles/vitals?hl=ja",
+            "https://web.dev/articles/vitals?hl=ko",
+            "https://web.dev/articles",
+            "https://web.dev/explore/fast",
+            "https://web.dev/explore/learn-core-web-vitals",
+            "https://web.dev/identity",
+            "https://web.dev/explore/progressive-web-apps",
+            "https://web.dev/explore/payments",
+            "https://web.dev/explore/notifications",
+            "https://web.dev/explore/how-to-optimize-inp",
+            "https://web.dev/explore/reliable",
+            "https://web.dev/explore/react",
+            "https://web.dev/explore/animations",
+            "https://web.dev/explore/mini-apps",
+            "https://web.dev/explore/media",
+            "https://web.dev/explore/secure",
+            "https://web.dev/explore/webassembly",
+            "https://web.dev/explore/devices",
+            "https://web.dev/explore/discoverable",
+            "https://web.dev/explore/test-automation",
+            "https://web.dev/explore/angular",
+            "https://web.dev/case-studies",
+            "https://web.dev/case-studies/vitals-business-impact",
+            "https://web.dev/articles/optimize-cwv-business",
+            "https://web.dev/articles/lcp",
+            "https://web.dev/articles/cls",
+            "https://web.dev/articles/inp",
+            "https://web.dev/articles/defining-core-web-vitals-thresholds",
+            "https://web.dev/articles/vitals-measurement-getting-started",
+            "https://web.dev/articles/vitals-tools",
+            "https://web.dev/articles/vitals-field-measurement-best-practices",
+            "https://web.dev/articles/crux-and-rum-differences",
+            "https://web.dev/articles/lab-and-field-data-differences",
+            "https://web.dev/articles/debug-layout-shifts",
+            "https://web.dev/articles/debug-performance-in-the-field",
+            "https://web.dev/articles/optimize-lcp",
+            "https://web.dev/articles/optimize-cls",
+            "https://web.dev/articles/optimize-inp",
+            "https://web.dev/articles/top-cwv",
+            "https://web.dev/articles/carousel-best-practices",
+            "https://web.dev/articles/cookie-notice-best-practices",
+            "https://web.dev/articles/font-best-practices",
+            "https://web.dev/articles/tag-best-practices",
+            "https://web.dev/articles/embed-best-practices",
+            "https://addyosmani.com/blog/infinite-scroll-without-layout-shifts/",
+            "https://web.dev/articles/css-web-vitals",
+            "https://developer.chrome.com/blog/modern-web-guidance-v1",
+            "https://twitter.com/philwalton",
+            "https://github.com/philipwalton",
+            "https://www.linkedin.com/in/waltonphilip",
+            "https://toot.cafe/@philipwalton",
+            "https://bsky.app/profile/philipwalton.com",
+            "https://philipwalton.com/",
+            "https://web.dev/newsletter?nl_cta=true",
+            "https://web.dev/articles/user-centric-performance-metrics",
+            "https://web.dev/articles/fid",
+            "https://web.dev/blog/inp-cwv-launch",
+            "https://developer.chrome.com/docs/crux",
+            "https://developer.chrome.com/docs/devtools/performance/overview",
+            "https://pagespeed.web.dev/",
+            "https://support.google.com/webmasters/answer/9205520",
+            "https://developers.google.com/speed/pagespeed/insights/",
+            "https://github.com/GoogleChrome/web-vitals",
+            "https://developer.chrome.com/docs/devtools",
+            "https://developer.chrome.com/docs/lighthouse/overview",
+            "https://web.dev/articles/tbt",
+            "https://web.dev/articles/ttfb",
+            "https://web.dev/articles/fcp",
+            "https://web.dev/articles/overloaded-server",
+            "https://developer.chrome.com/docs/lighthouse/performance/render-blocking-resources",
+            "https://chromium.googlesource.com/chromium/src/+/main/docs/speed/metrics_changelog/README.md",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://www.apache.org/licenses/LICENSE-2.0",
+            "https://developers.google.com/site-policies",
+            "https://issuetracker.google.com/issues/new?component=1400680&template=1857359",
+            "https://issuetracker.google.com/issues?q=status:open%20componentid:1400680&s=created_time:desc",
+            "https://developer.chrome.com/",
+            "https://blog.chromium.org/",
+            "https://web.dev/shows",
+            "https://twitter.com/ChromiumDev",
+            "https://www.youtube.com/user/ChromeDevelopers",
+            "https://www.linkedin.com/showcase/chrome-for-developers",
+            "https://web.dev/static/blog/feed.xml",
+            "https://policies.google.com/terms",
+            "https://policies.google.com/privacy"
+          ],
+          "unnamed": 0,
+          "images": 8,
+          "missingAlt": 0,
+          "altExamples": [],
+          "noSize": 2,
+          "types": [
+            "Article",
+            "BreadcrumbList",
+            "ListItem"
+          ],
+          "entities": [
+            {
+              "type": "Article",
+              "label": "Web Vitals",
+              "id": ""
+            },
+            {
+              "type": "BreadcrumbList",
+              "label": "",
+              "id": ""
+            },
+            {
+              "type": "ListItem",
+              "label": "Web Vitals",
+              "id": ""
+            },
+            {
+              "type": "ListItem",
+              "label": "Articles",
+              "id": ""
+            }
+          ],
+          "malformed": [],
+          "issues": [],
+          "ldSignals": [],
+          "microdata": 0,
+          "rdfa": 0,
+          "questions": [],
+          "headings": [
+            "Web Vitals Stay organized with collections Save and categorize content based on your preferences.",
+            "Overview",
+            "Core Web Vitals",
+            "Lifecycle",
+            "Experimental",
+            "Pending",
+            "Stable",
+            "Tools to measure and report Core Web Vitals",
+            "Field tools to measure Core Web Vitals",
+            "Measure Core Web Vitals in JavaScript",
+            "Lab tools to measure Core Web Vitals",
+            "Recommendations for improving your scores",
+            "Other Web Vitals",
+            "Changes to Web Vitals",
+            "web.dev",
+            "web.dev",
+            "Contribute",
+            "Related Content",
+            "Follow"
+          ],
+          "chars": 12147,
+          "opening": "On this pageOverviewCore Web VitalsLifecycleTools to measure and report Core Web VitalsRecommendations for improving your scoresOther Web VitalsChanges to Web Vitals Modern Web Guidance is now stable! Upgrade your coding agents with expert-vetted web development best practices. Read the announcement. Home Articles Resources Learn Core Web Vitals Web Vitals Stay organized with collections Save and categorize content based on your preferences. On this pageOverviewCore Web Vital",
+          "hash": "7028cee8e0c5666a08cc5d5fe44240b983e4bc2368d71495ca5aba99770df214",
+          "tables": 2,
+          "lists": 10,
+          "sources": [
+            "https://developer.chrome.com/blog/modern-web-guidance-v1",
+            "https://twitter.com/philwalton",
+            "https://github.com/philipwalton",
+            "https://www.linkedin.com/in/waltonphilip",
+            "https://toot.cafe/@philipwalton",
+            "https://bsky.app/profile/philipwalton.com",
+            "https://philipwalton.com/",
+            "https://developer.chrome.com/docs/crux",
+            "https://developer.chrome.com/docs/devtools/performance/overview",
+            "https://pagespeed.web.dev/",
+            "https://support.google.com/webmasters/answer/9205520",
+            "https://developers.google.com/speed/pagespeed/insights/",
+            "https://github.com/GoogleChrome/web-vitals",
+            "https://developer.chrome.com/docs/devtools",
+            "https://developer.chrome.com/docs/lighthouse/overview",
+            "https://developer.chrome.com/docs/lighthouse/performance/render-blocking-resources",
+            "https://chromium.googlesource.com/chromium/src/+/main/docs/speed/metrics_changelog/README.md",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://www.apache.org/licenses/LICENSE-2.0",
+            "https://developers.google.com/site-policies"
+          ],
+          "authors": [],
+          "dates": [],
+          "refresh": []
+        },
+        "url": "https://web.dev/articles/vitals",
+        "failures": [],
+        "visibleOpening": "On this page\nOverview\nCore Web Vitals\nLifecycle\nTools to measure and report Core Web Vitals\nRecommendations for improving your scores\nOther Web Vitals\nChanges to Web Vitals\nModern Web Guidance is now stable! Upgrade your coding agents with expert-vetted web development best practices. Read the announcement.\nHome\nArticles\nResources\nLearn Core Web Vitals\nWeb Vitals \n\nPhilip Walton\n\nPublished: May 4, 2020, Last updated: October 31, 2024\n\nOptimizing for quality of user experience is key to the long-term success of any site on the web. Whether you're a business owner, marketer, or developer, Web Vitals can help you quantify the experience of your site and identify opportunities to improve.\n\nOverview\n\nWeb Vitals is an initiative by Google to provide unified guidance for quality signals that are essential to delivering a great user experience on the web.\n\nGoogle has provided a number of tools over the years to measure and report on performance. Some developers are experts at using these tools, while others have found the abundance of both tools and metrics challenging to keep up with.\n\nSite owners shouldn't have to be performance experts to understand the quality of experience they are delivering to their users. The Web Vitals initiative aims to simplify the landscape, and help sites focus on the metrics that matter most, the Core Web Vitals.\n\nCore Web Vitals\n\nCore Web Vitals are the ",
+        "visibleChars": 13066,
+        "overflow": 0,
+        "browserTTFBms": 867,
+        "domMs": 1294,
+        "heavy": [
+          [
+            "https://web.dev/static/images/newsletter/opt2_banner.png",
+            56555
+          ],
+          [
+            "https://web.dev/static/articles/vitals/image/largest-contentful-paint-ea2e6ec5569b6.svg",
+            38551
+          ],
+          [
+            "https://web.dev/static/articles/vitals/image/cumulative-layout-shift-t-5d49b9b883de4.svg",
+            36651
+          ],
+          [
+            "https://web.dev/static/articles/vitals/image/inp-thresholds.svg",
+            19647
+          ],
+          [
+            "https://web.dev/images/authors/philipwalton.jpg",
+            12261
+          ],
+          [
+            "https://web.dev/static/articles/vitals/image/the-three-lifecycle-phase-0d329be3158f9.svg",
+            10348
+          ]
+        ]
+      },
+      "links": [
+        "https://web.dev/articles/vitals",
+        "https://web.dev/",
+        "https://web.dev/explore/ai",
+        "https://web.dev/discover",
+        "https://web.dev/baseline",
+        "https://web.dev/how-to-use-baseline",
+        "https://web.dev/blog",
+        "https://web.dev/case-studies",
+        "https://web.dev/articles",
+        "https://web.dev/explore/fast",
+        "https://web.dev/explore/learn-core-web-vitals",
+        "https://web.dev/identity",
+        "https://web.dev/explore/progressive-web-apps",
+        "https://web.dev/explore/payments",
+        "https://web.dev/explore/notifications",
+        "https://web.dev/explore/how-to-optimize-inp",
+        "https://web.dev/explore/reliable",
+        "https://web.dev/explore/react",
+        "https://web.dev/explore/animations",
+        "https://web.dev/explore/mini-apps",
+        "https://web.dev/explore/media",
+        "https://web.dev/explore/secure",
+        "https://web.dev/explore/webassembly",
+        "https://web.dev/explore/devices",
+        "https://web.dev/explore/discoverable",
+        "https://web.dev/explore/test-automation",
+        "https://web.dev/explore/angular",
+        "https://web.dev/case-studies/vitals-business-impact",
+        "https://web.dev/articles/optimize-cwv-business",
+        "https://web.dev/articles/lcp",
+        "https://web.dev/articles/cls",
+        "https://web.dev/articles/inp",
+        "https://web.dev/articles/defining-core-web-vitals-thresholds",
+        "https://web.dev/articles/vitals-measurement-getting-started",
+        "https://web.dev/articles/vitals-tools",
+        "https://web.dev/articles/vitals-field-measurement-best-practices",
+        "https://web.dev/articles/crux-and-rum-differences",
+        "https://web.dev/articles/lab-and-field-data-differences",
+        "https://web.dev/articles/debug-layout-shifts",
+        "https://web.dev/articles/debug-performance-in-the-field",
+        "https://web.dev/articles/optimize-lcp",
+        "https://web.dev/articles/optimize-cls",
+        "https://web.dev/articles/optimize-inp",
+        "https://web.dev/articles/top-cwv",
+        "https://web.dev/articles/carousel-best-practices",
+        "https://web.dev/articles/cookie-notice-best-practices",
+        "https://web.dev/articles/font-best-practices",
+        "https://web.dev/articles/tag-best-practices",
+        "https://web.dev/articles/embed-best-practices",
+        "https://web.dev/articles/css-web-vitals",
+        "https://web.dev/newsletter?nl_cta=true",
+        "https://web.dev/articles/user-centric-performance-metrics",
+        "https://web.dev/articles/fid",
+        "https://web.dev/blog/inp-cwv-launch",
+        "https://web.dev/articles/tbt",
+        "https://web.dev/articles/ttfb",
+        "https://web.dev/articles/fcp",
+        "https://web.dev/articles/overloaded-server",
+        "https://web.dev/shows",
+        "https://web.dev/static/blog/feed.xml",
+        "https://web.dev/articles/vitals?hl=de",
+        "https://web.dev/articles/vitals?hl=es-419",
+        "https://web.dev/articles/vitals?hl=fr",
+        "https://web.dev/articles/vitals?hl=id",
+        "https://web.dev/articles/vitals?hl=it",
+        "https://web.dev/articles/vitals?hl=pl",
+        "https://web.dev/articles/vitals?hl=pt-br",
+        "https://web.dev/articles/vitals?hl=vi",
+        "https://web.dev/articles/vitals?hl=tr",
+        "https://web.dev/articles/vitals?hl=ru",
+        "https://web.dev/articles/vitals?hl=he",
+        "https://web.dev/articles/vitals?hl=ar",
+        "https://web.dev/articles/vitals?hl=fa",
+        "https://web.dev/articles/vitals?hl=hi",
+        "https://web.dev/articles/vitals?hl=bn",
+        "https://web.dev/articles/vitals?hl=th",
+        "https://web.dev/articles/vitals?hl=zh-cn",
+        "https://web.dev/articles/vitals?hl=zh-tw",
+        "https://web.dev/articles/vitals?hl=ja",
+        "https://web.dev/articles/vitals?hl=ko"
+      ],
+      "performance": {
+        "mobile": {
+          "lab": {
+            "samples": [
+              {
+                "file": "work/example-live/evidence/1-lh-mobile-1.json",
+                "version": "13.9.1",
+                "final": "https://web.dev/articles/vitals",
+                "warnings": [],
+                "diagnostics": [
+                  [
+                    "first-contentful-paint",
+                    "3.1 s",
+                    null
+                  ],
+                  [
+                    "largest-contentful-paint",
+                    "7.5 s",
+                    null
+                  ],
+                  [
+                    "speed-index",
+                    "4.6 s",
+                    null
+                  ],
+                  [
+                    "total-blocking-time",
+                    "1,060 ms",
+                    null
+                  ],
+                  [
+                    "max-potential-fid",
+                    "2,050 ms",
+                    null
+                  ],
+                  [
+                    "cumulative-layout-shift",
+                    "0.27",
+                    null
+                  ],
+                  [
+                    "interactive",
+                    "12.6 s",
+                    null
+                  ],
+                  [
+                    "mainthread-work-breakdown",
+                    "5.2 s",
+                    {
+                      "TBT": 1050
+                    }
+                  ],
+                  [
+                    "layout-shifts",
+                    "4 layout shifts found",
+                    {
+                      "CLS": 0.27
+                    }
+                  ],
+                  [
+                    "aria-required-children",
+                    null,
+                    null
+                  ],
+                  [
+                    "color-contrast",
+                    null,
+                    null
+                  ],
+                  [
+                    "link-in-text-block",
+                    null,
+                    null
+                  ],
+                  [
+                    "unused-css-rules",
+                    "Est savings of 131 KiB",
+                    {
+                      "FCP": 750,
+                      "LCP": 750
+                    }
+                  ],
+                  [
+                    "unused-javascript",
+                    "Est savings of 463 KiB",
+                    {
+                      "FCP": 0,
+                      "LCP": 1050
+                    }
+                  ],
+                  [
+                    "cls-culprits-insight",
+                    null,
+                    {
+                      "CLS": 0
+                    }
+                  ],
+                  [
+                    "font-display-insight",
+                    "Est savings of 220 ms",
+                    {
+                      "FCP": 200,
+                      "INP": 0
+                    }
+                  ],
+                  [
+                    "image-delivery-insight",
+                    "Est savings of 62 KiB",
+                    {
+                      "FCP": 0,
+                      "LCP": 200
+                    }
+                  ],
+                  [
+                    "network-dependency-tree-insight",
+                    null,
+                    {
+                      "LCP": 0
+                    }
+                  ],
+                  [
+                    "render-blocking-insight",
+                    "Est savings of 1,510 ms",
+                    {
+                      "FCP": 1500,
+                      "LCP": 1500
+                    }
+                  ]
+                ],
+                "LCPms": 7487.6145,
+                "CLS": 0.269642549105684,
+                "TBTms": 1062.4454999999998,
+                "FCPms": 3062.6144999999997,
+                "bytes": 1690832
+              },
+              {
+                "file": "work/example-live/evidence/1-lh-mobile-2.json",
+                "version": "13.9.1",
+                "final": "https://web.dev/articles/vitals",
+                "warnings": [],
+                "diagnostics": [
+                  [
+                    "first-contentful-paint",
+                    "3.1 s",
+                    null
+                  ],
+                  [
+                    "largest-contentful-paint",
+                    "7.5 s",
+                    null
+                  ],
+                  [
+                    "speed-index",
+                    "4.3 s",
+                    null
+                  ],
+                  [
+                    "total-blocking-time",
+                    "480 ms",
+                    null
+                  ],
+                  [
+                    "max-potential-fid",
+                    "220 ms",
+                    null
+                  ],
+                  [
+                    "server-response-time",
+                    "Root document took 640 ms",
+                    {
+                      "FCP": 550,
+                      "LCP": 550
+                    }
+                  ],
+                  [
+                    "interactive",
+                    "12.8 s",
+                    null
+                  ],
+                  [
+                    "mainthread-work-breakdown",
+                    "3.2 s",
+                    {
+                      "TBT": 500
+                    }
+                  ],
+                  [
+                    "bootup-time",
+                    "1.3 s",
+                    {
+                      "TBT": 500
+                    }
+                  ],
+                  [
+                    "aria-required-children",
+                    null,
+                    null
+                  ],
+                  [
+                    "color-contrast",
+                    null,
+                    null
+                  ],
+                  [
+                    "link-in-text-block",
+                    null,
+                    null
+                  ],
+                  [
+                    "presentation-role-conflict",
+                    null,
+                    null
+                  ],
+                  [
+                    "unused-css-rules",
+                    "Est savings of 131 KiB",
+                    {
+                      "FCP": 750,
+                      "LCP": 600
+                    }
+                  ],
+                  [
+                    "unused-javascript",
+                    "Est savings of 463 KiB",
+                    {
+                      "FCP": 0,
+                      "LCP": 900
+                    }
+                  ],
+                  [
+                    "document-latency-insight",
+                    "Est savings of 540 ms",
+                    {
+                      "FCP": 550,
+                      "LCP": 550
+                    }
+                  ],
+                  [
+                    "font-display-insight",
+                    "Est savings of 250 ms",
+                    {
+                      "FCP": 250,
+                      "INP": 0
+                    }
+                  ],
+                  [
+                    "image-delivery-insight",
+                    "Est savings of 62 KiB",
+                    {
+                      "FCP": 0,
+                      "LCP": 200
+                    }
+                  ],
+                  [
+                    "network-dependency-tree-insight",
+                    null,
+                    {
+                      "LCP": 0
+                    }
+                  ],
+                  [
+                    "render-blocking-insight",
+                    "Est savings of 1,790 ms",
+                    {
+                      "FCP": 1800,
+                      "LCP": 1800
+                    }
+                  ]
+                ],
+                "LCPms": 7487.2675,
+                "CLS": 0.026798982255213856,
+                "TBTms": 475,
+                "FCPms": 3085.7675,
+                "bytes": 1691052
+              },
+              {
+                "file": "work/example-live/evidence/1-lh-mobile-3.json",
+                "version": "13.9.1",
+                "final": "https://web.dev/articles/vitals",
+                "warnings": [],
+                "diagnostics": [
+                  [
+                    "first-contentful-paint",
+                    "3.1 s",
+                    null
+                  ],
+                  [
+                    "largest-contentful-paint",
+                    "7.3 s",
+                    null
+                  ],
+                  [
+                    "speed-index",
+                    "3.9 s",
+                    null
+                  ],
+                  [
+                    "total-blocking-time",
+                    "330 ms",
+                    null
+                  ],
+                  [
+                    "max-potential-fid",
+                    "190 ms",
+                    null
+                  ],
+                  [
+                    "interactive",
+                    "13.9 s",
+                    null
+                  ],
+                  [
+                    "mainthread-work-breakdown",
+                    "2.8 s",
+                    {
+                      "TBT": 350
+                    }
+                  ],
+                  [
+                    "aria-required-children",
+                    null,
+                    null
+                  ],
+                  [
+                    "color-contrast",
+                    null,
+                    null
+                  ],
+                  [
+                    "link-in-text-block",
+                    null,
+                    null
+                  ],
+                  [
+                    "presentation-role-conflict",
+                    null,
+                    null
+                  ],
+                  [
+                    "unused-css-rules",
+                    "Est savings of 131 KiB",
+                    {
+                      "FCP": 700,
+                      "LCP": 750
+                    }
+                  ],
+                  [
+                    "unused-javascript",
+                    "Est savings of 581 KiB",
+                    {
+                      "FCP": 0,
+                      "LCP": 1050
+                    }
+                  ],
+                  [
+                    "font-display-insight",
+                    "Est savings of 200 ms",
+                    {
+                      "FCP": 200,
+                      "INP": 0
+                    }
+                  ],
+                  [
+                    "image-delivery-insight",
+                    "Est savings of 62 KiB",
+                    {
+                      "FCP": 0,
+                      "LCP": 0
+                    }
+                  ],
+                  [
+                    "network-dependency-tree-insight",
+                    null,
+                    {
+                      "LCP": 0
+                    }
+                  ],
+                  [
+                    "render-blocking-insight",
+                    "Est savings of 1,650 ms",
+                    {
+                      "FCP": 1650,
+                      "LCP": 1650
+                    }
+                  ]
+                ],
+                "LCPms": 7256.464,
+                "CLS": 0.026798982255213856,
+                "TBTms": 327.5,
+                "FCPms": 3058.9640000000004,
+                "bytes": 1874321
+              }
+            ],
+            "median": {
+              "LCPms": 7487.2675,
+              "CLS": 0.026798982255213856,
+              "TBTms": 475,
+              "FCPms": 3062.6144999999997,
+              "bytes": 1691052
+            },
+            "errors": []
+          }
+        },
+        "desktop": {
+          "lab": {
+            "samples": [
+              {
+                "file": "work/example-live/evidence/1-lh-desktop-1.json",
+                "version": "13.9.1",
+                "final": "https://web.dev/articles/vitals",
+                "warnings": [],
+                "diagnostics": [
+                  [
+                    "first-contentful-paint",
+                    "1.1 s",
+                    null
+                  ],
+                  [
+                    "speed-index",
+                    "1.5 s",
+                    null
+                  ],
+                  [
+                    "cumulative-layout-shift",
+                    "0.222",
+                    null
+                  ],
+                  [
+                    "server-response-time",
+                    "Root document took 660 ms",
+                    {
+                      "FCP": 550,
+                      "LCP": 550
+                    }
+                  ],
+                  [
+                    "layout-shifts",
+                    "5 layout shifts found",
+                    {
+                      "CLS": 0.222
+                    }
+                  ],
+                  [
+                    "aria-required-children",
+                    null,
+                    null
+                  ],
+                  [
+                    "color-contrast",
+                    null,
+                    null
+                  ],
+                  [
+                    "label-content-name-mismatch",
+                    null,
+                    null
+                  ],
+                  [
+                    "link-in-text-block",
+                    null,
+                    null
+                  ],
+                  [
+                    "presentation-role-conflict",
+                    null,
+                    null
+                  ],
+                  [
+                    "unused-css-rules",
+                    "Est savings of 132 KiB",
+                    {
+                      "FCP": 50,
+                      "LCP": 50
+                    }
+                  ],
+                  [
+                    "unused-javascript",
+                    "Est savings of 580 KiB",
+                    {
+                      "FCP": 0,
+                      "LCP": 0
+                    }
+                  ],
+                  [
+                    "cls-culprits-insight",
+                    null,
+                    {
+                      "CLS": 0
+                    }
+                  ],
+                  [
+                    "document-latency-insight",
+                    "Est savings of 560 ms",
+                    {
+                      "FCP": 550,
+                      "LCP": 550
+                    }
+                  ],
+                  [
+                    "font-display-insight",
+                    "Est savings of 210 ms",
+                    {
+                      "FCP": 200,
+                      "INP": 0
+                    }
+                  ],
+                  [
+                    "image-delivery-insight",
+                    "Est savings of 62 KiB",
+                    {
+                      "FCP": 0,
+                      "LCP": 0
+                    }
+                  ],
+                  [
+                    "network-dependency-tree-insight",
+                    null,
+                    {
+                      "LCP": 0
+                    }
+                  ],
+                  [
+                    "render-blocking-insight",
+                    "Est savings of 410 ms",
+                    {
+                      "FCP": 400,
+                      "LCP": 400
+                    }
+                  ]
+                ],
+                "LCPms": 1136.3294999999998,
+                "CLS": 0.22162857466509062,
+                "TBTms": 0,
+                "FCPms": 1136.3294999999998,
+                "bytes": 1874249
+              },
+              {
+                "file": "work/example-live/evidence/1-lh-desktop-2.json",
+                "version": "13.9.1",
+                "final": "https://web.dev/articles/vitals",
+                "warnings": [],
+                "diagnostics": [
+                  [
+                    "first-contentful-paint",
+                    "1.2 s",
+                    null
+                  ],
+                  [
+                    "largest-contentful-paint",
+                    "2.0 s",
+                    null
+                  ],
+                  [
+                    "speed-index",
+                    "1.8 s",
+                    null
+                  ],
+                  [
+                    "interactive",
+                    "3.2 s",
+                    null
+                  ],
+                  [
+                    "aria-required-children",
+                    null,
+                    null
+                  ],
+                  [
+                    "color-contrast",
+                    null,
+                    null
+                  ],
+                  [
+                    "label-content-name-mismatch",
+                    null,
+                    null
+                  ],
+                  [
+                    "link-in-text-block",
+                    null,
+                    null
+                  ],
+                  [
+                    "presentation-role-conflict",
+                    null,
+                    null
+                  ],
+                  [
+                    "unused-css-rules",
+                    "Est savings of 132 KiB",
+                    {
+                      "FCP": 50,
+                      "LCP": 150
+                    }
+                  ],
+                  [
+                    "unused-javascript",
+                    "Est savings of 461 KiB",
+                    {
+                      "FCP": 0,
+                      "LCP": 200
+                    }
+                  ],
+                  [
+                    "font-display-insight",
+                    "Est savings of 210 ms",
+                    {
+                      "FCP": 200,
+                      "INP": 0
+                    }
+                  ],
+                  [
+                    "image-delivery-insight",
+                    "Est savings of 62 KiB",
+                    {
+                      "FCP": 0,
+                      "LCP": 0
+                    }
+                  ],
+                  [
+                    "network-dependency-tree-insight",
+                    null,
+                    {
+                      "LCP": 0
+                    }
+                  ],
+                  [
+                    "render-blocking-insight",
+                    "Est savings of 470 ms",
+                    {
+                      "FCP": 450,
+                      "LCP": 450
+                    }
+                  ]
+                ],
+                "LCPms": 1959.0705000000003,
+                "CLS": 0.086966786730584,
+                "TBTms": 38.5,
+                "FCPms": 1173.0705,
+                "bytes": 1690887
+              },
+              {
+                "file": "work/example-live/evidence/1-lh-desktop-3.json",
+                "version": "13.9.1",
+                "final": "https://web.dev/articles/vitals",
+                "warnings": [],
+                "diagnostics": [
+                  [
+                    "first-contentful-paint",
+                    "1.2 s",
+                    null
+                  ],
+                  [
+                    "largest-contentful-paint",
+                    "1.9 s",
+                    null
+                  ],
+                  [
+                    "speed-index",
+                    "1.5 s",
+                    null
+                  ],
+                  [
+                    "aria-required-children",
+                    null,
+                    null
+                  ],
+                  [
+                    "color-contrast",
+                    null,
+                    null
+                  ],
+                  [
+                    "label-content-name-mismatch",
+                    null,
+                    null
+                  ],
+                  [
+                    "link-in-text-block",
+                    null,
+                    null
+                  ],
+                  [
+                    "presentation-role-conflict",
+                    null,
+                    null
+                  ],
+                  [
+                    "unused-css-rules",
+                    "Est savings of 132 KiB",
+                    {
+                      "FCP": 100,
+                      "LCP": 150
+                    }
+                  ],
+                  [
+                    "unused-javascript",
+                    "Est savings of 463 KiB",
+                    {
+                      "FCP": 0,
+                      "LCP": 200
+                    }
+                  ],
+                  [
+                    "font-display-insight",
+                    "Est savings of 230 ms",
+                    {
+                      "FCP": 250,
+                      "INP": 0
+                    }
+                  ],
+                  [
+                    "image-delivery-insight",
+                    "Est savings of 62 KiB",
+                    {
+                      "FCP": 0,
+                      "LCP": 0
+                    }
+                  ],
+                  [
+                    "network-dependency-tree-insight",
+                    null,
+                    {
+                      "LCP": 0
+                    }
+                  ],
+                  [
+                    "render-blocking-insight",
+                    "Est savings of 540 ms",
+                    {
+                      "FCP": 550,
+                      "LCP": 550
+                    }
+                  ]
+                ],
+                "LCPms": 1919.3894999999998,
+                "CLS": 0.08726481667542245,
+                "TBTms": 0,
+                "FCPms": 1162.8894999999998,
+                "bytes": 1690799
+              }
+            ],
+            "median": {
+              "LCPms": 1919.3894999999998,
+              "CLS": 0.08726481667542245,
+              "TBTms": 0,
+              "FCPms": 1162.8894999999998,
+              "bytes": 1690887
+            },
+            "errors": []
+          }
+        }
+      },
+      "inbound": 0
+    }
+  ],
+  "findings": [
+    {
+      "path": "/articles/vitals",
+      "rule": "hreflang-values",
+      "level": "review",
+      "evidence": [
+        [
+          "en",
+          "https://web.dev/articles/vitals"
+        ],
+        [
+          "x-default",
+          "https://web.dev/articles/vitals"
+        ],
+        [
+          "ar",
+          "https://web.dev/articles/vitals?hl=ar"
+        ],
+        [
+          "bn",
+          "https://web.dev/articles/vitals?hl=bn"
+        ],
+        [
+          "zh-hans",
+          "https://web.dev/articles/vitals?hl=zh-cn"
+        ],
+        [
+          "zh-hant",
+          "https://web.dev/articles/vitals?hl=zh-tw"
+        ],
+        [
+          "fa",
+          "https://web.dev/articles/vitals?hl=fa"
+        ],
+        [
+          "fr",
+          "https://web.dev/articles/vitals?hl=fr"
+        ],
+        [
+          "de",
+          "https://web.dev/articles/vitals?hl=de"
+        ],
+        [
+          "he",
+          "https://web.dev/articles/vitals?hl=he"
+        ],
+        [
+          "hi",
+          "https://web.dev/articles/vitals?hl=hi"
+        ],
+        [
+          "id",
+          "https://web.dev/articles/vitals?hl=id"
+        ],
+        [
+          "it",
+          "https://web.dev/articles/vitals?hl=it"
+        ],
+        [
+          "ja",
+          "https://web.dev/articles/vitals?hl=ja"
+        ],
+        [
+          "ko",
+          "https://web.dev/articles/vitals?hl=ko"
+        ],
+        [
+          "pl",
+          "https://web.dev/articles/vitals?hl=pl"
+        ],
+        [
+          "pt-br",
+          "https://web.dev/articles/vitals?hl=pt-br"
+        ],
+        [
+          "ru",
+          "https://web.dev/articles/vitals?hl=ru"
+        ],
+        [
+          "es-419",
+          "https://web.dev/articles/vitals?hl=es-419"
+        ],
+        [
+          "th",
+          "https://web.dev/articles/vitals?hl=th"
+        ],
+        [
+          "tr",
+          "https://web.dev/articles/vitals?hl=tr"
+        ],
+        [
+          "vi",
+          "https://web.dev/articles/vitals?hl=vi"
+        ],
+        [
+          "en-cn",
+          "https://web.developers.google.cn/articles/vitals"
+        ],
+        [
+          "x-default",
+          "https://web.developers.google.cn/articles/vitals"
+        ],
+        [
+          "ar-cn",
+          "https://web.developers.google.cn/articles/vitals?hl=ar"
+        ],
+        [
+          "bn-cn",
+          "https://web.developers.google.cn/articles/vitals?hl=bn"
+        ],
+        [
+          "zh-hans-cn",
+          "https://web.developers.google.cn/articles/vitals?hl=zh-cn"
+        ],
+        [
+          "zh-hant-cn",
+          "https://web.developers.google.cn/articles/vitals?hl=zh-tw"
+        ],
+        [
+          "fa-cn",
+          "https://web.developers.google.cn/articles/vitals?hl=fa"
+        ],
+        [
+          "fr-cn",
+          "https://web.developers.google.cn/articles/vitals?hl=fr"
+        ],
+        [
+          "de-cn",
+          "https://web.developers.google.cn/articles/vitals?hl=de"
+        ],
+        [
+          "he-cn",
+          "https://web.developers.google.cn/articles/vitals?hl=he"
+        ],
+        [
+          "hi-cn",
+          "https://web.developers.google.cn/articles/vitals?hl=hi"
+        ],
+        [
+          "id-cn",
+          "https://web.developers.google.cn/articles/vitals?hl=id"
+        ],
+        [
+          "it-cn",
+          "https://web.developers.google.cn/articles/vitals?hl=it"
+        ],
+        [
+          "ja-cn",
+          "https://web.developers.google.cn/articles/vitals?hl=ja"
+        ],
+        [
+          "ko-cn",
+          "https://web.developers.google.cn/articles/vitals?hl=ko"
+        ],
+        [
+          "pl-cn",
+          "https://web.developers.google.cn/articles/vitals?hl=pl"
+        ],
+        [
+          "pt-br-cn",
+          "https://web.developers.google.cn/articles/vitals?hl=pt-br"
+        ],
+        [
+          "ru-cn",
+          "https://web.developers.google.cn/articles/vitals?hl=ru"
+        ],
+        [
+          "es-419-cn",
+          "https://web.developers.google.cn/articles/vitals?hl=es-419"
+        ],
+        [
+          "th-cn",
+          "https://web.developers.google.cn/articles/vitals?hl=th"
+        ],
+        [
+          "tr-cn",
+          "https://web.developers.google.cn/articles/vitals?hl=tr"
+        ],
+        [
+          "vi-cn",
+          "https://web.developers.google.cn/articles/vitals?hl=vi"
+        ]
+      ],
+      "fix": "Use one complete alternate per locale.",
+      "subject": "",
+      "key": "[\"/articles/vitals\",\"hreflang-values\",\"\"]",
+      "delta": "observed"
+    },
+    {
+      "path": "/articles/vitals",
+      "rule": "raw-desktop",
+      "level": "review",
+      "evidence": {
+        "h1": [
+          [
+            "Web Vitals"
+          ],
+          [
+            "Web Vitals Stay organized with collections Save and categorize content based on your preferences."
+          ]
+        ]
+      },
+      "fix": "Inspect streaming, hydration and viewport variations. Confirm what is missing before changing rendering.",
+      "subject": "",
+      "key": "[\"/articles/vitals\",\"raw-desktop\",\"\"]",
+      "delta": "observed"
+    },
+    {
+      "path": "/articles/vitals",
+      "rule": "raw-mobile",
+      "level": "review",
+      "evidence": {
+        "h1": [
+          [
+            "Web Vitals"
+          ],
+          [
+            "Web Vitals Stay organized with collections Save and categorize content based on your preferences."
+          ]
+        ]
+      },
+      "fix": "Inspect streaming, hydration and viewport variations. Confirm what is missing before changing rendering.",
+      "subject": "",
+      "key": "[\"/articles/vitals\",\"raw-mobile\",\"\"]",
+      "delta": "observed"
+    }
+  ],
+  "limits": [
+    "57 known URLs outside this sample"
+  ],
+  "skipped": [],
+  "robots": {
+    "hops": [],
+    "status": 200,
+    "headers": {
+      "content-type": "text/plain",
+      "cache-control": "no-cache, must-revalidate",
+      "content-encoding": "gzip",
+      "vary": "Cookie, Accept-Encoding"
+    },
+    "final": "https://web.dev/robots.txt",
+    "headersMs": 863,
+    "bytes": 75,
+    "content": "User-agent: *\nDisallow: /*?*authuser=\nSitemap: https://web.dev/sitemap.xml\n"
+  },
+  "sitemaps": [
+    {
+      "url": "https://web.dev/sitemap.xml",
+      "hops": [],
+      "status": 200,
+      "headers": {
+        "content-type": "application/xml",
+        "cache-control": "no-cache, must-revalidate",
+        "content-encoding": "gzip",
+        "vary": "Cookie, Accept-Encoding"
+      },
+      "final": "https://web.dev/sitemap.xml",
+      "headersMs": 630,
+      "bytes": 373,
+      "kind": "sitemapindex",
+      "count": 2,
+      "invalid": 0
+    },
+    {
+      "url": "https://web.dev/sitemap_0_of_2.xml",
+      "skip": "The operation was aborted due to timeout",
+      "hops": []
+    },
+    {
+      "url": "https://web.dev/sitemap_1_of_2.xml",
+      "skip": "The operation was aborted due to timeout",
+      "hops": []
+    }
+  ],
+  "sitemapURLs": [],
+  "unvisited": [
+    "https://web.dev/",
+    "https://web.dev/explore/ai",
+    "https://web.dev/discover",
+    "https://web.dev/baseline",
+    "https://web.dev/how-to-use-baseline",
+    "https://web.dev/blog",
+    "https://web.dev/case-studies",
+    "https://web.dev/articles",
+    "https://web.dev/explore/fast",
+    "https://web.dev/explore/learn-core-web-vitals",
+    "https://web.dev/identity",
+    "https://web.dev/explore/progressive-web-apps",
+    "https://web.dev/explore/payments",
+    "https://web.dev/explore/notifications",
+    "https://web.dev/explore/how-to-optimize-inp",
+    "https://web.dev/explore/reliable",
+    "https://web.dev/explore/react",
+    "https://web.dev/explore/animations",
+    "https://web.dev/explore/mini-apps",
+    "https://web.dev/explore/media",
+    "https://web.dev/explore/secure",
+    "https://web.dev/explore/webassembly",
+    "https://web.dev/explore/devices",
+    "https://web.dev/explore/discoverable",
+    "https://web.dev/explore/test-automation",
+    "https://web.dev/explore/angular",
+    "https://web.dev/case-studies/vitals-business-impact",
+    "https://web.dev/articles/optimize-cwv-business",
+    "https://web.dev/articles/lcp",
+    "https://web.dev/articles/cls",
+    "https://web.dev/articles/inp",
+    "https://web.dev/articles/defining-core-web-vitals-thresholds",
+    "https://web.dev/articles/vitals-measurement-getting-started",
+    "https://web.dev/articles/vitals-tools",
+    "https://web.dev/articles/vitals-field-measurement-best-practices",
+    "https://web.dev/articles/crux-and-rum-differences",
+    "https://web.dev/articles/lab-and-field-data-differences",
+    "https://web.dev/articles/debug-layout-shifts",
+    "https://web.dev/articles/debug-performance-in-the-field",
+    "https://web.dev/articles/optimize-lcp",
+    "https://web.dev/articles/optimize-cls",
+    "https://web.dev/articles/optimize-inp",
+    "https://web.dev/articles/top-cwv",
+    "https://web.dev/articles/carousel-best-practices",
+    "https://web.dev/articles/cookie-notice-best-practices",
+    "https://web.dev/articles/font-best-practices",
+    "https://web.dev/articles/tag-best-practices",
+    "https://web.dev/articles/embed-best-practices",
+    "https://web.dev/articles/css-web-vitals",
+    "https://web.dev/articles/user-centric-performance-metrics",
+    "https://web.dev/articles/fid",
+    "https://web.dev/blog/inp-cwv-launch",
+    "https://web.dev/articles/tbt",
+    "https://web.dev/articles/ttfb",
+    "https://web.dev/articles/fcp",
+    "https://web.dev/articles/overloaded-server",
+    "https://web.dev/shows"
+  ],
+  "comparison": {
+    "changes": [],
+    "previousFindings": []
+  },
+  "ended": "2026-12-27T05:53:24.426Z",
+  "summary": {
+    "html": 1,
+    "attempted": 1,
+    "renderedBoth": 1,
+    "findings": 3,
+    "gateErrors": 0,
+    "incomplete": false
+  }
+}

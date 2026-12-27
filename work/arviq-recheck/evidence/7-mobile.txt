@@ -1,0 +1,65 @@
+PILLAR 03 — STRATEGIC GROWTH
+ROI-DRIVEN GOOGLE ADS & PERFORMANCE MARKETING
+
+Arviq Digital Solution manages full-funnel Google Ads and paid social growth campaigns for Indian SMBs. By integrating Performance Max (PMax), search intent segmentation, and server-side conversion tracking, we direct paid advertising spend toward qualified sales opportunities rather than hollow impressions, driving measurable revenue growth.
+
+AUDIT MY GOOGLE ADS ACCOUNT
+VIEW ALL SERVICES
+OUR HIGH-INTENT ACQUISITION FRAMEWORK
+
+How we eliminate wasted budget and engineer predictable pipeline for Indian commercial clients.
+
+01. High-Intent Search Ads
+IN-MARKET LEAD CAPTURE
+
+We bid exclusively on commercial and transactional queries where prospective clients actively seek solutions, shielding your budget with daily negative keyword pruning.
+
+02. Performance Max (PMax)
+CROSS-NETWORK OMNIPRESENCE
+
+We deploy Google's machine learning across YouTube, Maps, Search, and Gmail, feeding custom audience signals and verified buyer demographics.
+
+03. Closed-Loop Attribution
+CONVERSION API & CRM SYNC
+
+Server-side tracking via Google Tag Manager and direct WhatsApp webhook tracking ensures every inquiry is logged and attributed back to the exact campaign.
+
+ACCOUNT GOVERNANCE & MANAGEMENT TIERS
+
+Transparent paid growth engagements with zero hidden fees or lock-ins.
+
+Engagement Tier	Campaign Channels	Conversion Tracking	Reporting Cadence
+Search Lead Engine	Google Search Ads, Local Map Pack Ads, Call Ads	WhatsApp + Form Leads	Bi-Weekly Strategy
+Performance Max Scale	PMax, Search, YouTube Video Ads, Display Retargeting	Full CRM Integration	Weekly Sprint Review
+Omnichannel Dominance	Google Ads + Meta Ads (Instagram/FB) Funnel Synchronization	Server-Side CAPI	Dedicated Slack / Direct Line
+FREQUENTLY ASKED QUESTIONS
+WHAT MAKES ARVIQ DIGITAL SOLUTION'S GOOGLE ADS MANAGEMENT DIFFERENT?
+
+Unlike agencies focusing on vanity impressions, we optimize specifically for verified business inquiries and return on ad spend (ROAS). We implement rigorous negative keyword lists, tight geographical geo-targeting across Indian commercial hubs, and server-side conversion tracking.
+
+WHAT IS PERFORMANCE MAX (PMAX) AND SHOULD MY INDIAN BUSINESS USE IT?
+
+Performance Max is Google's AI-driven campaign type that serves ads across YouTube, Display, Search, Discover, Gmail, and Maps from a single asset group. When paired with high-quality first-party audience signals and conversion value rules, PMax consistently outperforms single-channel campaigns.
+
+WHAT MINIMUM AD BUDGET IS RECOMMENDED TO ACHIEVE STATISTICALLY SIGNIFICANT RESULTS?
+
+For Indian SMBs, we recommend a minimum monthly media spend of ₹30,000 to ₹50,000. This provides Google's smart bidding algorithms with sufficient conversion volume during the initial 14-day learning phase to accurately optimize target cost-per-acquisition (tCPA).
+
+INNOVATE.
+DELIVER.
+GROW.
+COMPANY
+Home
+Services
+Insights
+About Us
+CAPABILITIES
+Web & App Engineering
+SEO, AEO & GEO
+Google Ads & Social
+Arviq Labs (FYP)
+LEGAL
+Terms & Conditions
+Privacy Policy
+CONNECT
+© 2026 Arviq Digital Solution. All rights reserved.

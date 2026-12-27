@@ -1,0 +1,151 @@
+{
+  "url": "https://gdgnoida.com/teams",
+  "title": "GDG Noida",
+  "meta": [
+    "GDG Noida is a community of developers who are passionate about technology and innovation.",
+    "https://gdgnoida.com",
+    "https://gdgnoida.com"
+  ],
+  "headings": [
+    "Meet the teams",
+    "Abhinav Jha",
+    "Aman Bansal",
+    "Avinash Jha",
+    "Sai Aryan Goswami",
+    "Shubhangi Gupta"
+  ],
+  "anchors": [
+    [
+      "Home",
+      "#home"
+    ],
+    [
+      "Events",
+      "/events"
+    ],
+    [
+      "Teams",
+      "/teams"
+    ],
+    [
+      "Speakers",
+      "#speakers"
+    ],
+    [
+      "About Us",
+      "#about"
+    ],
+    [
+      "Sponsors",
+      "#sponsors"
+    ],
+    [
+      "Testimonials",
+      "#testimonials"
+    ],
+    [
+      "Gallery",
+      "#gallery"
+    ],
+    [
+      "All teams",
+      "/teams"
+    ],
+    [
+      "Design Team",
+      "/teams?team=design"
+    ],
+    [
+      "Event Team",
+      "/teams?team=event-team"
+    ],
+    [
+      "Organisers",
+      "/teams?team=community"
+    ],
+    [
+      "Photography Team",
+      "/teams?team=photography-team"
+    ],
+    [
+      "Production Team",
+      "/teams?team=production-team"
+    ],
+    [
+      "SM & Content Team",
+      "/teams?team=operations"
+    ],
+    [
+      "Team Leads",
+      "/teams?team=core-team"
+    ],
+    [
+      "Website Team",
+      "/teams?team=technical"
+    ],
+    [
+      "AI\nAbhinav Jha\n\nSM Lead",
+      "/volunteer/abhinav-jha"
+    ],
+    [
+      "LinkedIn",
+      "https://www.linkedin.com/in/abhijha301/"
+    ],
+    [
+      "Twitter",
+      "https://x.com/abhi_twts"
+    ],
+    [
+      "AI\nAman Bansal\n\nPhotographer",
+      "/volunteer/aman-bansal"
+    ],
+    [
+      "LinkedIn",
+      "https://www.linkedin.com/in/aman-bansal-aiml-uiux/"
+    ],
+    [
+      "Twitter",
+      "https://x.com/aman_ka_kahna"
+    ],
+    [
+      "AI\nAvinash Jha\n\nVideo Team",
+      "/volunteer/avinash-jha"
+    ],
+    [
+      "LinkedIn",
+      "https://www.linkedin.com/in/beabhi/"
+    ],
+    [
+      "Twitter",
+      "https://x.com/i_avinashjha"
+    ],
+    [
+      "AI\nSai Aryan Goswami\n\nVolunteer",
+      "/volunteer/sai-aryan-goswami"
+    ],
+    [
+      "AI\nShubhangi Gupta\n\nOrganiser",
+      "/volunteer/shubhangi-gupta"
+    ],
+    [
+      "LinkedIn",
+      "https://www.linkedin.com/in/knowshubhangi/"
+    ],
+    [
+      "Twitter",
+      "https://x.com/knowshubhangi"
+    ]
+  ],
+  "ids": [
+    "team-search",
+    "_R_"
+  ],
+  "buttons": [
+    "GDG Noida Logo",
+    "Toggle menu",
+    "Search",
+    "Scroll team filters left",
+    "Scroll team filters right"
+  ],
+  "text": "GDG NOIDA COMMUNITY\n\nMeet the teams\nSearch volunteers by name\nSearch\nAll teams\nDesign Team\nEvent Team\nOrganisers\nPhotography Team\nProduction Team\nSM & Content Team\nTeam Leads\nWebsite Team\n\n5 volunteers\n\nAI\nAbhinav Jha\n\nSM Lead\n\nSM & Content Team\nLinkedIn\nTwitter\nAI\nAman Bansal\n\nPhotographer\n\nPhotography Team\nLinkedIn\nTwitter\nAI\nAvinash Jha\n\nVideo Team\n\nProduction Team\nLinkedIn\nTwitter\nAI\nSai Aryan Goswami\n\nVolunteer\n\nWebsite Team\nAI\nShubhangi Gupta\n\nOrganiser\n\nOrganisers\nLinkedIn\nTwitter"
+}

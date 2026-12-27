@@ -1,0 +1,5 @@
+{
+ "name":"orbit-visibility","private":true,"type":"module","version":"1.0.0","engines":{"node":">=22.19"},
+ "scripts":{"build":"node server/package-skill.mjs && node server/package-web.mjs && vite build","start":"node server/index.mjs","dev":"node server/index.mjs --dev","test":"node --test tests/*.test.mjs"},
+ "dependencies":{"react":"^19.2.0","react-dom":"^19.2.0","framer-motion":"^12.23.0","gsap":"^3.13.0","three":"^0.180.0","lucide-react":"^0.546.0","@fontsource-variable/inter":"^5.2.6","cheerio":"1.2.0","robots-parser":"3.1.2","ipaddr.js":"^2.2.0","fflate":"^0.8.2","vite":"^7.2.0"}
+}
