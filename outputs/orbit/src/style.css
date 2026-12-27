@@ -1,7 +1,9 @@
 :root{font-family:"Inter Variable",system-ui,sans-serif;--bg:#fbfbfa;--paper:white;--ink:#1a191d;--body:#39383e;--muted:#696971;--faint:#82818a;--line:#e6e5e6;--chip:#f4f4f4;--track:#efeeed;--accent:#fa5927;--hot:#d64519;--rose:#fff3eb;--violet:#f8f2ff;--elev:0 12px 42px #2920190e,0 2px 6px #29201908;color-scheme:light;font-synthesis:none;-webkit-font-smoothing:antialiased}
 :root[data-mode=dark]{--bg:#141416;--paper:#1d1d21;--ink:#faf8f6;--body:#e2dfdc;--muted:#afadb6;--faint:#a7a7af;--line:#343339;--chip:#29292f;--track:#26262c;--rose:#371f1b;--violet:#26203b;--hot:#ff936a;--elev:0 15px 44px #0808083d;color-scheme:dark}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-size:14px}
+body{background:var(--bg);color:var(--ink);font-size:14px;margin:0}
+.app{min-height:100vh;display:flex;flex-direction:column}
+main{flex:1}
 button,input,select,a{font:inherit;color:inherit}
 button,.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:none;border:none;padding:0;font-weight:550;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,box-shadow .2s,border .2s,transform .18s;text-decoration:none;letter-spacing:-.018em}
 button:active,.button:active{transform:scale(.975)}
@@ -13,8 +15,9 @@ h1,h2,h3,h4,p{margin:0}
 header{position:relative;z-index:3;background:var(--paper);border-bottom:1px solid var(--line)}
 .bar,.right,nav,.section-title,.stage,.options,.segments,.url,.score,.identity,.source,.head button,.meta,.tools,.actions,.search,.summary,.unit,summary,.observed,.back,.error,.progress{display:flex;align-items:center}
 .bar{height:78px;justify-content:space-between}
-.brand{font-size:28px;letter-spacing:-1.45px;font-weight:720;gap:9px}
-.brand img{width:36px;height:36px}
+.brand{font-size:20px;letter-spacing:-.04em;font-weight:720;gap:9px;text-align:left}
+.brand img{width:34px;height:34px}
+.brand-sub{font-weight:500;color:var(--muted);font-size:16px;letter-spacing:-.01em;margin-left:4px}
 nav{height:100%;gap:36px;margin-left:5%}
 nav button{position:relative;height:100%;color:var(--muted);font-size:14px;font-weight:530;gap:9px}
 nav button:hover,nav button.active,.icon:hover{color:var(--ink)}
@@ -181,6 +184,11 @@ details>p,.evidence{padding:0 24px 21px;line-height:1.6;color:var(--body);overfl
 .tag.Pass{color:#127957;background:#ddf9ed}
 .tag.Review{color:#9d5a00;background:#fff2d6}
 .empty{padding:38px;color:var(--muted);text-align:center}
+.footer{border-top:1px solid var(--line);padding:22px 0;margin-top:48px;color:var(--muted);font-size:13px}
+.foot{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.brand-link{display:inline-flex;align-items:center;background:#0b0b0d;padding:7px 14px;border-radius:10px;border:1px solid var(--line);transition:border-color .2s,transform .18s}
+.brand-link:hover{border-color:var(--faint);transform:translateY(-1px)}
+.brand-link img{height:24px;width:auto;display:block}
 @media(max-width:1120px){
 .wrap{width:90%}.grid{padding:0 17px;grid-template-columns:minmax(0,2.2fr) 1fr .72fr .72fr .72fr 1fr 30px}
 nav{gap:24px;margin:0}.open{font-size:13.5px}.date{font-size:12px}
@@ -195,7 +203,7 @@ nav{gap:24px;margin:0}.open{font-size:13.5px}.date{font-size:12px}
 .grid>*:nth-child(6){display:none}.score{gap:6px}.identity{gap:8px}.actions{gap:5px}.report .section-title{align-items:flex-start;flex-direction:column}
 }
 @media(max-width:680px){
-.wrap{width:90%}.bar{height:110px;flex-wrap:wrap;align-content:space-between;padding-top:14px}.brand{font-size:24px;gap:6px}.brand img{width:31px;height:31px}
+.wrap{width:90%}.bar{height:110px;flex-wrap:wrap;align-content:space-between;padding-top:14px}.brand{font-size:16px;gap:6px}.brand-sub{display:none}.brand img{width:28px;height:28px}
 nav{width:100%;order:3;justify-content:space-between;height:47px;gap:8px}
 nav button{font-size:13px;gap:6px}nav svg{display:block;width:15px;height:15px}
 .install{font-size:12.5px;padding:8px 11px}
@@ -235,7 +243,7 @@ form{margin-top:23px}.segments button{font-size:13px;padding:0 12px;height:34px}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
 @media print{
 :root,:root[data-mode=dark]{--paper:white;--ink:#151516;--muted:#555;--body:#222;--chip:#f3f3f3;--bg:white;--line:#ddd;color-scheme:light}
-header,.back,.actions,.txtlink,.tools,.caption,summary svg,.evidence label{display:none}
+header,.footer,.back,.actions,.txtlink,.tools,.caption,summary svg,.evidence label{display:none}
 .wrap{width:100%}.page{padding:0}.report,.issue{overflow:visible}
 details::details-content{content-visibility:visible;display:block}
 .issue{break-inside:avoid}summary{padding:10px}.evidence{padding:0 15px 10px}

@@ -97,13 +97,6 @@ export default function Sculpture({busy}){
   return ()=>{disposed=true;dispose?.()}
  },[])
  return <div className="art" aria-hidden="true">
-  <svg className="orbits" viewBox="0 0 660 500" fill="none"><g stroke="currentColor" strokeWidth=".9">
-   <ellipse cx="330" cy="248" rx="310" ry="117" transform="rotate(-24 330 248)"/>
-   <ellipse cx="330" cy="248" rx="257" ry="176" strokeDasharray="3 6" transform="rotate(24 330 248)"/>
-   </g><g fill="var(--accent)"><circle cx="53" cy="350" r="4"/><circle cx="571" cy="98" r="5"/></g>
-   <path d="M117 75Q117 88 104 88Q117 88 117 101Q117 88 130 88Q117 88 117 75" fill="#ff8149"/>
-   <path d="M542 343Q542 353 532 353Q542 353 542 363Q542 353 552 353Q542 353 542 343" fill="#9675d9"/>
-  </svg>
   <div className="shadow"/><div className="object"><canvas ref={canvas}/></div>
  </div>
 }

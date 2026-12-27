@@ -48,4 +48,4 @@ const server=createServer(async(req,res)=>{
   res.end(data)
  }catch{fail(404,'File not found')}
 })
-server.listen(port,hostAddr,()=>console.log('Orbit running at http://'+hostAddr+':'+port))
+server.listen(port,hostAddr,()=>console.log('AI Search Visibility Checker (Arviq) running at http://'+hostAddr+':'+port))

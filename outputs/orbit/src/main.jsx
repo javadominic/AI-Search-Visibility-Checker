@@ -160,7 +160,7 @@ function App(){
    if(!result)throw Error('No result received. Check that the local server is running.')
    result.id=crypto.randomUUID()
    save(prev=>[result,...prev].slice(0,40));setReport(result);window.scrollTo(0,0)
-  }catch(e){if(!abort.signal.aborted)error(e.message==='Failed to fetch'?'Unable to connect to Orbit. Check your local server.':e.message)}
+  }catch(e){if(!abort.signal.aborted)error(e.message==='Failed to fetch'?'Unable to connect to the audit server. Check your local server.':e.message)}
   finally{status(null)}
  }
  function action(a,r){
@@ -169,7 +169,7 @@ function App(){
   if(a==='Run again'&&!busy){const i=r.input;switchMode(i.mode);edit({...values,[i.mode]:i.target});setLimit(i.limit);setGroups(i.groups);run(i)}
   if(a==='Remove'){prompt(r);show('remove')}
   if(a==='Export JSON'){
-   const el=document.createElement('a');el.download='orbit-'+title(r).replace(/[^a-z0-9.-]/gi,'-')+'.json'
+   const el=document.createElement('a');el.download='arviq-visibility-'+title(r).replace(/[^a-z0-9.-]/gi,'-')+'.json'
    el.href=URL.createObjectURL(new Blob([JSON.stringify({...r,reviewed:JSON.parse(localStorage.getItem('orb-marks-'+r.id)||'[]')},null,2)],{type:'application/json'}))
    el.click();setTimeout(()=>URL.revokeObjectURL(el.href),3000)
   }
@@ -178,7 +178,7 @@ function App(){
  return <MotionConfig reducedMotion="user">
  <div className="app">
  <header><div className="wrap bar">
- <button className="brand" onClick={()=>navigate('New audit')}><img src="/mark.svg" alt=""/>Orbit</button>
+ <button className="brand" onClick={()=>navigate('New audit')}><img src="/mark.svg" alt=""/><span>AI Search Visibility Checker <small className="brand-sub">| Arviq</small></span></button>
  <nav>{[[ScanLine,'New audit'],[History,'History'],[BookOpen,'Check library']].map(([Icon,t])=><button key={t} className={active===t?'active':''} onClick={()=>navigate(t)} disabled={!!busy}><Icon/>{t}{active===t&&<m.i layoutId="navline"/>}</button>)}</nav>
  <div className="right"><button className="icon" aria-label="Toggle color theme" onClick={()=>toggle(!dark)}>{dark?<Sun/>:<Moon/>}</button><button className="outline install" onClick={()=>show('install')}><Terminal/> Install skill <ArrowUpRight/></button></div>
  </div></header>
@@ -221,6 +221,7 @@ function App(){
  </m.div>}
  </AnimatePresence>
  </main>
+ <footer className="footer"><div className="wrap foot"><span>A product of</span><a className="brand-link" href="https://www.arviqdigitalsolution.live" target="_blank" rel="noopener noreferrer" aria-label="Arviq Digital Solution"><img src="/arviq-logo.png" alt="Arviq Digital Solution"/></a></div></footer>
  {modal&&<Modal close={()=>show('')}>{modal==='install'?<Install/>:modal==='scores'?<ScoreInfo/>:<><h2>Remove audit?</h2><p>This removes {title(pending)} from this browser’s history.</p><div className="actions"><button className="outline" onClick={()=>show('')}>Cancel</button><button className="primary" onClick={()=>{pending.sample?hide([...hidden,pending.id]):save(history.filter(x=>x.id!==pending.id));localStorage.removeItem('orb-marks-'+pending.id);show('')}}>Remove</button></div></>}</Modal>}
  </div></MotionConfig>
 }

@@ -36,7 +36,7 @@ async function request(url,signal,cap=4e6){
  const selected=addresses.find(a=>a.family===4)||addresses[0]
  const start=Date.now()
  const res=await new Promise((ok,fail)=>{
-  const req=(url.protocol==='http:'?http:https).get(url,{agent:false,family:selected.family,lookup:(h,o,cb)=>o?.all?cb(null,[{address:selected.address,family:selected.family}]):cb(null,selected.address,selected.family),signal:AbortSignal.any([signal,AbortSignal.timeout(14500)]),headers:{'User-Agent':'OrbitVisibility/1.0','Accept':'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8','Accept-Encoding':'identity'}},ok)
+  const req=(url.protocol==='http:'?http:https).get(url,{agent:false,family:selected.family,lookup:(h,o,cb)=>o?.all?cb(null,[{address:selected.address,family:selected.family}]):cb(null,selected.address,selected.family),signal:AbortSignal.any([signal,AbortSignal.timeout(14500)]),headers:{'User-Agent':'ArviqVisibilityChecker/1.0','Accept':'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8','Accept-Encoding':'identity'}},ok)
   req.on('error',fail)
  })
  const r={status:res.statusCode,headers:res.headers,ms:Date.now()-start}
@@ -77,7 +77,7 @@ async function live(input,signal,progress){
   let u=new URL(raw)
   for(let i=0;i<6;i++){
    if(!isPolicy&&u.origin!==origin)throw Error('Redirected to another site. Audit the final URL directly.')
-   if(!isPolicy&&policy?.isDisallowed(u.href,'OrbitVisibility'))throw Error('Disallowed by robots.txt')
+   if(!isPolicy&&policy?.isDisallowed(u.href,'ArviqVisibilityChecker'))throw Error('Disallowed by robots.txt')
    if(stopped)throw Error('The site requested a pause.')
    await wait(Math.max(0,last+delay-Date.now()),null,{signal})
    last=Date.now()
@@ -110,7 +110,7 @@ async function live(input,signal,progress){
   limits.push('Could not confirm robots.txt ('+e.message+'); proceeding without robots rules.')
  }
  policy=robots(robotsUrl,robotsText)
- delay=Math.max(delay,(policy.getCrawlDelay('OrbitVisibility')||0)*1000)
+ delay=Math.max(delay,(policy.getCrawlDelay('ArviqVisibilityChecker')||0)*1000)
  const enqueue=s=>{
   try{
    const u=new URL(s,origin)
