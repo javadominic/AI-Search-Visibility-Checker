@@ -1,0 +1,70 @@
+import {chromium} from '/Users/saeed/.codex/skills/search-visibility/node_modules/playwright-core/index.mjs'
+import {readPage} from '../outputs/orbit/skill/scripts/signals.mjs'
+import {liveReport} from '../outputs/orbit/skill/scripts/results.mjs'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+const b=await chromium.launch({channel:'chrome',chromiumSandbox:true})
+const p=await b.newPage({viewport:{width:1440,height:1050},reducedMotion:'reduce'})
+const url='http://127.0.0.1:4199/'
+p.setDefaultTimeout(9000)
+const errors=[]
+p.on('pageerror',e=>errors.push(e.message))
+const btn=name=>p.getByRole('button',{name,exact:true})
+const shot=async (name,selector)=>{await p.waitForTimeout(250);await p.locator(selector).screenshot({path:'work/g-'+name+'.png'})}
+try{
+ await p.goto(url+'?verify=1#keyword')
+ await btn('Search Console').click()
+ assert.match(await p.locator('.gsc').innerText(),/https:\/\/aisearchvisibilitychecker.arviqdigitalsolution.live/)
+ await btn('Install skill').click()
+ const repo=await p.locator('dialog a[target="_blank"]').getAttribute('href')
+ assert.equal(repo,'https://github.com/javadominic/AI-Search-Visibility-Checker')
+ const download=p.waitForEvent('download')
+ await p.locator('dialog a[download]').click()
+ await (await download).saveAs('work/installed-download.zip')
+ await p.keyboard.press('Escape')
+ const paths=['/','/solutions','/how-it-works','/pricing','/about','/privacy','/terms','/help']
+ const origin='https://workshop.example'
+ const entries=paths.map(path=>{
+  const name=path==='/'?'Robotics workshops':path.slice(1).replaceAll('-',' ')
+  return readPage('<html lang="en"><head><title>'+name+'</title><link rel="canonical" href="'+origin+path+'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="'+name+'"></head><body><main><h1>'+name+'</h1><h2>Learn robotics</h2><p>Find the right class.</p>'+(path==='/about'||path==='/how-it-works'?'':'<ul><li>Robotics</li></ul>')+'</main></body></html>',origin+path,{status:200,ms:100,bytes:1200,blocked:[]})
+ })
+ const site=liveReport({mode:'live',target:origin+'/',groups:['SEO','GEO','AEO']},entries,null,[],{origin,id:'guidance-test'})
+ await p.evaluate(s=>{localStorage.setItem('orb-history',JSON.stringify([s]));localStorage.setItem('orb-dark','true')},site)
+ await p.goto(url+'?verify=2')
+ await p.locator('.grid.entry').first().click()
+ await p.locator('#finding-format').waitFor()
+ await p.locator('#plan-page').selectOption({label:'/how-it-works'})
+ await p.locator('.focusField input').fill('Learn robotics')
+ assert.match(await p.locator('.focusAdvice').innerText(),/section headings/)
+ await shot('format','#finding-format')
+ await shot('plan','#site-plan')
+ assert.match(await p.locator('#finding-format .fixBox').innerText(),/numbered steps/)
+ await p.locator('#finding-date select').selectOption({label:'/privacy'})
+ assert.match(await p.locator('#finding-date .fixBox').innerText(),/effective date/)
+ await shot('date','#finding-date')
+ await p.locator('#finding-date .findingFoot button').click()
+ assert.equal(await p.locator('#finding-date .evidenceRows div').count(),8)
+ await p.locator('#finding-date input[type=checkbox]').check()
+ await p.locator('#finding-date .findingFoot button').click()
+ await p.pdf({path:'work/verify-guidance.pdf',format:'A4',printBackground:true,margin:{top:'12mm',bottom:'12mm',left:'10mm',right:'10mm'}})
+ await btn('Toggle color theme').click()
+ await p.setViewportSize({width:375,height:812})
+ await shot('mobile','#finding-format')
+ assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+ await btn('View ranking & content plan').click()
+ await p.setViewportSize({width:1366,height:890})
+ await p.goto(url+'?live=1')
+ await p.getByLabel('Website URL').fill('https://aisearchvisibilitychecker.arviqdigitalsolution.live')
+ await btn('Run audit').click()
+ await p.locator('#site-plan').waitFor({timeout:45000})
+ console.log('live plan', (await p.locator('#site-plan').innerText()).slice(0,260))
+ await p.goto(url+'?compare=3#sites=www.mittyverse.org,aisearchvisibilitychecker.arviqdigitalsolution.live')
+ await btn('Compare sites').click()
+ await p.locator('#site-plan').waitFor({timeout:50000})
+ await btn('Ranking & content plan').click()
+ await p.locator('.siteMatrix tbody tr').nth(1).getByText('Inspect').click()
+ await p.locator('#site-plan').waitFor()
+ console.log('comparison plan', (await p.locator('#site-plan').innerText()).slice(0,240))
+ console.log('Browser errors',errors)
+ assert.deepEqual(errors,[])
+}catch(e){console.log((await p.locator('body').innerText()).slice(0,800),errors);throw e}finally{await b.close()}

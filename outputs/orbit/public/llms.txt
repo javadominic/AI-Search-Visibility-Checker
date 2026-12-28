@@ -8,7 +8,7 @@ AI Search Visibility Checker evaluates how well a site is structured for traditi
 
 ## Capabilities
 
-- **Live URL Audits**: Crawls up to 40 public HTML pages, checking initial HTML, metadata, response timings, `robots.txt` policies, and XML sitemaps.
+- **Live URL Audits**: Crawls discoverable public HTML pages on a single origin without a fixed page count, checking initial HTML, metadata, response timings, `robots.txt` policies, and XML sitemaps.
 - **GitHub Repository Audits**: Reads public source files directly via the GitHub API without executing repository code.
 - **22 Automated Checks**:
   - **SEO (10 checks)**: Unique titles, meta descriptions, canonicals, `lang`, mobile viewport zoom, indexing controls, image `alt` text, internal links, distinct titles, and sitemap discovery.
@@ -16,6 +16,8 @@ AI Search Visibility Checker evaluates how well a site is structured for traditi
   - **GEO (6 checks)**: JSON-LD/Microdata/RDFa structured data, identifiable publisher/author, external supporting sources, explicit dates, Open Graph sharing metadata, and AI search bot access (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`).
 - **Privacy**: Audit reports and history stay in the user's browser (`localStorage`).
 - **IDE Skill**: Includes a downloadable `search-visibility.zip` skill for deeper local source, Lighthouse, and browser-rendered audits.
+
+- **Compare sites**: Compare multiple domains by observed coverage and signal pass rates. Google organic positions require a dated DataForSEO Google Organic Advanced JSON import.
 
 ## Links
 

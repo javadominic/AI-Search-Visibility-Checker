@@ -1,53 +1,8 @@
 // Shared evidence model. Source checks only detect implementation signals.
 import {inspect} from './page.mjs'
 import {load} from 'cheerio'
-const definitions=[
- ['SEO','title','One descriptive title','Use the page topic as the title and add the brand once in the layout.','Inspect the final head and browser tab for a single, unique title.'],
- ['SEO','description','Page description','Summarize the page’s purpose and the visitor’s next step in the description.','Check that the rendered page has one nonempty meta description.'],
- ['SEO','canonical','Preferred URL','Check any HTTP canonical, then specify one absolute preferred URL for equivalent content.','Check that the declared URL returns 200 and matches the intended indexable page.'],
- ['SEO','lang','Document language','Set the HTML lang attribute from the page locale.','Inspect the root element on every language variant.'],
- ['SEO','zoom','Mobile zoom','Set width=device-width, initial-scale=1 and remove zoom restrictions.','Zoom to 200% on a phone. Confirm navigation and actions still work.'],
- ['SEO','index','Indexing controls','Check whether the route should be public. Preserve intentional exclusions.','Inspect both response headers and the final robots meta tag.'],
- ['SEO','alt','Image alternatives','Describe informative images. Give decorative images an empty alt attribute.','Review each image in context and inspect its accessible name.'],
- ['SEO','links','Internal destinations','Update the referring link or restore the missing page.','Follow the affected links and confirm a useful 200 response.'],
- ['SEO','unique','Distinct page titles','Replace the generic fallback with a unique title for each route.','Compare titles across all distinct pages in the sample.'],
- ['SEO','sitemap','Sitemap discovery','Publish an XML sitemap of preferred public pages and reference it in robots.txt.','Fetch the map and confirm that listed URLs resolve to the right pages.'],
- ['AEO','heading','Main heading','Add a persistent, descriptive H1 explaining the subject.','Verify the heading remains clear with animations paused.'],
- ['AEO','body','Readable main text','Serve the central explanation as text in the initial document.','Compare page source with the visible content after scripts run.'],
- ['AEO','structure','Section headings','Use H2 and H3 headings to separate the questions visitors need answered.','Read the headings as an outline and verify they make sense in order.'],
- ['AEO','answer','Question or summary','If helpful, add a direct answer under a descriptive question or a short introductory summary.','Read it in isolation and verify scope, dates and important limitations.'],
- ['AEO','snippet','Snippet eligibility','Review nosnippet and max-snippet directives against publishing intent.','Check the rendered head and HTTP headers for unintended restrictions.'],
- ['AEO','format','Scannable answers','Where useful, add steps, a comparison table or a definition list.','Check that the format fits the question and is accessible on a phone.'],
- ['GEO','schema','Structured data','Add relevant structured data based on visible facts. Avoid adding unrelated types.','Parse the final markup and validate any eligible rich result separately.'],
- ['GEO','entity','Identifiable publisher','Name the publisher or author and link to a supporting profile. Match structured data to visible identity.','Confirm the name and profile agree across the website and external references.'],
- ['GEO','sources','Supporting sources','For factual claims, cite the relevant primary source next to the claim.','Check the link and verify the claim, publication date and scope.'],
- ['GEO','date','Explicit dates','Show a meaningful publication, review or event date when time matters.','Confirm the visible date agrees with the underlying event or change.'],
- ['GEO','social','Sharing metadata','Add an Open Graph title and image with a public URL in the shared layout.','Refresh the social preview and verify that the image loads.'],
- ['GEO','bots','AI search access','Review crawler instructions against the publisher’s choices. Keep training policy separate.','Inspect the robots groups and, if available, confirm delivery in server logs.']
-]
-export const rules=definitions.map(([group,key,title,fix,verify])=>({group,key,title,fix,verify}))
-export function summarize(input,units,mode,limits=[],meta={}){
- const groups=input.groups||['SEO','AEO','GEO']
- const checks=[]
- for(const def of rules.filter(r=>groups.includes(r.group))){
-  let seen=0;const misses=[],hits=[]
-  for(const u of units){
-   const v=u.results[def.key]
-   if(!v)continue
-   seen++
-   const pair=[u.path,String(v[1]||'').slice(0,200)]
-   if(v[0])hits.push(pair);else misses.push(pair)
-  }
-  if(seen)checks.push({...def,seen,misses,hits:hits.slice(0,3),priority:!misses.length?'Pass':['title','zoom','links','index','body','heading'].includes(def.key)?'High':'Review'})
- }
- const scores={}
- for(const group of groups){
-  const cc=checks.filter(x=>x.group===group)
-  const n=cc.reduce((s,x)=>s+x.seen,0)
-  scores[group]=n?Math.round(100*(1-cc.reduce((s,x)=>s+x.misses.length,0)/n)):null
- }
- return {mode,input,checks,scores,limits,units:units.map(({results,...u})=>u),date:new Date().toISOString(),...meta}
-}
+import {summarize} from './results.mjs'
+export {rules,summarize,liveReport} from './results.mjs'
 export function readPage(html,href,info={}){
  const p=inspect(html,href),$=load(html)
  $('script,style,nav,footer,template,[hidden]').remove()
@@ -80,25 +35,11 @@ export function readPage(html,href,info={}){
  social:[!!(p.openGraph.title[0]&&p.openGraph.image[0]),p.openGraph.image.length+' OG images · '+p.openGraph.title.length+' OG titles'],
  bots:blocked?[!blocked.length,blocked.length?'Restricted for '+blocked.join(', '):'Search agents allowed by robots policy']:null
  }
- return {path:new URL(href).pathname,href,title:t,results:result,links:p.links,...info}
-}
-export function liveReport(input,items,map,limits=[],meta={}){
- const good=items.filter(r=>r.results)
- if(!good.length)throw Error('No public HTML was collected. Check the URL and the site’s robots policy.')
- const broken=items.filter(p=>[404,410].includes(p.status))
- for(const p of good){
-  if(good.length>1&&p.title){
-   const other=good.filter(r=>r!==p&&r.title.toLowerCase()===p.title.toLowerCase())
-   p.results.unique=[!other.length,other.length?'Same title as '+other[0].path:p.title]
-  }
-  const known=items.filter(r=>p.links.includes(r.href))
-  if(known.length){
-   const bad=broken.filter(r=>p.links.includes(r.href))
-   p.results.links=[!bad.length,bad.map(r=>r.path+' ('+r.status+')').join(', ')||known.length+' sampled destinations without a 404 or 410']
-  }
- }
- if(map)good[0].results.sitemap=map
- return summarize(input,good.map(({href,links,blocked,robots,...u})=>u),'live',limits,{...meta,attempted:items.length})
+ // Save a bounded outline for the local content planner, never full body copy.
+ const sections=body.find('h2,h3').toArray().map(n=>$(n).text().replace(/\s+/g,' ').trim().slice(0,100)).filter(Boolean)
+ const content={heading:(p.h1[0]||'').slice(0,120),sections:[...new Set(sections)].slice(0,10),
+  lead:!!body.find('p').first().text().trim(),chars:p.chars,questionCount:p.questions.length}
+ return {path:new URL(href).pathname,href,title:t,content,results:result,links:p.links,...info}
 }
 const patterns={
  title:/<title\b|\b(title|generateMetadata|useHead)\s*[:=(]|\btitle\s*:/i,

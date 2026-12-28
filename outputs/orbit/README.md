@@ -2,7 +2,7 @@
 
 A web-based **SEO, AEO, and GEO** visibility audit tool built by [Arviq Digital Solution](https://www.arviqdigitalsolution.live).
 
-Run instant 22-point diagnostics on any **live public URL** or **public GitHub repository** to see how traditional search engines and AI answer engines (ChatGPT, Perplexity, Claude, Google AI Overviews) crawl, parse, and attribute your site.
+Run up to 22 automated checks on any **live public URL** or **public GitHub repository** to review technical and content signals. An audit score cannot establish actual search position or AI citations.
 
 ## Features
 
@@ -11,7 +11,7 @@ Run instant 22-point diagnostics on any **live public URL** or **public GitHub r
   - **AEO (6 checks):** Main H1 heading, readable initial-HTML text, H2/H3 section structure, question/summary answers, snippet eligibility, and scannable tables/lists.
   - **GEO (6 checks):** Structured data (JSON-LD, Microdata, RDFa), identifiable publisher/author, external primary sources, explicit dates, Open Graph metadata, and AI search crawler access (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`).
 - **Two Audit Modes:**
-  - **Live URL:** Crawls 1 to 40 public HTML pages, checking response timings, `robots.txt`, and sitemaps.
+  - **Live URL:** Crawls discoverable public HTML pages without a fixed page count, checking response timings, `robots.txt`, and sitemaps.
   - **GitHub Repo:** Inspects eligible public web source files without executing repository code.
 - **Browser-Private History:** Audit reports and review checkboxes stay in each user's browser (`localStorage`).
 - **Export & Print:** Export full JSON reports or print/save as PDF.
@@ -43,3 +43,38 @@ This project includes:
 - `vercel.json` — Sets `maxDuration: 60` for multi-page live audits
 
 Set the Vercel project **Root Directory** to this folder (`outputs/orbit` if deploying from the monorepo), use `npm run build` as the build command, and `dist` as the output directory.
+
+## Whole website and competitor workflow
+
+Live URL starts at the supplied path and home, follows same-origin HTML links, and discovers XML sitemaps, nested indexes and gzip maps. A browser-managed queue submits small batches to the same audit endpoint until exhausted. Keep the tab open. Each batch rechecks robots.txt. Serverless limits apply per request. The app reports incomplete requests, skipped URLs and rate limits. Stop a runaway crawl with Cancel. GitHub file sampling is independent.
+
+The scope excludes login areas, subdomains, action links, query variants and assets. JS-only or orphan pages may need a separate inventory. Under Audit settings, paste known public URLs from the audited domains to include them. If your site redirects to another host, enter the final URL. The IDE skill adds browser checks.
+
+Select **Compare** beside Live URL and GitHub repo, or open `/#compare`. Press Enter after a live URL to open the first competitor field. Within Compare, use Enter or Add more for each additional site. Empty trailing fields are ignored. You can also paste multiple newline-separated URLs into the first field and choose Compare sites. The first input is the reference site. Results show normalized observation pass rates, denominators, missing coverage, page-level evidence and suggested checks. Scores on pages of different types can diverge. Use the comparison as a research lead. Results cannot establish ranking causality.
+
+Choose a comparison scope.
+
+- **Smart** defaults to 20 URL attempts per site. Choose 15 or 30 to adjust the sample. The queue prioritizes page type diversity, paths similar to the reference site's pages and supplied URLs. Pairing uses path, title and heading words. Review suggested pairs separately from site averages.
+- **Keyword** checks up to 15 candidate URLs, scoring up to five matching pages per site using URL, title and H1 text. With a dated search observation it prioritizes up to five exact organic paths per observed host, skipping query variants. Sites without eligible paths use text matching. Missing positions remain unmeasured. Sampled modes read up to six sitemaps per site.
+- **Full site** has no page cap. The default comparison timer is two minutes per site. Choose 30 seconds, one, two, five or ten minutes, or no limit. Single Live URL audits remain uncapped.
+
+**Stop & next** retains completed checks for the active domain and advances. **Finish now** keeps received pages and ends the comparison. The finished report in browser History shows early stops and unmeasured sites. Keep the tab open until the report appears.
+
+### Google observations
+
+Open **Compare → Keyword** or `/#keyword`. Enter commits a phrase, Backspace on an empty input removes the last one, and multiline paste adds one phrase per line. Click a phrase to review its own observation. The comparison matrix separates organic positions from page relevance. Re-auditing uses the stored observations. Start another search to update them.
+
+- **Live search** works on the local server bound to 127.0.0.1. Enter a SerpApi key in the form or configure `SERPAPI_KEY` on the server. Each search uses one fresh first-page request per phrase for all domains combined. Leave the location blank for the provider default. Google results reflect a search context, so this is not a worldwide rank. The optional paid DataForSEO provider appears when `DATAFORSEO_LOGIN` and `DATAFORSEO_PASSWORD` are set. Search is explicit and separate from the site audit. Never commit provider credentials.
+- **Manual import** opens Google in a new tab. Paste one organic URL per line in rank order. Use explicit numbers such as `3. https://example.org/course` for gaps. Confirm the observed location and device. Local screenshot recognition requires the Tesseract executable with English language data on PATH. It reads the image in memory. Correct every shortened or misread link and exclude ads and maps before confirming. Public deployments offer image preview and manual entry. Dated [DataForSEO Google Organic Advanced JSON](https://docs.dataforseo.com/v3/serp/google/organic/live/advanced/) exports are also supported. When there are multiple observations for a phrase, choose the relevant context.
+- **Search Console** uses the [Google Identity Services token client](https://developers.google.com/identity/oauth2/web/guides/use-token-model) and the [read-only Search Console API](https://developers.google.com/webmaster-tools/v1/how-tos/authorizing). Enable the API in Google Cloud, configure consent and a web OAuth client, and register `https://aisearchvisibilitychecker.arviqdigitalsolution.live` as an authorized JavaScript origin. Add your local origin separately when testing locally. Set the public client ID in `GOOGLE_CLIENT_ID` locally, `VITE_GOOGLE_CLIENT_ID` at build time or in the form. No client secret is needed. Select an authorized property and optionally a three-letter country code and device. Worldwide combines available countries. The view compares two consecutive 28-day windows ending three days before today in Pacific time. It shows up to 1,000 finalized rows per dimension and compares rows present in both periods. The browser holds the token and performance tables in memory while this panel is open. Disconnect clears them locally. Add specific queries to include them in comparisons.
+
+The comparison history and JSON export include selected phrases, imported observations and public URLs. They exclude Google access tokens, provider keys, screenshots and private performance tables. Inputs from manual confirmation or file imports are user-supplied. Direct comparison requires both ranking URLs to be in the crawl. Inspect each observation's time, market and device before comparing.
+
+For large sites browser memory and storage quotas still apply. Use JSON export for archival copies. The site report covers detected HTML and is not an index count.
+
+
+## Repair and content guidance
+
+Findings show the immediate fix and verification criteria above expandable evidence. Select a page to review its brief, check the suggested internal links and copy the plan. The planner uses the scanned HTML and any measured competitors, with no additional network calls. Older history may lack heading or link observations until the next audit.
+
+The **Install skill** panel links to the [project repository](https://github.com/javadominic/AI-Search-Visibility-Checker) and a ZIP built from the skill directory. Each IDE site audit now generates content-plan.md. To compare previously captured audits offline, run `node scripts/plan.mjs own/audit.json peer/audit.json > comparison.md` from the installed skill directory.

@@ -1,3 +1,4 @@
+import {sendReport} from "../server/transport.mjs"
 import {run} from '../server/audit.mjs'
 
 export default async function handler(req,res){
@@ -20,14 +21,14 @@ export default async function handler(req,res){
   if(typeof options==='string')options=JSON.parse(options)
   if(!options||typeof options!=='object'){
    let raw=''
-   for await(const chunk of req){raw+=chunk;if(raw.length>4096)return fail(400,'Invalid input')}
+   for await(const chunk of req){raw+=chunk;if(raw.length>32768)return fail(400,'Invalid input')}
    options=JSON.parse(raw)
   }
   res.writeHead(200,{'Content-Type':'application/x-ndjson','Cache-Control':'no-store'})
   const report=await run(options,AbortSignal.any([controller.signal,AbortSignal.timeout(55000)]),(message,done,total)=>send({message,done,total}))
-  send({report})
+  sendReport(report,send)
  }catch(err){
-  const error=err.code==='ENOTFOUND'?'Could not resolve the domain. Check the address or network.':err.name==='TimeoutError'?'The audit timed out. Try a smaller sample.':err.message
+  const error=err.code==='ENOTFOUND'?'Could not resolve the domain. Check the address or network.':err.name==='TimeoutError'?'The audit timed out. Retry after the host responds.':err.message
   if(!res.headersSent)return fail(400,error)
   if(!res.destroyed)send({error})
  }finally{

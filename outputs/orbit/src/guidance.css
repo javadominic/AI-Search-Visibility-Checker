@@ -1,0 +1,197 @@
+/* Report navigation and scan summary */
+.report{--measure:clamp(18px,2.2vw,32px);--subtle:color-mix(in srgb,var(--paper) 55%,var(--bg))}
+.report .scores{gap:0;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:24px 0 14px}
+.report .summary{border:0;border-radius:0;gap:16px;padding:18px var(--measure)}
+.report .summary+.summary{border-left:1px solid var(--line)}
+.report .summary:hover,.report .summary.chosen{background:var(--chip)}
+.report .summary.chosen{box-shadow:inset 0 -2px var(--accent)}
+.report .summary:focus-visible{outline-offset:-4px}
+.report .score.big{width:52px;height:52px;font-size:18px}
+.report .score.big svg{stroke-width:2}
+.report .scope-card{background:transparent;border:0;margin:12px 0 0;padding:0;font-size:12.5px}
+.report .scope-counts{color:var(--muted)}
+.report .scope-counts b{font-weight:550;color:var(--body)}
+.report .scope-card summary,.scanLimits summary{width:fit-content;gap:6px;font-size:12.5px;padding:7px 0;font-weight:500;color:var(--muted)}
+.scanLimits summary:hover,.scanLimits details[open] summary{color:var(--ink)}
+.scanLimits svg,.report .scope-card summary svg{width:14px;height:14px}
+.scanLimits p{padding:2px 0;font-size:13px;color:var(--muted);line-height:1.6;max-width:90ch;overflow-wrap:anywhere}
+.scanLimits>p{color:var(--body)}
+.reportLayout{margin-top:20px;min-width:0}
+#report-tabs,.areaFilter,.findingFoot,.findingFoot label,.instructions h4,.findingMeta,.priority,.nextStep,.jumpDetail{display:flex;align-items:center}
+#report-tabs{border-bottom:1px solid var(--line);gap:clamp(16px,2.3vw,36px);margin-bottom:20px;scroll-margin-top:15px}
+#report-tabs button{height:48px;font-size:14px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;gap:7px}
+#report-tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--accent)}
+#report-tabs button:hover,.areaFilter:hover,.findingFoot button:hover,.findingFoot label:hover{color:var(--ink)}
+#report-tabs button span{font-size:12px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--muted);background:var(--track);border-radius:5px;padding:2px 6px}
+#report-tabs svg,.findingFoot svg,.copyPlan svg{width:15px;height:15px}
+.areaFilter{position:relative;color:var(--body)}
+.areaFilter svg{position:absolute;left:9px;pointer-events:none}
+.areaFilter select{font-size:13px;padding:7px 6px 7px 30px;border-radius:6px;background:transparent}
+.areaFilter option{background:var(--paper)}
+.areaFilter select:hover,.exampleLine select:hover{border-color:var(--faint)}
+/* Keep issue, action and pass condition aligned across the report. */
+.findingList,#site-findings>.panel{background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:none}
+.finding{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.38fr);padding:var(--measure);gap:18px var(--measure);overflow-wrap:anywhere;scroll-margin-top:16px}
+.finding+.finding{border-top:1px solid var(--line)}
+.findingHeading{min-width:0}
+.findingMeta{color:var(--muted);flex-wrap:wrap;gap:5px 9px;font-size:12px;line-height:1.5;font-weight:450}
+.findingMeta span+span{border-left:1px solid var(--line);padding-left:9px;line-height:1.1}
+.priority{gap:7px;font-weight:550;color:var(--body)}
+.priority:before{content:'';width:7px;height:7px;border-radius:50%;background:#dd9c2a}
+.priority.High:before{background:#e35c4c}
+.findingHeading h3{font-size:18px;line-height:1.3;margin:7px 0 14px;letter-spacing:-.03em;font-weight:625}
+.exampleLine{font-size:13px;line-height:1.5;color:var(--muted)}
+.exampleLine b,.exampleLine select,.pageEvidence button,.briefPath{font:500 12.5px/1.5 ui-monospace,'SFMono-Regular',Consolas,monospace;color:var(--ink);max-width:100%}
+.exampleLine select{border-radius:5px;padding:4px 7px;background:var(--subtle);min-width:min(100%,76px);text-overflow:ellipsis}
+.exampleLine span{display:block;margin-top:5px}
+.instructions,.pageMatches section .instructions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--measure);text-align:left;align-items:start}
+.instructions .fixBox,.instructions .verifyBox{padding:0;border:none;min-width:0}
+.finding .instructions{border-left:1px solid var(--line);padding-left:var(--measure)}
+.instructions h4,.instructions h4:first-child{color:var(--ink);font-size:14px;font-weight:630;letter-spacing:-.018em;line-height:1.45;margin:0 0 9px;gap:8px}
+.instructions svg{width:16px;height:16px;color:var(--muted)}
+.instructions p,.rankbox .instructions p,.matchedRow .instructions p{font-size:14px;line-height:1.62;font-weight:400;letter-spacing:-.006em;color:var(--body);margin:0;overflow-wrap:anywhere}
+.findingFoot{grid-column:1/-1;justify-content:space-between;gap:8px 15px;flex-wrap:wrap;color:var(--muted);font-size:12.5px}
+.findingFoot button,.findingFoot label{gap:6px;cursor:pointer;min-height:24px}
+.findingFoot button{font-weight:520;color:var(--body)}
+.findingFoot button svg{transition:transform .18s}
+.findingFoot button[aria-expanded=true] svg{transform:rotate(180deg)}
+.findingFoot label{margin-left:auto}
+.findingFoot input{width:15px;height:15px;margin:0;accent-color:var(--ink)}
+.findingFoot label:has(:checked){color:var(--ink)}
+.evidenceRows{grid-column:1/-1}
+.onlyPrint{display:none}
+.evidenceRows>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.38fr);gap:var(--measure);padding:11px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.5;color:var(--body)}
+.reportFilters{display:flex;gap:14px;align-items:center;margin-left:auto}
+#report-tabs .togglePages,.planToggle{font-size:13px;font-weight:530;gap:5px;border:0;height:34px;color:var(--body);margin:0}
+.planToggle svg{width:15px;height:15px}
+.planToggle{margin-top:4px}
+.planPages{min-width:0}
+#report-tabs .togglePages:hover,.planToggle:hover,.findingFoot button:hover{color:var(--hot)}
+.togglePages svg,.planToggle svg{transition:transform .2s}
+.togglePages[aria-expanded=true] svg,.planToggle[aria-expanded=true] svg{transform:rotate(180deg)}
+.pageAnnouncement{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;white-space:nowrap}
+.allPages .findingFoot{grid-column:2;align-self:center}
+.allPages h3{margin-bottom:0}
+.adviceGroup{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.38fr);gap:var(--measure);border-top:1px solid var(--line);padding-top:22px}
+.adviceGroup+.adviceGroup{margin-top:5px}
+.pageEvidence>div+div{margin-top:13px}
+.pageEvidence.shared{display:flex;align-content:flex-start;flex-wrap:wrap;gap:8px 14px;min-width:0}
+.pageEvidence.shared p{order:1;width:100%;font-size:13px;color:var(--muted);line-height:1.5}
+.pageEvidence.shared>div{margin:0;min-width:0;max-width:100%}
+@media screen and (min-width:1051px){
+ .adviceGroup .instructions{position:sticky;align-self:start;top:24px}
+}
+.pageEvidence button{display:block;white-space:normal;overflow-wrap:anywhere;text-align:left;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--faint)}
+.pageEvidence button:hover{color:var(--hot)}
+.pageEvidence span{display:block;font-size:13px;line-height:1.5;margin-top:4px;color:var(--muted)}
+.pageBrief,.planArticle{scroll-margin-top:28px}
+.pageBrief+.pageBrief{border-top:1px solid var(--faint);margin-top:36px;padding-top:32px}
+.briefPath{color:var(--muted);margin-bottom:7px}
+.pageBrief:focus{outline:none}
+.pageBrief:focus .briefPath{color:var(--hot)}
+@media(prefers-reduced-motion:no-preference){
+ .pageBrief:focus .planContext{animation:briefFocus .45s ease-out}
+ @keyframes briefFocus{from{opacity:.25;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+}
+/* The brief has a fixed reading width and independent page controls. */
+.plan{display:grid;grid-template-columns:minmax(220px,26%) minmax(0,1fr);gap:clamp(24px,4vw,68px);color:var(--body);font-size:14px;line-height:1.6;overflow-wrap:anywhere;padding:12px 0}
+.planSettings{align-self:start;position:sticky;top:24px;display:grid;gap:18px}
+.planSettings h3,.plan h4{font-size:17px;font-weight:620;letter-spacing:-.025em;color:var(--ink)}
+.planSettings label{font-size:13px;font-weight:525;display:grid;gap:6px;min-width:0}
+.planSettings input,.planSettings select{color:var(--ink);font-size:14px;font-weight:420;min-width:0;width:100%;height:40px;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--paper)}
+.planSettings input:focus{outline:2px solid var(--accent)}
+.planActions{display:flex;gap:8px;flex-wrap:wrap}
+.planSettings .copyPlan{padding-inline:11px;gap:6px;height:35px;font-size:13px;border-radius:7px}
+.manualCopy textarea{resize:vertical;min-height:105px;width:100%;color:var(--body);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:8px}
+.planArticle{border-left:1px solid var(--line);padding-left:clamp(24px,4vw,68px);max-width:84ch}
+.planContext strong{font-size:22px;font-weight:625;letter-spacing:-.035em;line-height:1.35;color:var(--ink)}
+.plan p{margin-top:4px}
+.plan .planNote,.peerExample,.focusAdvice{margin-top:16px;background:var(--chip);padding:12px 15px;border-radius:6px}
+.planArticle section{margin-top:25px;padding-top:22px;border-top:1px solid var(--line)}
+.plan h4{margin-bottom:10px}
+.plan b{font-weight:590;color:var(--ink)}
+.plan .planTest,.prompt,.nextStep{margin-top:14px}
+.planTest b{margin-right:6px}
+.nextStep{align-items:flex-start;gap:10px}
+.nextStep svg{width:16px;height:16px;margin-top:3px;color:var(--muted)}
+.nextStep p{margin:0}
+.prompt small,.planContext p,.plan .planSub,.plan .planDisclaimer{font-size:13px;color:var(--muted)}
+.plan .planDisclaimer{margin-top:24px}
+.jumpDetail{margin:12px 0 17px;flex-wrap:wrap;gap:10px}
+.jumpDetail button{font-size:13px;height:36px}
+.jumpDetail button:disabled{opacity:.5}
+.evidence>.instructions{margin-bottom:16px}
+.matchedRow details>section .instructions,.rankbox .instructions{margin:9px 0 15px}
+.skillLinks{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.skillLinks .button{margin:0}
+.gsc a{color:var(--hot);overflow-wrap:anywhere}
+.modal .skillLinks a.primary{width:auto}
+
+@media(max-width:1050px){
+ .finding,.adviceGroup{grid-template-columns:1fr}
+ .allPages .findingFoot{grid-column:1}
+ .adviceGroup .instructions{border-top:none;padding:0}
+ .allPages .findingHeading h3{margin-bottom:0}
+ .finding .instructions{border:0;border-top:1px solid var(--line);padding:16px 0 0}
+ .findingHeading h3{margin:6px 0 10px}
+ .exampleLine{display:flex;align-items:center;flex-wrap:wrap;gap:5px 12px}
+ .exampleLine span{margin:0}
+ .report .summary{padding:14px;gap:10px}
+}
+@media(max-width:920px){
+ #report-tabs{flex-wrap:wrap;row-gap:8px;border-bottom:none}
+ .reportFilters{width:100%;justify-content:flex-end}
+}
+@media(max-width:760px){
+ .report .summary{padding:10px 3px;flex-direction:column;gap:4px}
+ .report .summary small{display:none}
+ .report .scope-counts{display:flex;gap:4px 14px}
+ .report .scope-counts b{width:100%}
+ .plan{display:block;padding:0}
+ .planSettings{position:static;gap:12px}
+ .planArticle{border:0;border-top:1px solid var(--line);padding:22px 0 0;margin-top:22px}
+ #report-tabs{gap:0 18px;flex-wrap:wrap;margin-bottom:15px}
+ #report-tabs button{font-size:13px}
+ #report-tabs button svg{display:none}
+}
+@media(max-width:640px){
+ .instructions,.pageMatches section .instructions,.evidenceRows>div{grid-template-columns:1fr;gap:16px}
+ .report{--measure:16px}
+ #report-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;border:0}
+ #report-tabs button{height:40px;justify-content:flex-start;margin:0;border-bottom-color:var(--line)}
+ #report-tabs button svg{display:block}
+ .reportFilters{grid-column:1/-1;margin:12px 0 0;justify-content:space-between}
+ #report-tabs .togglePages svg{display:block}
+ .areaFilter{flex:1}
+ #report-tabs .togglePages+.areaFilter{flex:0 1 auto}
+ .areaFilter select{width:100%}
+ .findingFoot{border-top:1px solid var(--line);padding-top:12px}
+ .findingFoot label{margin:0}
+ .instructions h4,.instructions h4:first-child{margin-bottom:5px}
+ .evidenceRows>div{gap:6px}
+ .findingHeading h3{font-size:17px}
+}
+@media print{
+ .scanLimits details::details-content{content-visibility:visible}
+ .scanLimits summary{display:none}
+ #report-tabs,.findingFoot,.planSettings label,.planActions,.jumpDetail,.planPages,.exampleLine select{display:none}
+ .reportLayout,.findingList,.finding,.plan,.planSettings,.planArticle{display:block;position:static;margin:0;padding:0;border:0}
+ .reportLayout [hidden],.onlyPrint{display:block!important}
+ .finding:not(.allPages),.adviceGroup,.pageEvidence>div,.planArticle section,.prompt,.instructions{break-inside:avoid}
+ .adviceGroup{display:block;padding-top:9px;margin-top:10px}
+ .pageEvidence>div+div{margin-top:6px}
+ .pageEvidence span,.pageEvidence button{font-size:11px}
+ .pageBrief+.pageBrief{break-before:page;padding-top:0;margin-top:0;border:0}
+ .findingHeading,.planContext{break-after:avoid}
+ .finding{padding:13px 0}
+ .findingHeading h3{margin:3px 0 5px;font-size:15px}
+ .plan{break-before:page}
+ .planArticle{max-width:none;margin-top:10px}
+ .instructions,.pageMatches section .instructions{grid-template-columns:1fr 1fr;gap:18px}
+ .finding .instructions{padding:10px 0;border:0}
+ .instructions p,.plan,.exampleLine,.evidenceRows>div{font-size:11px}
+ .exampleLine{display:flex;gap:10px;align-items:center}
+ .exampleLine span{margin:0}
+ .plan h4,.instructions h4{font-size:13px}
+ .evidenceRows>div{grid-template-columns:1fr 2fr;padding:4px 0;break-inside:avoid}
+}

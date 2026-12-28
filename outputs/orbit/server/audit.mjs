@@ -5,7 +5,9 @@ import ipaddr from 'ipaddr.js'
 import {load} from 'cheerio'
 import robots from 'robots-parser'
 import {setTimeout as wait} from 'node:timers/promises'
-import {eligible,rank,sourceReport,readPage,liveReport} from '../skill/scripts/signals.mjs'
+import {gunzipSync} from 'node:zlib'
+import {discover,publicPath} from '../skill/scripts/discovery.mjs'
+import {eligible,rank,sourceReport,readPage} from '../skill/scripts/signals.mjs'
 const agents=['OAI-SearchBot','Claude-SearchBot','PerplexityBot']
 export function validate(raw){
  const url=new URL(raw)
@@ -26,7 +28,7 @@ export function prepare({target,mode,limit,groups}){
  }else if(mode!=='live')throw Error('Choose a supported input.')
  const selected=['SEO','AEO','GEO'].filter(k=>!groups||groups.includes(k))
  if(!selected.length)throw Error('Select at least one area.')
- return {target:url.href,mode,limit:[1,5,10,20,40].includes(limit)?limit:10,groups:selected}
+ return {target:url.href,mode,limit:mode==='live'?'all':([1,5,10,20,40].includes(limit)?limit:10),groups:selected}
 }
 // Resolve and pin a public address for every hop. No cookies, credentials or ambient proxies.
 async function request(url,signal,cap=4e6){
@@ -36,7 +38,8 @@ async function request(url,signal,cap=4e6){
  const selected=addresses.find(a=>a.family===4)||addresses[0]
  const start=Date.now()
  const res=await new Promise((ok,fail)=>{
-  const req=(url.protocol==='http:'?http:https).get(url,{agent:false,family:selected.family,lookup:(h,o,cb)=>o?.all?cb(null,[{address:selected.address,family:selected.family}]):cb(null,selected.address,selected.family),signal:AbortSignal.any([signal,AbortSignal.timeout(14500)]),headers:{'User-Agent':'ArviqVisibilityChecker/1.0','Accept':'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8','Accept-Encoding':'identity'}},ok)
+  const accept=url.pathname==='/robots.txt'?'text/plain, */*;q=0.1':'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
+  const req=(url.protocol==='http:'?http:https).get(url,{agent:false,family:selected.family,lookup:(h,o,cb)=>o?.all?cb(null,[{address:selected.address,family:selected.family}]):cb(null,selected.address,selected.family),signal:AbortSignal.any([signal,AbortSignal.timeout(14500)]),headers:{'User-Agent':'ArviqVisibilityChecker/1.0','Accept':accept,'Accept-Encoding':'identity'}},ok)
   req.on('error',fail)
  })
  const r={status:res.statusCode,headers:res.headers,ms:Date.now()-start}
@@ -47,7 +50,9 @@ async function request(url,signal,cap=4e6){
   if(bytes>cap)throw Error('Response exceeds the audit size limit.')
   chunks.push(chunk)
  }
- return {...r,bytes,text:Buffer.concat(chunks).toString('utf8')}
+ let data=Buffer.concat(chunks)
+ if(data[0]===31&&data[1]===139)data=gunzipSync(data,{maxOutputLength:cap})
+ return {...r,bytes,text:data.toString('utf8')}
 }
 async function github(input,signal,progress){
  const [owner,repo,,ref='HEAD',...dir]=new URL(input.target).pathname.slice(1).split('/')
@@ -69,104 +74,109 @@ async function github(input,signal,progress){
  limits.push(files.length+' of '+paths.length+' eligible web files read'+(index.truncated?' from a truncated tree.':'.'))
  return sourceReport(input,files,limits,{tree:index.sha})
 }
-async function live(input,signal,progress){
- let first=new URL(input.target),origin=first.origin,policy,delay=450,last=0
- const limits=[],seen=new Set(),items=[],queue=[],mapped=[]
- let stopped=false
- const get=async(raw,isPolicy=false)=>{
-  let u=new URL(raw)
-  for(let i=0;i<6;i++){
-   if(!isPolicy&&u.origin!==origin)throw Error('Redirected to another site. Audit the final URL directly.')
-   if(!isPolicy&&policy?.isDisallowed(u.href,'ArviqVisibilityChecker'))throw Error('Disallowed by robots.txt')
-   if(stopped)throw Error('The site requested a pause.')
-   await wait(Math.max(0,last+delay-Date.now()),null,{signal})
-   last=Date.now()
-   const r=await request(u,signal)
-   if(r.status===429)stopped=true
-   if([301,302,303,307,308].includes(r.status)&&r.headers.location){
-    const to=validate(new URL(r.headers.location,u).href)
-    if(to.search)throw Error('Redirect contains query parameters. Try the preferred URL.')
-    if(isPolicy&&(to.hostname.replace(/^www\./,'')!==first.hostname.replace(/^www\./,'')||to.pathname!=='/robots.txt'))throw Error('Cannot verify robots policy. Use the final website URL.')
-    u=to;continue
-   }
-   return {...r,url:u}
-  }
-  throw Error('Too many redirects.')
+export function readPolicy(origin,rp){
+ const url=origin+'/robots.txt'
+ if([404,410].includes(rp.status))return {policy:robots(url,'')}
+ if(rp.status!==200)throw Error('Crawl paused. /robots.txt returned HTTP '+rp.status+' on '+new URL(origin).hostname+'.')
+ const text=(rp.text||'').replace(/^\uFEFF/,'')
+ const html=/^\s*</.test(text)||/<(?:html|head|body)\b/i.test(text)
+ if(html&&(rp.headers?.['cf-mitigated']==='challenge'||/<title[^>]*>\s*(?:just a moment|access denied|verify you are human|attention required|captcha)|\/cdn-cgi\/challenge-platform/i.test(text))){
+  throw Error('Crawl paused. The site returned an access challenge for /robots.txt.')
  }
- progress('Checking crawler permissions')
- let robotsText='',robotsUrl=origin+'/robots.txt'
- try{
-  const rp=await get(origin+'/robots.txt',true)
-  if(rp.status===200&&!/^\s*</.test(rp.text||'')){
-   origin=rp.url.origin
-   first=new URL(first.pathname,origin)
-   robotsUrl=rp.url.href
-   robotsText=rp.text||''
-  }else if(![404,410].includes(rp.status)){
-   limits.push('robots.txt returned HTTP '+rp.status+' or HTML; proceeding without robots rules.')
-  }
- }catch(e){
-  signal.throwIfAborted()
-  limits.push('Could not confirm robots.txt ('+e.message+'); proceeding without robots rules.')
+ // Parse line by line even for a catch-all HTML document (RFC 9309, 2.3.1.5).
+ // Never treat an HTML fallback as affirmative proof of bot access.
+ const policy=robots(url,text)
+ return {policy,warning:html?'The server returned HTML at /robots.txt. Readable crawler rules were applied. AI crawler access is unverified. Serve a plain-text robots.txt at this path.':undefined}
+}
+export function parseMap(xml){
+ if(/^\s*(?:<!doctype\s+html|<html\b)/i.test(xml))throw Error('This URL returns a web page. Publish an XML sitemap or declare the correct URL in robots.txt.')
+ const $=load(xml,{xml:true})
+ const root=$.root().children().first().prop('tagName')?.split(':').pop()?.toLowerCase()
+ const index=root==='sitemapindex'
+ const urls=[]
+ if(index||root==='urlset')$.root().children().first().children().each((_,entry)=>{
+  if(entry.name.split(':').pop()!==(index?'sitemap':'url'))return
+  const loc=$(entry).children().filter((_,e)=>e.name.split(':').pop()==='loc').first().text().trim()
+  if(loc)urls.push(loc)
+ })
+ if(!urls.length)throw Error('Invalid or empty XML sitemap')
+ return index?{valid:true,maps:urls}:{valid:true,urls}
+}
+async function chunk(input,job,signal,progress){
+ let origin=new URL(input.target).origin
+ const isMap=job.stage==='maps'
+ if(!Array.isArray(job.tasks)||!job.tasks.length||job.tasks.length>(isMap?1:8))throw Error('Invalid crawl batch.')
+ const start=Date.now(),entries=[],maps=[]
+ const streaming=job.stream===true&&!isMap
+ let stopped=false,delay=500,last=0
+ async function fetchURL(url,cap){
+  const pause=Math.max(0,last+delay-Date.now())
+  if(Date.now()+pause-start>31500)throw Error('Host crawl delay exceeds the available request window.')
+  await wait(pause,null,{signal})
+  last=Date.now()
+  const res=await request(url,signal,cap)
+  if(res.status===429||res.status===503)stopped=true
+  return res
  }
- policy=robots(robotsUrl,robotsText)
- delay=Math.max(delay,(policy.getCrawlDelay('ArviqVisibilityChecker')||0)*1000)
- const enqueue=s=>{
+ progress('Checking robots.txt')
+ let rp
+ for(let i=0;i<5;i++){
+  const url=new URL('/robots.txt',origin)
+  rp=await fetchURL(url,2e6)
+  if(![301,302,303,307,308].includes(rp.status)||!rp.headers.location)break
+  const dest=validate(new URL(rp.headers.location,url).href)
+  if(dest.hostname.replace(/^www\./,'')!==url.hostname.replace(/^www\./,'')||dest.pathname!=='/robots.txt'||dest.search)throw Error('Check the preferred host for robots.txt.')
+  origin=dest.origin
+ }
+ const {policy,warning}=readPolicy(origin,rp)
+ delay=Math.max(delay,1000*(policy.getCrawlDelay('ArviqVisibilityChecker')||0))
+ if(job.initial){
+  maps.push(...policy.getSitemaps().filter(v=>publicPath(v,origin,true)))
+  maps.push(origin+'/sitemap.xml')
+ }
+ for(const path of job.tasks){
+  if(entries.length&&(Date.now()-start>25000||stopped))break
+  if(typeof path!=='string'||publicPath(path,origin,isMap)!==path)throw Error('Invalid crawl path.')
+  const href=origin+path
+  progress('Reading '+path,entries.length)
+  let status
   try{
-   const u=new URL(s,origin)
-   if(u.origin!==origin||u.search||u.username||u.password||u.pathname.length>800||/\.(?:pdf|png|webp|jpe?g|svg|js|css|gif|ico|mp4|zip|xml|json|txt|woff2?)$|\/(?:signout|logout|cart|delete|unsubscribe)(?:\/|$)/i.test(u.pathname))return
-   if(!seen.has(u.pathname)&&seen.size<2000){queue.push(origin+u.pathname);seen.add(u.pathname)}
-  }catch{}
- }
- enqueue(first.href)
- let map
- const maps=new Set([...policy.getSitemaps().filter(v=>{try{return new URL(v).origin===origin}catch{return false}}),origin+'/sitemap.xml'])
- let count=0
- if(input.groups.includes('SEO'))for(const m of maps){
-  if(++count>3||stopped)break
-  progress('Checking the sitemap')
-  try{
-   const r=await get(m)
-   if(r.status===200){
-    const $=load(r.text,{xml:true})
-    if($('urlset,sitemapindex').length&&$('loc').length){
-     map=[true,'Sitemap discovered at '+r.url.pathname]
-     $('url > loc').slice(0,1000).each((i,e)=>mapped.push($(e).text().trim()))
-     $('sitemap > loc').slice(0,3).each((i,e)=>maps.add($(e).text().trim()))
-    }
+   if(policy.isDisallowed(href,'ArviqVisibilityChecker'))throw Error('Blocked by robots.txt')
+   const r=await fetchURL(new URL(href),isMap?52_428_800:4e6)
+   status=r.status
+   if([301,302,303,307,308].includes(status)&&r.headers.location){
+    const dest=new URL(r.headers.location,href)
+    if(!publicPath(dest.href,origin,isMap))throw Error('Redirect outside public scope to '+dest.origin)
+    if(isMap)entries.push({path,maps:[dest.origin+dest.pathname]})
+    else entries.push({href,path,status,redirect:dest.origin+dest.pathname})
+    continue
    }
-   map??=[false,'No usable map at '+r.url.pathname+' (HTTP '+r.status+')']
-  }catch{limits.push('One sitemap could not be checked.')}
- }
- const finished=new Set()
- while(items.length<input.limit&&!stopped){
-  if(!queue.length)for(const url of mapped.splice(0))enqueue(url)
-  const href=queue.shift()
-  if(!href)break
-  const path=new URL(href).pathname
-  progress('Reading '+path,items.length,input.limit)
-  try{
-   const r=await get(href)
-   if(!items.length&&r.status!==200)throw Error('The page returned HTTP '+r.status+'. Try a public HTML page.')
-   if(r.status!==200||!/html/i.test(r.headers['content-type']||'')){
-    if(!items.length)throw Error('That URL did not return HTML.')
-    items.push({href,path,status:r.status});limits.push(path+' · HTTP '+r.status+' or non-HTML');continue
+   if(status!==200)throw Error('HTTP '+status)
+   if(isMap){
+    entries.push({path,...parseMap(r.text)})
+    continue
    }
-   if(finished.has(r.url.pathname))continue
-   finished.add(r.url.pathname)
-   const page=readPage(r.text,r.url.href,{status:r.status,ms:r.ms,bytes:r.bytes,robots:r.headers['x-robots-tag'],blocked:agents.filter(a=>policy.isDisallowed(r.url.href,a))})
-   items.push(page)
-   for(const link of page.links)enqueue(link)
+   if(!/html/i.test(r.headers['content-type']||''))throw Error('Non-HTML response')
+   const row=readPage(r.text,href,{status,ms:r.ms,bytes:r.bytes,robots:r.headers['x-robots-tag'],blocked:agents.filter(a=>policy.isDisallowed(href,a))})
+   if(warning&&!row.blocked.length)row.results.bots=null
+   row.links=row.links.filter(l=>new URL(l).origin===origin).map(l=>{const u=new URL(l);return u.origin+u.pathname+(u.search?'?variant':'')})
+   for(const v of Object.values(row.results))if(v)v[1]=String(v[1]).slice(0,200)
+   row.title=row.title.slice(0,400)
+   entries.push(row)
   }catch(e){
    signal.throwIfAborted()
-   if(!items.length)throw e
-   limits.push('Skipped '+path+' · '+e.message);items.push({href,path})
+   entries.push({href,path,status,error:e.message})
+  }finally{
+   if(streaming&&!signal.aborted&&entries.at(-1)?.path===path){
+    progress({page:entries.at(-1),origin,warning,maps})
+   }
   }
  }
- if(stopped)limits.push('The site rate-limited this run.')
- return liveReport(input,items,map,['Initial HTML and response timings only. Use the IDE skill for browser rendering, Lighthouse and qualitative review.',...limits],{origin})
+ return {origin,stopped,entries:streaming?[]:entries,maps,warning}
 }
 export async function run(config,signal,progress=()=>{}){
  const input=prepare(config)
- return (input.mode==='live'?live:github)(input,signal,progress)
+ if(input.mode==='github')return github(input,signal,progress)
+ if(config.batch)return chunk(input,config.batch,signal,progress)
+ return discover(input,q=>chunk(input,q.batch,signal,progress),e=>progress(e.message,e.done,e.total))
 }

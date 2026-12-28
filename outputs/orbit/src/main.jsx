@@ -1,14 +1,20 @@
+import {RunStatus} from './RunStatus'
 import React,{useState as state,useEffect as effect,useRef as ref} from 'react'
 import {createRoot} from 'react-dom/client'
 import {motion as m,AnimatePresence,MotionConfig} from 'framer-motion'
-import {ArrowUpRight,ArrowRight,ArrowLeft,ChevronDown,ChevronRight,Globe,Link2,Github,SlidersHorizontal,History,ScanLine,BookOpen,Moon,Sun,Terminal,Ellipsis,X,Check,Download,Copy,RefreshCw,Trash2,FileText,Search,Info,CheckCircle2,LoaderCircle,Code2,Clock3,Printer,ExternalLink,AlertCircle,Filter,CheckCheck} from 'lucide-react'
+import {ArrowUpRight,ArrowRight,ArrowLeft,ChevronDown,ChevronRight,Globe,Link2,Github,SlidersHorizontal,History,ScanLine,BookOpen,Columns2,Moon,Sun,Terminal,Ellipsis,X,Check,Download,Copy,RefreshCw,Trash2,FileText,Search,Info,CheckCircle2,LoaderCircle,Code2,Clock3,Printer,ExternalLink,AlertCircle,Filter,CheckCheck} from 'lucide-react'
 import '@fontsource-variable/inter/wght.css'
 import './style.css'
+import {Finding,ReportLayout} from './Guidance.jsx'
+import {CompareOptions,defaults} from './CompareOptions'
+import {WebsiteInputs,row} from './WebsiteInputs'
+import {collect,draftSites,domain,targets} from './compare.mjs'
+import {Comparison,Coverage} from './Comparison'
 import Sculpture from './Sculpture'
 import register from './register.json'
 import rules from './rules.json'
 const areas=['SEO','AEO','GEO'],names={SEO:'Search engine optimization',AEO:'Answer engine optimization',GEO:'Generative engine optimization'}
-const title=r=>r.mode==='github'?new URL(r.input.target).pathname.slice(1).replace('/tree/',' / '):new URL(r.input.target).hostname.replace(/^www\./,'')+(new URL(r.input.target).pathname==='/'?'':new URL(r.input.target).pathname)
+const title=r=>r.competitors?.length?new URL(r.input.target).hostname.replace(/^www\./,'')+' + '+r.competitors.length:r.mode==='github'?new URL(r.input.target).pathname.slice(1).replace('/tree/',' / '):new URL(r.input.target).hostname.replace(/^www\./,'')+(new URL(r.input.target).pathname==='/'?'':new URL(r.input.target).pathname)
 const fmt=d=>new Date(d).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})
 const shift={initial:{opacity:0,y:7},animate:{opacity:1,y:0},exit:{opacity:0,y:-5},transition:{duration:.22}}
 function stored(key,fallback){
@@ -23,16 +29,19 @@ function Code({value}){
 function Install(){
  const [folder,choose]=state('.agents/skills')
  const loc=folder+'/search-visibility'
- return <><h2>Install the IDE skill</h2><p>Run a source review in your editor, check a build, or use Chrome to measure and recheck a live site.</p>
- <a className="primary button" download href="/search-visibility.zip"><Download/>Download skill<span>ZIP</span></a>
+ return <><h2>Install the IDE skill</h2><p>Audit source code, a build or a live URL. Get page-specific fixes, verification steps and a content plan without a ranking API key.</p>
+ <div className="skillLinks"><a className="primary button" download href="/search-visibility.zip"><Download/>Download skill<span>ZIP</span></a>
+ <a className="button outline" target="_blank" rel="noreferrer" href="https://github.com/javadominic/AI-Search-Visibility-Checker"><Github/>GitHub <ArrowUpRight/></a></div>
  <h3>1. Choose a project skills folder</h3>
  <select value={folder} onChange={e=>choose(e.target.value)}><option value=".agents/skills">Codex / Agent Skills</option><option value=".claude/skills">Claude Code</option><option value=".github/skills">GitHub Copilot</option><option value=".cursor/skills">Cursor</option></select>
  <p>Unzip the folder in your project so the skill file is at <b>{loc}/SKILL.md</b>. For other editors, open SKILL.md as instructions and use the CLI below.</p>
  <h3>2. Install dependencies</h3><p>Use Node 22.19+ in the project root. Live browser checks also need Chrome.</p>
  <Code value={'npm ci --prefix '+loc+' --ignore-scripts --no-audit --no-fund'}/>
- <h3>3. Check the local source</h3><Code value={'node '+loc+'/scripts/source.mjs . > orbit-source.json'}/>
- <p>To use the full skill, reload your editor and ask your agent to run this review.</p>
- <Code value="Use the search-visibility skill to audit this project. Trace issues to source, suggest fixes and verify the built output."/>
+ <h3>3. Check the local source</h3><Code value={'node '+loc+'/scripts/source.mjs . > arviq-source.json'}/>
+ <h3>4. Review a live site</h3><p>Replace the example URL. Choose a fresh output folder for each audit. Open report.md and content-plan.md together.</p>
+ <Code value={'node '+loc+'/scripts/audit.mjs https://example.org/ --out ./visibility-baseline'}/>
+ <p>To update, replace the existing skill files with the new ZIP and repeat dependency setup. Reload your editor and ask your agent to run this review.</p>
+ <Code value="Use the search-visibility skill to audit this project. Trace findings to source, show fixes and pass conditions, and propose a page-by-page content plan. Verify the built output."/>
  <p>For private repositories, work locally. Review generated files before sharing them.</p></>
 }
 function Modal({children,close}){
@@ -46,7 +55,7 @@ function Score({score,big=false}){
  return <div className={'score '+(big?'big':'')}><svg viewBox="0 0 32 32" style={{color}} aria-hidden="true"><circle cx="16" cy="16" r="13" opacity=".16"/><m.circle cx="16" cy="16" r="13" initial={{pathLength:0}} animate={{pathLength:score/100}} transition={{duration:.7,ease:'easeOut'}}/></svg>{score}</div>
 }
 function Badge({r}){
- return <span className="source">{r.mode==='live'?<><Globe/>Live URL</>:<><Github/>GitHub</>}</span>
+ return <span className="source">{r.input.compare?<><Columns2/>Compare</>:r.mode==='live'?<><Globe/>Live URL</>:<><Github/>GitHub</>}</span>
 }
 function Identity({r}){
  const name=title(r)
@@ -81,42 +90,93 @@ function SearchBox({value,change,label}){
 function HistoryView({list,open,action}){
  const [q,set]=state(''),[filter,choose]=state('all')
  return <section className="page"><h1>Audit history</h1><p className="sub">Reports are private to this browser and stored locally.</p>
- <div className="tools"><SearchBox value={q} change={set} label="Search projects"/><select value={filter} onChange={e=>choose(e.target.value)}><option value="all">All sources</option><option value="live">Live URL</option><option value="github">GitHub</option></select></div>
- <ResultsList list={list.filter(r=>title(r).toLowerCase().includes(q.toLowerCase())&&(filter==='all'||r.mode===filter))} open={open} action={action} history/></section>
+ <div className="tools"><SearchBox value={q} change={set} label="Search projects"/><select value={filter} onChange={e=>choose(e.target.value)}><option value="all">All sources</option><option value="live">Live URL</option><option value="compare">Compare sites</option><option value="github">GitHub</option></select></div>
+ <ResultsList list={list.filter(r=>title(r).toLowerCase().includes(q.toLowerCase())&&(filter==='all'||(r.input.compare?'compare':r.mode)===filter))} open={open} action={action} history/></section>
 }
 function ScoreInfo(){
  return <><h2>How scoring works</h2><p>Each area shows the percentage of evaluated signals that passed, rounded to a whole number. For example, 8 passing observations out of 10 gives 80. Unevaluated areas show a dash.</p>
  {areas.map(k=><div key={k}><h3>{k} · {names[k]}</h3><p>{rules.filter(r=>r.group===k).map(r=>r.title).join(' · ')}</p></div>)}
- <p>Live audits count observations across sampled HTML pages. Repository scores reflect matching patterns anywhere in sampled source. Compare the same mode, paths and settings. Some signals, such as article dates, may be irrelevant to a given page.</p>
+ <p>Live audits count observations across discovered HTML pages. Repository scores reflect matching patterns anywhere in sampled source. Compare the same mode, paths and settings. Some signals, such as article dates, may be irrelevant to a given page.</p>
  <p>These diagnostic scores cannot determine rankings, real AI answers or citations. Inspect the evidence before changing your site.</p></>
 }
-function Report({report:r,action,back,previous}){
- const [tab,setTab]=state('Findings'),[group,setGroup]=state('All'),[marked,setMarked]=stored('marks-'+r.id,[])
- const source=r.mode==='github',units=source?'files':'pages'
- const changes=r.checks.filter(x=>x.misses.length)
- const filtered=r.checks.filter(x=>group==='All'||x.group===group).filter(x=>tab==='Passed'?!x.misses.length:x.misses.length).sort((a,b)=>Number(b.priority==='High')-Number(a.priority==='High'))
- const times=r.units.map(x=>x.ms).filter(Number.isFinite)
- return <section className="page report">
+function Report({report,action,back,previous,update}){
+ const [idx,select]=state(0)
+ const all=[report,...(report.otherPhrases||[])]
+ const active=all[idx]
+ const hosts=report.input.phrases?.length>1?targets(report.input.target,report.input.others).map(s=>domain(s.target)):[]
+ return <>
+ {report.input.phrases?.length>1&&<section className="queryReports">
  <button className="back" onClick={back}><ArrowLeft/> Back to audits</button>
- <div className="section-title"><h2><Identity r={r}/></h2><div className="actions"><button className="outline" onClick={()=>window.print()}><Printer/>Print / PDF</button><button className="outline" onClick={()=>action('Export JSON',r)}><Download/>JSON</button><button className="primary" onClick={()=>action('Run again',r)}><RefreshCw/>Re-audit</button></div></div>
+ <h2>Keyword results</h2>
+ <p>Choose a phrase for its ranking evidence, page comparisons and fixes. Print saves the selected view. JSON includes all phrases.</p>
+ <div className="matrix queryMatrix"><table><thead><tr><th>Phrase</th><th>Search context</th>{hosts.map(host=><th key={host}>{host}</th>)}</tr></thead>
+ <tbody>{all.map((r,j)=>{
+  const snap=r.snapshots?.[0]
+  return <tr key={r.input.keyword} className={j===idx?'current':''}>
+  <td><button aria-pressed={j===idx} onClick={()=>select(j)}>{r.input.keyword}</button></td>
+  <td>{snap?snap.location+' · '+snap.language+' · '+snap.device:'Relevance only'}</td>
+  {hosts.map(host=>{
+   const match=snap?.rows.find(row=>row.domain===host)
+   return <td key={host}>{match?<a href={match.url} target="_blank" rel="noreferrer">#{match.rank}</a>:snap?'Not observed':'—'}</td>
+  })}</tr>
+ })}</tbody></table></div>
+ {report.missedPhrases?.map(m=><p key={m.keyword}><b>{m.keyword}</b> · {m.reason}</p>)}
+ </section>}
+ <ReportBody key={active.id} report={active} action={(name,r)=>action(name,['Run again','Export JSON'].includes(name)?report:r)} back={back} previous={idx||all.length>1?null:previous} update={update} multi={report.input.phrases?.length>1}/>
+ </>
+}
+const noPeers=[]
+function ReportBody({report:root,action,back,previous,update,multi}){
+ const [selected,choose]=state(0)
+ const [tab,setTab]=state('Findings')
+ function showPanel(panel){
+  setTab(panel)
+  requestAnimationFrame(()=>document.getElementById('report-tabs')?.scrollIntoView({block:'start'}))
+ }
+ const r=selected?root.competitors[selected-1]:root
+ return <section className="page report">
+ {!multi&&<button className="back" onClick={back}><ArrowLeft/> Back to audits</button>}
+ <div className="section-title"><h2>{root.input.compare?'Compare websites':<Identity r={root}/>}</h2><div className="actions"><button className="outline" onClick={()=>window.print()}><Printer/>Print / PDF</button><button className="outline" onClick={()=>action('Export JSON',root)}><Download/>JSON</button><button className="primary" onClick={()=>action('Run again',root)}><RefreshCw/>Re-audit</button></div></div>
+ {root.input.compare&&<><Comparison report={root} selected={selected} choose={i=>{choose(i);setTab('Findings')}} showPanel={showPanel} update={update}/><h2 className="siteLabel">{new URL(r.input.target).hostname}</h2></>}
+ {r.unavailable?<p className="notice">Could not measure this site. {r.unavailable}</p>:<SiteReport key={selected} tab={tab} setTab={setTab} r={r} peers={selected?noPeers:root.competitors||noPeers} action={action} previous={selected?null:previous}/>}
+ </section>
+}
+function SiteReport({r,action,previous,peers,tab,setTab}){
+ const [group,setGroup]=state('All'),[marked,setMarked]=stored('marks-'+r.id,[])
+ const [expanded,setExpanded]=state([])
+ const source=r.mode==='github',units=source?'files':'pages'
+ const checks=r.checks.filter(x=>group==='All'||x.group===group)
+ const changes=checks.filter(x=>x.misses.length)
+ const multiple=changes.filter(x=>x.misses.length>1).map(x=>x.key)
+ const showingAll=multiple.every(k=>expanded.includes(k))
+ function setPages(keys,open){
+  setExpanded(old=>open?[...new Set([...old,...keys])]:old.filter(k=>!keys.includes(k)))
+ }
+ const filtered=checks.filter(x=>tab==='Passed'?!x.misses.length:x.misses.length).sort((a,b)=>Number(b.priority==='High')-Number(a.priority==='High'))
+ const times=r.units.map(x=>x.ms).filter(Number.isFinite)
+ return <>
  <div className="meta"><Badge r={r}/>{r.sample?'Saved example · ':''}{fmt(r.date)} · {r.units.length} {units} reviewed · {r.checks.length} checks <button onClick={()=>action('scores')} className="txtlink">Scoring guide</button></div>
- <div className="scores">{areas.map(g=><button key={g} className={'summary '+(group===g?'chosen':'')} onClick={()=>{setGroup(group===g?'All':g);if(tab==='Inventory')setTab('Findings')}}>
+ <div className="scores">{areas.map(g=><button key={g} className={'summary '+(group===g?'chosen':'')} onClick={()=>{setGroup(group===g?'All':g);if(tab!=='Passed')setTab('Findings')}}>
  <Score score={r.scores[g]} big/><div><b>{g}</b><small>{names[g]}</small></div>
  </button>)}</div>
  {previous&&<div className="notice">Previous sample · {fmt(previous.date)} · {previous.units.length} {units} · {areas.map(k=>k+' '+(previous.scores[k]??'—')).join(' / ')}. Confirm the same paths were checked before treating a change as a fix.</div>}
  {r.lab&&<p className="hint">Saved Lighthouse medians · {r.lab.map(l=>l.device+' LCP '+(l.LCPms/1000).toFixed(2)+' s').join(' · ')} · 3 runs per device</p>}
  {times.length>0&&<p className="hint">First page · {r.units[0].ms} ms to response headers · {Math.round(r.units[0].bytes/1024)} KB HTML {r.attempted>r.units.length?' · '+r.attempted+' URLs attempted':''}</p>}
- <div className="hint limits">{r.limits.map((l,i)=><div key={i}>{l}</div>)}</div>
- <div className="tools"><div className="segments">{['Findings','Passed','Inventory'].map((t,i)=><button key={t} className={tab===t?'selected':''} onClick={()=>setTab(t)}>{t} {[changes.length,r.checks.length-changes.length,r.units.length][i]}</button>)}</div>
- {tab!=='Inventory'&&<select aria-label="Filter area" value={group} onChange={e=>setGroup(e.target.value)}>{['All',...areas].map(a=><option value={a} key={a}>{a==='All'?'All areas':a}</option>)}</select>}</div>
- <div className="panel">
- {tab==='Inventory'?r.units.map(u=><div className="unit" key={u.path}><b>{u.path}</b><span>{u.status?'HTTP '+u.status+' · '+u.ms+' ms':source?'Source':'HTML'}</span></div>):
- filtered.map(x=><details className="issue" key={x.key}><summary><span className={'tag '+x.priority}>{x.priority}</span><span className="detailname">{x.title}<small>{x.group} · {x.misses.length?source?'Review in source':x.misses.length+' of '+x.seen+' observations flagged':x.seen+' passing'}</small></span>{marked.includes(x.key)&&<CheckCircle2 className="done"/>}<ChevronDown/></summary>
- <div className="evidence"><h4>{x.misses.length?'Evidence':'Passing examples'}</h4>{(x.misses.length?x.misses:x.hits).map(([path,info])=><div className="observed" key={path}><b>{path}</b> {info}</div>)}
- {x.misses.length>0&&<><h4>How to fix</h4>{x.fix}</>}<h4>How to verify</h4>{x.verify}
+ <Coverage site={r}/>
+ {r.limits.length>0&&<div className="scanLimits">
+ {source?<p>{r.limits.at(-1)}</p>:<details><summary>Scan scope and limitations <ChevronDown/></summary><p>{r.limits[0]}</p></details>}
+ {(source?r.limits.slice(0,-1):r.limits.slice(1)).map((l,i)=><p key={i}>{l}</p>)}
+ </div>}
+ <ReportLayout site={r} peers={peers} tab={tab} setTab={setTab} group={group} setGroup={setGroup} areas={areas} findings={changes.length} passed={checks.length-changes.length}
+  pageToggle={multiple.length>0&&{all:showingAll,toggle:()=>setPages(multiple,!showingAll)}}>
+ <div className={tab==='Passed'||tab==='Inventory'?'panel':'findingList'}>
+ {tab==='Inventory'?r.units.map(u=><div className="unit" key={u.path}><b>{u.path}{u.title&&<small>{u.title}</small>}</b><span>{u.status?'HTTP '+u.status+' · '+u.ms+' ms':source?'Source':'HTML'}</span></div>):
+ filtered.map(x=>x.misses.length?<Finding key={x.key} check={x} source={source} open={expanded.includes(x.key)} expand={open=>setPages([x.key],open)} marked={marked.includes(x.key)} toggle={()=>setMarked(marked.includes(x.key)?marked.filter(k=>k!==x.key):[...marked,x.key])}/>:<details className="issue" key={x.key}><summary><span className={'tag '+x.priority}>{x.priority}</span><span className="detailname">{x.title}<small>{x.group} · {x.seen} passing</small></span>{marked.includes(x.key)&&<CheckCircle2 className="done"/>}<ChevronDown/></summary>
+ <div className="evidence"><h4>Passing examples</h4>{x.hits.map(([path,info])=><div className="observed" key={path}><b>{path}</b> {info}</div>)}
+ <h4>How to verify</h4>{x.verify}
  <label><input type="checkbox" checked={marked.includes(x.key)} onChange={()=>setMarked(marked.includes(x.key)?marked.filter(k=>k!==x.key):[...marked,x.key])}/>Mark as reviewed</label></div></details>)}
- {!filtered.length&&tab!=='Inventory'&&<div className="empty">No {tab.toLowerCase()} for this selection.</div>}
- </div></section>
+ {!filtered.length&&tab!=='Inventory'&&<div className="empty">No {tab==='Passed'?'passed checks':'findings'} for this selection.</div>}
+ </div></ReportLayout></>
 }
 function IntroLoader({done}){
  effect(()=>{const t=setTimeout(done,1500);return()=>clearTimeout(t)},[])
@@ -134,7 +194,14 @@ function IntroLoader({done}){
 function App(){
  const [intro,setIntro]=state(()=>!matchMedia('(prefers-reduced-motion: reduce)').matches)
  const [page,go]=state('New audit'),[modal,show]=state(''),[pending,prompt]=state(),[dark,toggle]=stored('dark',false)
- const [mode,switchMode]=state('live'),[values,edit]=state({live:'',github:''}),[limit,setLimit]=state(10),[groups,setGroups]=state(areas)
+ const [draft]=state(()=>draftSites(window.location.hash))
+ const [source,setSource]=state(()=>draft.length>1||['#compare','#keyword'].includes(location.hash)?'compare':location.hash==='#github'?'github':'live')
+ const compare=source==='compare',mode=compare?'live':source
+ const [values,edit]=state({live:draft[0]||'',github:''}),[limit,setLimit]=state(10),[groups,setGroups]=state(areas)
+ const [rows,setRows]=state(()=>draft.length>1?draft.slice(1).map(row):[row('')]),[extra,setExtra]=state('')
+ const [waiting,setWaiting]=state(false)
+ const [options,setOptions]=state(()=>location.hash==='#keyword'?{...defaults,scope:'keyword'}:defaults)
+ const others=rows.map(r=>r.value.trim()).filter(Boolean).join('\n')
  const [history,save]=stored('history',[]),[hidden,hide]=stored('hidden',[]),[report,setReport]=state(null)
  const [busy,status]=state(null),[err,error]=state(''),[filter,settings]=state(false),[warning,warn]=state('')
  const controller=ref(null),field=ref(),config=ref()
@@ -147,31 +214,36 @@ function App(){
   document.addEventListener('pointerdown',outside);document.addEventListener('keydown',esc);window.addEventListener('storage-error',problem)
   return()=>{document.removeEventListener('pointerdown',outside);document.removeEventListener('keydown',esc);window.removeEventListener('storage-error',problem)}
  },[])
- function navigate(t){if(busy&&t!=='New audit')return;go(t);setReport(null);settings(false);window.scrollTo(0,0)}
- function open(r){if(busy)return;setReport(r);window.scrollTo(0,0)}
+ function switchMode(key,route=true){
+  if(busy||waiting)return
+  setSource(key);error('');settings(false)
+  if(route&&source!==key)window.history.pushState(null,'',key==='live'?location.pathname+location.search:'#'+key)
+ }
+ effect(()=>{
+  function restore(){
+   if(busy||waiting)return
+   const draft=draftSites(location.hash)
+   if(location.hash==='#keyword')setOptions(v=>({...v,scope:'keyword'}))
+   if(draft.length){edit(v=>({...v,live:draft[0]}));setRows(draft.length>1?draft.slice(1).map(row):[row('')])}
+   switchMode(draft.length>1||['#compare','#keyword'].includes(location.hash)?'compare':location.hash==='#github'?'github':'live',false)
+   setReport(null);go('New audit')
+  }
+  window.addEventListener('popstate',restore)
+  return ()=>window.removeEventListener('popstate',restore)
+ },[busy,waiting])
+ function navigate(t){if(waiting||busy&&t!=='New audit')return;go(t);setReport(null);settings(false);window.scrollTo(0,0)}
+ function open(r){if(busy||waiting)return;setReport(r);window.scrollTo(0,0)}
  async function run(input){
   if(!input.target.trim()){error(input.mode==='live'?'Enter a public website URL.':'Enter a GitHub repository URL.');field.current?.focus();return}
   navigate('New audit');settings(false);error('')
   const abort=new AbortController();controller.current=abort
   status({message:'Starting the audit'})
   try{
-   const response=await fetch('/api/audit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input),signal:abort.signal})
-   if(!response.ok)throw Error((await response.text()).slice(0,180))
-   const reader=response.body.pipeThrough(new TextDecoderStream()).getReader()
-   let rest='',result
-   while(true){
-    const {value,done}=await reader.read()
-    if(done)break
-    const parts=(rest+value).split('\n');rest=parts.pop()
-    for(const raw of parts){
-     const rec=JSON.parse(raw)
-     if(rec.error)throw Error(rec.error)
-     if(rec.report)result=rec.report
-     else status(rec)
-    }
+   const result=await collect(input,abort.signal,status)
+   for(const group of [result,...(result.otherPhrases||[])]){
+    group.id=crypto.randomUUID()
+    for(const peer of group.competitors||[])peer.id=crypto.randomUUID()
    }
-   if(!result)throw Error('No result received. Check that the local server is running.')
-   result.id=crypto.randomUUID()
    save(prev=>[result,...prev].slice(0,40));setReport(result);window.scrollTo(0,0)
   }catch(e){if(!abort.signal.aborted)error(e.message==='Failed to fetch'?'Unable to connect to the audit server. Check your local server.':e.message)}
   finally{status(null)}
@@ -179,7 +251,7 @@ function App(){
  function action(a,r){
   if(a==='View report')open(r)
   if(a==='scores')show('scores')
-  if(a==='Run again'&&!busy){const i=r.input;switchMode(i.mode);edit({...values,[i.mode]:i.target});setLimit(i.limit);setGroups(i.groups);run(i)}
+  if(a==='Run again'&&!busy){const i=r.input;setOptions({...defaults,scope:i.scope||'full',size:i.size||20,seconds:i.seconds||0,phrases:i.phrases||(i.keyword?[i.keyword]:[]),observations:i.observations||(i.snapshot?[i.snapshot]:[]),settings:i.settings||defaults.settings});switchMode(i.compare?'compare':i.mode);edit({...values,[i.mode]:i.target});setLimit(i.mode==='github'?i.limit:10);setRows(i.compare?(i.others||'').split(/[\s,]+/).filter(Boolean).map(row):[row('')]);setExtra(i.extra||'');setGroups(i.groups);run({...i,scope:i.scope||'full'})}
   if(a==='Remove'){prompt(r);show('remove')}
   if(a==='Export JSON'){
    const el=document.createElement('a');el.download='arviq-visibility-'+title(r).replace(/[^a-z0-9.-]/gi,'-')+'.json'
@@ -199,34 +271,36 @@ function App(){
  {warning&&<div className="notice wrap">{warning}</div>}
  <main>
  <AnimatePresence mode="wait" initial={false}>
- {report?<m.div className="wrap" key={report.id} {...shift}><Report report={report} back={()=>navigate(page)} action={action} previous={list.find(p=>p.input.target===report.input.target&&p.date<report.date&&p.mode===report.mode)}/></m.div>:page==='History'?<m.div key="history" className="wrap" {...shift}><HistoryView list={list} open={open} action={action}/></m.div>:page==='Check library'?<m.div key="lib" className="wrap" {...shift}><Library install={()=>show('install')}/></m.div>:
+ {report?<m.div className="wrap" key={report.id} {...shift}><Report report={report} update={snapshots=>{const next={...report,snapshots};setReport(next);save(h=>h.map(r=>r.id===next.id?next:r))}} back={()=>navigate(page)} action={action} previous={list.find(p=>p.input.target===report.input.target&&p.date<report.date&&p.mode===report.mode&&p.input.scope===report.input.scope&&p.input.keyword===report.input.keyword)}/></m.div>:page==='History'?<m.div key="history" className="wrap" {...shift}><HistoryView list={list} open={open} action={action}/></m.div>:page==='Check library'?<m.div key="lib" className="wrap" {...shift}><Library install={()=>show('install')}/></m.div>:
  <m.div key="home" {...shift}>
- <section className="hero"><div className="wrap stage">
+ <section className="hero"><div className={'wrap stage '+(compare?'expand':mode==='live'&&values.live.trim()?'typing':'')}>
  <Sculpture busy={!!busy}/>
  <div className="launch">
- <h1>Visibility audit<span>.</span></h1>
- <p className="sub">Check your SEO, AEO, and GEO readiness in one place.</p>
- <form onSubmit={e=>{e.preventDefault();if(!busy)run({mode,target:values[mode],limit,groups})}}>
- <div className="segments modes">{[['live',Globe,'Live URL'],['github',Github,'GitHub repo']].map(([k,I,v])=><button type="button" disabled={!!busy} aria-pressed={mode===k} key={k} className={mode===k?'selected':''} onClick={()=>{switchMode(k);error('');field.current?.focus()}}>
- {mode===k&&<m.span layoutId="segment" transition={{type:'spring',stiffness:420,damping:35}}/>}<I/>{v}</button>)}</div>
- <div className={'url '+(err?'invalid':'')}>
- {mode==='live'?<Link2/>:<Github/>}
- <input aria-label={mode==='live'?'Website URL':'GitHub repository'} type="text" ref={field} placeholder={mode==='live'?'https://example.com':'github.com/owner/repo'} value={values[mode]} spellCheck={false} autoComplete="off" autoCapitalize="off" disabled={!!busy} onChange={e=>{edit({...values,[mode]:e.target.value});error('')}}/>
- {busy?<button type="button" key="cancel" className="primary" onClick={()=>controller.current?.abort()}>Cancel <X/></button>:<m.button key="go" whileTap={{scale:.96}} className="primary" type="submit">Run audit <ArrowRight/></m.button>}</div>
+ <h1>{compare?'Compare sites':'Visibility audit'}<span>.</span></h1>
+ <p className="sub">{compare?'See how your SEO, AEO, and GEO compare with competitors.':'Check your SEO, AEO, and GEO readiness in one place.'}</p>
+ <form onSubmit={e=>{e.preventDefault();if(waiting)return;if(compare&&!others){error('Enter at least one competitor URL to compare.');return}if(!busy)run({...(compare?options.scope==='keyword'?options:{scope:options.scope,size:options.size,seconds:options.seconds}:{}),mode,target:values[mode],limit:mode==='live'?'all':limit,groups,extra:mode==='live'?extra:'',compare:mode==='live'&&compare,others:mode==='live'&&compare?others:''})}}>
+ {busy&&compare?<RunStatus run={busy}/>:<>
+ <div className="modeLine"><div className="segments modes" role="group" aria-label="Audit type">{[['live',Globe,'Live URL'],['github',Github,'GitHub repo'],['compare',Columns2,'Compare']].map(([k,I,v])=><button type="button" disabled={!!busy||waiting} aria-pressed={source===k} key={k} className={source===k?'selected':''} onClick={()=>switchMode(k)}>
+ {source===k&&<m.span layoutId="segment" transition={{type:'spring',stiffness:420,damping:35}}/>}<I/>{v}</button>)}</div>
+ </div>
+ {compare&&<CompareOptions waiting={waiting} setWaiting={setWaiting} options={options} change={v=>{setOptions(v);error('')}} sites={[values.live,...rows.map(r=>r.value)]} addSite={v=>{setRows([...rows.filter(r=>r.value.trim()),row(v)]);error('')}} busy={!!busy}/>}
+ <WebsiteInputs waiting={waiting} mode={mode} field={field} value={values[mode]} change={v=>{edit({...values,[mode]:v});error('')}} resume={compare?null:()=>{switchMode('compare');requestAnimationFrame(()=>document.getElementById('peer-'+(rows.find(r=>!r.value.trim())||rows[0])?.id)?.focus())}} rows={compare?rows:[]} setRows={r=>{setRows(r.length?r:[row('')]);if(!compare)switchMode('compare');error('')}} invalid={!!err} busy={!!busy} cancel={()=>controller.current?.abort()}/>
  {err&&<div className="error" role="alert"><AlertCircle/>{err}</div>}
- {busy?<div className="progress" role="status"><LoaderCircle/>{busy.message}{busy.total?' · '+busy.done+' / '+busy.total:''}</div>:
+ {busy?<div className="progress" role="status"><LoaderCircle/>{busy.message}{busy.total?' · '+busy.done+' / '+busy.total+(mode==='live'?(compare&&options.scope!=='full'?' in sample':' discovered'):''):''}</div>:
  <div className="options" ref={config}>
  <button aria-expanded={filter} type="button" onClick={()=>settings(!filter)}><SlidersHorizontal/>Audit settings<ChevronDown/></button>
- <span className="sep"/><span>{mode==='live'?limit===1?'Single page':'Up to '+limit+' pages':'Public repo · '+limit+' files'}</span>
+ <span className="sep"/><span>{mode==='live'?(compare&&options.scope!=='full'?(options.scope==='smart'?'Smart sample':'Keyword'):'Whole website'):'Public repo · '+limit+' files'}</span>
  <span className="sep"/><span>{groups.length===3?'All checks':groups.join(' + ')}</span>
  <AnimatePresence>{filter&&<m.div {...shift} className="pop">
  <h3>Audit settings</h3>
- <label>{mode==='live'?'Page limit':'Source file limit'}<select value={limit} onChange={e=>setLimit(+e.target.value)}>{[1,5,10,20,40].map(n=><option key={n}>{n}</option>)}</select></label>
+ {mode==='github'&&<label>Source file limit<select value={limit} onChange={e=>setLimit(+e.target.value)}>{[1,5,10,20,40].map(n=><option key={n}>{n}</option>)}</select></label>}
+ {mode==='live'&&<div className="otherSites"><label htmlFor="inventory">Additional public URLs (optional)</label><textarea id="inventory" rows="2" value={extra} onChange={e=>setExtra(e.target.value)} placeholder="Paste a list of full URLs, one per line"/><small>Include pages behind JavaScript, or unlinked pages from a CMS. Use only domains in this audit. Omit query strings.</small></div>}
  {areas.map(a=><label key={a}>{a} <small>{names[a]}</small><input type="checkbox" disabled={groups.length===1&&groups.includes(a)} checked={groups.includes(a)} onChange={()=>setGroups(groups.includes(a)?groups.filter(x=>x!==a):[...groups,a])}/></label>)}
- <p>{mode==='live'?'Public HTML, same-site links and response timings. Use the IDE skill for Lighthouse.':'Reads public source files without running repository code. Use the IDE skill for private code.'}</p>
+ <p>{mode==='live'?'Keep this tab open until the scan finishes. Add unlinked URLs here. Sample limits still apply. Imported ranking URLs take priority.':'Reads public source files without running repository code. Use the IDE skill for private code.'}</p>
  <button type="button" className="outline" onClick={()=>settings(false)}>Done <Check/></button>
  </m.div>}</AnimatePresence>
  </div>}
+ </>}
  </form></div></div></section>
  <section className="wrap recent"><div className="section-title"><h2>Recent audits</h2><button disabled={!!busy} onClick={()=>navigate('History')}>View all <ArrowRight/></button></div>
  <ResultsList list={list.slice(0,3)} open={open} action={action}/>

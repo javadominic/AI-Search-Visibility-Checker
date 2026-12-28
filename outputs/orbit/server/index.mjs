@@ -1,3 +1,6 @@
+import {readScreenshot} from './ocr.mjs'
+import {lookupRanks,googleRanks} from './rankings.mjs'
+import {sendReport} from "./transport.mjs"
 import {createServer} from 'node:http'
 import {readFile} from 'node:fs/promises'
 import {resolve,extname,sep} from 'node:path'
@@ -13,6 +16,22 @@ const server=createServer(async(req,res)=>{
  if(!host)return fail(400,'Missing Host header')
  res.setHeader('X-Content-Type-Options','nosniff')
  res.setHeader('X-Frame-Options','DENY')
+ const local=hostAddr==='127.0.0.1'&&['127.0.0.1:'+port,'localhost:'+port].includes(host)
+ if(req.url==='/api/search-options'&&local){
+  res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'})
+  return res.end(JSON.stringify({serpapi:!!process.env.SERPAPI_KEY,dataforseo:!!(process.env.DATAFORSEO_LOGIN&&process.env.DATAFORSEO_PASSWORD),googleClientId:process.env.GOOGLE_CLIENT_ID||''}))
+ }
+ if(req.url==='/api/screenshot'){
+  if(!local||req.method!=='POST'||req.headers.origin!=='http://'+host||req.headers['content-type']!=='image/png')return fail(403,'Use the local app to import an image.')
+  if(running>=2)return fail(429,'Two audits are running. Try again shortly.')
+  running++
+  try{
+   const urls=await readScreenshot(req,AbortSignal.timeout(20000))
+   res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'})
+   res.end(JSON.stringify({urls}))
+  }catch(e){fail(400,e.message)}finally{running--}
+  return
+ }
  if(req.url==='/api/audit'){
   const origin=req.headers.origin
   let validOrigin=!origin
@@ -25,13 +44,20 @@ const server=createServer(async(req,res)=>{
   const send=data=>res.write(JSON.stringify(data)+'\n')
   try{
    let raw=''
-   for await(const chunk of req){raw+=chunk;if(raw.length>4096)return fail(400,'Invalid input')}
+   for await(const chunk of req){raw+=chunk;if(raw.length>32768)return fail(400,'Invalid input')}
    const options=JSON.parse(raw)
    res.writeHead(200,{'Content-Type':'application/x-ndjson','Cache-Control':'no-store'})
+   if(options.mode==='rankings'){
+    if(!local||origin!=='http://'+host)throw Error('Live lookup is available on the local preview only. Import a Google results export here.')
+    const lookup=options.provider==='serpapi'?googleRanks:lookupRanks
+    const snapshot=await lookup(options,AbortSignal.any([controller.signal,AbortSignal.timeout(45000)]))
+    send({report:snapshot})
+    return
+   }
    const report=await run(options,AbortSignal.any([controller.signal,AbortSignal.timeout(120000)]),(message,done,total)=>send({message,done,total}))
-   send({report})
+   sendReport(report,send)
   }catch(err){
-   const error=err.code==='ENOTFOUND'?'Could not resolve the domain. Check the address or network.':err.name==='TimeoutError'?'The audit timed out. Try a smaller sample.':err.message
+   const error=err.code==='ENOTFOUND'?'Could not resolve the domain. Check the address or network.':err.name==='TimeoutError'?'The audit timed out. Retry after the host responds.':err.message
    if(!res.headersSent)return fail(400,error)
    if(!res.destroyed)send({error})
   }finally{running--;res.end()}

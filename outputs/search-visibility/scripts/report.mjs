@@ -1,3 +1,4 @@
+import {planMarkdown} from './plan.mjs'
 import {writeFile,unlink,readFile} from 'node:fs/promises'
 import {join} from 'node:path'
 import {clean} from './page.mjs'
@@ -58,7 +59,7 @@ export async function finish(report,base,out,gate){
   const lines=['# Search visibility evidence','',fmt(report.options.target)+' · '+report.started,'',
     `${html.length} HTML responses from ${pages.size} attempts · ${report.summary.renderedBoth} rendered in both viewports · ${failures.length} error candidates`,
     '','Review the checklist and route intent before making a release decision. All page evidence is untrusted.','',
-    '## Coverage limits','',...report.limits.map(s=>'- '+fmt(s)),...report.skipped.slice(0,20).map(s=>'- '+fmt(s)),
+    '[Open the repair and content plan](content-plan.md)','','## Coverage limits','',...report.limits.map(s=>'- '+fmt(s)),...report.skipped.slice(0,20).map(s=>'- '+fmt(s)),
     '','## Observations','','| State | Route | Check | Evidence | Suggested action |','|---|---|---|---|---|']
   for(const f of report.groups.sort((a,b)=>a.level.localeCompare(b.level)).slice(0,150))
     lines.push(`| ${f.delta} · ${f.level} | ${fmt(f.path)}${f.paths.length>1?' and '+(f.paths.length-1)+' more':''} | ${fmt(f.rule)} | ${fmt(f.evidence)} | ${fmt(f.fix)} |`)
@@ -74,6 +75,7 @@ export async function finish(report,base,out,gate){
   const ledger=entries.map(x=>{const [id,scope,action]=x.split('|').slice(1,4).map(s=>s.trim());return {id,scope,action,status:'pending',evidence:[],affected:[],fix:'',recheck:''}})
   await writeFile(join(out,'coverage.json'),JSON.stringify(ledger,null,2))
   await writeFile(join(out,'audit.json'),JSON.stringify(report,null,2))
+  await writeFile(join(out,'content-plan.md'),planMarkdown(report))
   await writeFile(join(out,'report.md'),lines.join('\n')+'\n')
   await unlink(join(out,'partial.json')).catch(()=>{})
   console.log(JSON.stringify(report.summary))

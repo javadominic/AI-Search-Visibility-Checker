@@ -34,3 +34,21 @@ Use a trusted build directory. Static mode inventories UTF-8 HTML and common ind
 Use matching production origin, seeds, site version label, caps, device profiles and data state. Baseline paths are requeued ahead of ordinary discovery. Keep both paths when pages move. Compare final URL, redirect history and intended replacement before treating content as restored. Track changes in response headers, question headings, sources, schema types, visible text, internal links and lab medians. Compare template siblings and unaffected controls. Verify every row marked “no longer observed” in the evidence. Renew baseline only after review.
 
 When the runtime is unavailable, use direct HTTP reads, a browser, current validators and local performance tools. Save equivalent evidence and complete the checklist. State the precise unmeasured parts if network, browser, dataset or project access fails.
+
+## Local source review in Arviq
+
+Run `node "$SKILL/scripts/source.mjs" . > /path/outside/repo/source.json` from a project root after dependency setup. This command reads local source without uploading, installing or executing the inspected project. It looks for patterns across a sample of up to 500 supported web files, skipping hidden, build, dependency and oversized files. Since shared layouts and dynamic tags can change what ships, follow every signal back to the referenced component and confirm inheritance, route coverage and generated output. Score percentages refer only to the evaluated signals. Follow up with the build or URL review above and use the full register for qualitative and external evidence.
+
+## Local content planning and competitor review
+
+A site or build audit writes content-plan.md alongside report.md. Review the proposed headings against the actual body text and user intent. Identify what is already answered, which claims need evidence, what to link internally, and when to refresh the page. Keep supporting facts and dates authentic. A suggested outline is an editing aid.
+
+For a comparison, run each site into its own directory with equivalent coverage. Reuse the saved observations locally without another crawl or API key.
+
+```sh
+node "$SKILL/scripts/plan.mjs" "$RUN/own/audit.json" "$RUN/peer/audit.json" > "$RUN/comparison.md"
+```
+
+The first file is the reference site. Supply more peer files as needed. A live web report exported as JSON can also be the first file. Report the scope actually scanned. Keep each keyword and its dated search evidence separate. Only cite positions from observed results for the same query, device and market. An absent result is unmeasured. Search Console averages apply to authorized properties. Never infer rank from page scores.
+
+Project source is at [AI Search Visibility Checker](https://github.com/javadominic/AI-Search-Visibility-Checker). The [web checker](https://aisearchvisibilitychecker.arviqdigitalsolution.live) offers live URL audits and comparisons.
