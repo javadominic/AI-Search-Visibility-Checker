@@ -1,4 +1,0 @@
-interface:
-  display_name: "Search Visibility"
-  short_description: "Audit live SEO, AEO and GEO, fix issues and recheck"
-  default_prompt: "Use $search-visibility to audit this site, measure mobile and desktop performance, suggest additions, and verify any requested fixes."

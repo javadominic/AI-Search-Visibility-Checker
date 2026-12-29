@@ -1,0 +1,27 @@
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Dependencies (regenerate: npm install / npm ci)
+node_modules/
+
+# Build output (regenerate: npm run build)
+dist/
+**/public/search-visibility.zip
+**/search-visibility.zip
+
+# Local scratch workspace, caches, logs
+work/
+npm-cache/
+*.log
+
+# Audit evidence & generated artifacts (kept locally, not pushed)
+outputs/*.zip
+outputs/*.html
+outputs/*.png
+outputs/*.pdf
+
+# Secrets / local env (never commit credentials — e.g. SERPAPI_KEY, GOOGLE_CLIENT_ID live in env)
+.env
+.env.*
+*.local
