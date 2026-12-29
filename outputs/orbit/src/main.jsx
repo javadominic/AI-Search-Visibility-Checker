@@ -15,7 +15,7 @@ import {Comparison,Coverage} from './Comparison'
 import Sculpture from './Sculpture'
 import register from './register.json'
 import rules from './rules.json'
-const areas=['SEO','AEO','GEO','SLOP'],names={SEO:'Search engine optimization',AEO:'Answer engine optimization',GEO:'Generative engine optimization',SLOP:'AI-slop risk'}
+const areas=['SEO','AEO','GEO'],names={SEO:'Search engine optimization',AEO:'Answer engine optimization',GEO:'Generative engine optimization',SLOP:'AI-slop risk'}
 const title=r=>r.mode==='text'?'Pasted text':r.competitors?.length?new URL(r.input.target).hostname.replace(/^www\./,'')+' + '+r.competitors.length:r.mode==='github'?new URL(r.input.target).pathname.slice(1).replace('/tree/',' / '):new URL(r.input.target).hostname.replace(/^www\./,'')+(new URL(r.input.target).pathname==='/'?'':new URL(r.input.target).pathname)
 const fmt=d=>new Date(d).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})
 const shift={initial:{opacity:0,y:7},animate:{opacity:1,y:0},exit:{opacity:0,y:-5},transition:{duration:.22}}
@@ -57,7 +57,7 @@ function Score({score,big=false}){
  return <div className={'score '+(big?'big':'')}><svg viewBox="0 0 32 32" style={{color}} aria-hidden="true"><circle cx="16" cy="16" r="13" opacity=".16"/><m.circle cx="16" cy="16" r="13" initial={{pathLength:0}} animate={{pathLength:score/100}} transition={{duration:.7,ease:'easeOut'}}/></svg>{score}</div>
 }
 function Badge({r}){
- return <span className="source">{r.input.compare?<><Columns2/>Compare</>:r.mode==='live'?<><Globe/>Live URL</>:r.mode==='text'?<><FileText/>Pasted text</>:r.mode==='slop'?<><Search/>SLOP check</>:<><Github/>GitHub</>}</span>
+ return <span className="source">{r.input.compare?<><Columns2/>Compare</>:r.mode==='live'?<><Globe/>Live URL</>:(r.mode==='slop'||r.mode==='text')?<><Search/>SLOP check</>:<><Github/>GitHub</>}</span>
 }
 function Identity({r}){
  const name=title(r)
@@ -92,22 +92,35 @@ function SearchBox({value,change,label}){
 function HistoryView({list,open,action}){
  const [q,set]=state(''),[filter,choose]=state('all')
  return <section className="page"><h1>Audit history</h1><p className="sub">Reports are private to this browser and stored locally.</p>
- <div className="tools"><SearchBox value={q} change={set} label="Search projects"/><select value={filter} onChange={e=>choose(e.target.value)}><option value="all">All sources</option><option value="live">Live URL</option><option value="compare">Compare sites</option><option value="github">GitHub</option><option value="text">Pasted text</option><option value="slop">SLOP check</option></select></div>
- <ResultsList list={list.filter(r=>title(r).toLowerCase().includes(q.toLowerCase())&&(filter==='all'||(r.input.compare?'compare':r.mode)===filter))} open={open} action={action} history/></section>
+ <div className="tools"><SearchBox value={q} change={set} label="Search projects"/><select value={filter} onChange={e=>choose(e.target.value)}><option value="all">All sources</option><option value="live">Live URL</option><option value="compare">Compare sites</option><option value="github">GitHub</option><option value="slop">SLOP check</option></select></div>
+ <ResultsList list={list.filter(r=>title(r).toLowerCase().includes(q.toLowerCase())&&(filter==='all'||((r.mode==='slop'||r.mode==='text')?'slop':r.input.compare?'compare':r.mode)===filter))} open={open} action={action} history/></section>
 }
-function SlopCheck({value,change,run,busy,err,error,field,list,open,action}){
- const recent=list.filter(r=>r.mode==='slop').slice(0,6)
+function SlopCheck({url,changeUrl,text,changeText,run,busy,err,error,field,list,open,action}){
+ const [mode,setMode]=state('url'),recent=list.filter(r=>r.mode==='slop'||r.mode==='text').slice(0,6)
+ const canRun=mode==='url'?url.trim().length>0:text.trim().length>=40
  return <section className="page"><h1>SLOP check<span>.</span></h1>
- <p className="sub">Fetch one page and score its AI-slop risk, generic UI patterns and hidden characters. One document, no crawl, no robots.txt.</p>
- <form onSubmit={e=>{e.preventDefault();if(!busy)run({mode:'slop',target:value,groups:areas,limit:'all'})}}>
+ <p className="sub">Score AI-slop risk, generic UI patterns and hidden characters. Check one page, or paste your own copy.</p>
+ <div className="modeLine"><div className="segments" role="group" aria-label="SLOP input type">
+ {[['url',Globe,'Check URL'],['text',FileText,'Paste text']].map(([k,I,v])=><button type="button" disabled={busy} aria-pressed={mode===k} key={k} className={mode===k?'selected':''} onClick={()=>setMode(k)}>{mode===k&&<m.span layoutId="slopmode" transition={{type:'spring',stiffness:420,damping:35}}/>}<I/>{v}</button>)}</div>
+ </div>
+ <form onSubmit={e=>{e.preventDefault();if(busy||!canRun)return;mode==='url'?run({mode:'slop',target:url,groups:['SLOP'],limit:'all'}):run({mode:'text',target:text})}}>
+ {mode==='url'?
  <div className="siteInputs"><div className={'url mainUrl '+(err?'invalid':'')}>
  <Globe/>
- <input aria-label="Page URL" inputMode="url" ref={field} placeholder="https://example.com/pricing" value={value} spellCheck={false} autoComplete="off" autoCapitalize="off" disabled={busy} onChange={e=>{change(e.target.value);error('')}}/>
- <button type="submit" className="primary" disabled={busy}>{busy&&<LoaderCircle/>}Check page <ArrowRight/></button>
- </div></div>
+ <input aria-label="Page URL" inputMode="url" ref={field} placeholder="https://example.com/pricing" value={url} spellCheck={false} autoComplete="off" autoCapitalize="off" disabled={busy} onChange={e=>{changeUrl(e.target.value);error('')}}/>
+ <button type="submit" className="primary" disabled={busy||!canRun}>{busy&&<LoaderCircle/>}Check page <ArrowRight/></button>
+ </div></div>:
+ <div className="siteInputs"><div className="url mainUrl">
+ <FileText/>
+ <textarea aria-label="Text to check" ref={field} rows={4} placeholder="Paste an article, ad, or marketing copy…" value={text} disabled={busy} onChange={e=>{changeText(e.target.value);error('')}} style={{width:'100%',resize:'vertical',minHeight:64,fontFamily:'inherit',fontSize:14,border:'none',outline:'none',background:'transparent',color:'var(--ink)',padding:'14px'}}/>
+ <button type="submit" className="primary" disabled={busy||!canRun}>{busy&&<LoaderCircle/>}Check text <ArrowRight/></button>
+ </div>
+ {text.trim().length>0&&text.trim().length<40&&<p className="hint">Paste at least 40 characters for a meaningful score.</p>}
+ {text.trim().length>=40&&<p className="hint">{text.trim().split(/\s+/).length} words · analyzed locally, no network</p>}>
+ </div>}
  {err&&<div className="error" role="alert"><AlertCircle/>{err}</div>}
  {busy&&<div className="progress" role="status"><LoaderCircle/>{busy}</div>}
- <p className="hint">The public HTML document is read once and analyzed. Nothing is sent to a third party and no other pages are touched.</p>
+ <p className="hint">{mode==='url'?'The public HTML document is read once and analyzed. Nothing is sent to a third party and no other pages are touched.':'Analyzed in this browser only. No crawl, no network request, nothing is sent or stored.'}</p>
  </form>
  {recent.length>0&&<section className="wrap recent"><div className="section-title"><h2>Recent SLOP checks</h2></div>
  <ResultsList list={recent} open={open} action={action} history/></section>}
@@ -163,6 +176,7 @@ function ReportBody({report:root,action,back,previous,update,multi}){
 }
 function SiteReport({r,action,previous,peers,tab,setTab}){
  const isSlopMode=r.mode==='text'||r.mode==='slop'
+ const repAreas=isSlopMode?['SLOP']:areas
  const [group,setGroup]=state(isSlopMode?'SLOP':'All'),[marked,setMarked]=stored('marks-'+r.id,[])
  const [expanded,setExpanded]=state([])
  const showSlop=group==='SLOP'||isSlopMode
@@ -178,10 +192,10 @@ function SiteReport({r,action,previous,peers,tab,setTab}){
  const times=r.units.map(x=>x.ms).filter(Number.isFinite)
  return <>
  <div className="meta"><Badge r={r}/>{r.sample?'Saved example · ':''}{fmt(r.date)} · {r.units.length} {units} reviewed · {r.checks.length} checks <button onClick={()=>action('scores')} className="txtlink">Scoring guide</button></div>
- <div className="scores">{areas.map(g=><button key={g} className={'summary '+(group===g?'chosen':'')} onClick={()=>{setGroup(group===g?'All':g);if(tab!=='Passed')setTab('Findings')}}>
+ <div className="scores">{repAreas.map(g=><button key={g} className={'summary '+(group===g?'chosen':'')} onClick={()=>{setGroup(group===g?'All':g);if(tab!=='Passed')setTab('Findings')}}>
  <Score score={r.scores[g]} big/><div><b>{g}</b><small>{names[g]}</small></div>
  </button>)}</div>
- {previous&&<div className="notice">Previous sample · {fmt(previous.date)} · {previous.units.length} {units} · {areas.map(k=>k+' '+(previous.scores[k]??'—')).join(' / ')}. Confirm the same paths were checked before treating a change as a fix.</div>}
+ {previous&&<div className="notice">Previous sample · {fmt(previous.date)} · {previous.units.length} {units} · {repAreas.map(k=>k+' '+(previous.scores[k]??'—')).join(' / ')}. Confirm the same paths were checked before treating a change as a fix.</div>}
  {r.lab&&<p className="hint">Saved Lighthouse medians · {r.lab.map(l=>l.device+' LCP '+(l.LCPms/1000).toFixed(2)+' s').join(' · ')} · 3 runs per device</p>}
  {times.length>0&&<p className="hint">First page · {r.units[0].ms} ms to response headers · {Math.round(r.units[0].bytes/1024)} KB HTML {r.attempted>r.units.length?' · '+r.attempted+' URLs attempted':''}</p>}
  <Coverage site={r}/>
@@ -190,7 +204,7 @@ function SiteReport({r,action,previous,peers,tab,setTab}){
  {source?<p>{r.limits.at(-1)}</p>:<details><summary>Scan scope and limitations <ChevronDown/></summary><p>{r.limits[0]}</p></details>}
  {(source?r.limits.slice(0,-1):r.limits.slice(1)).map((l,i)=><p key={i}>{l}</p>)}
  </div>}
- <ReportLayout site={r} peers={peers} tab={tab} setTab={setTab} group={group} setGroup={setGroup} areas={areas} findings={changes.length} passed={checks.length-changes.length}
+ <ReportLayout site={r} peers={peers} tab={tab} setTab={setTab} group={group} setGroup={setGroup} areas={repAreas} findings={changes.length} passed={checks.length-changes.length}
   pageToggle={multiple.length>0&&{all:showingAll,toggle:()=>setPages(multiple,!showingAll)}}>
  <div className={tab==='Passed'||tab==='Inventory'?'panel':'findingList'}>
  {tab==='Inventory'?r.units.map(u=><div className="unit" key={u.path}><b>{u.path}{u.title&&<small>{u.title}</small>}</b><span>{u.status?'HTTP '+u.status+' · '+u.ms+' ms':source?'Source':'HTML'}</span></div>):
@@ -220,7 +234,7 @@ function App(){
  const [draft]=state(()=>draftSites(window.location.hash))
  const [source,setSource]=state(()=>draft.length>1||['#compare','#keyword'].includes(location.hash)?'compare':location.hash==='#github'?'github':'live')
  const compare=source==='compare',mode=compare?'live':source
- const [values,edit]=state({live:draft[0]||'',github:'',text:'',slop:''}),[limit,setLimit]=state(10),[groups,setGroups]=state(areas)
+ const [values,edit]=state({live:draft[0]||'',github:'',slop:'',slopText:''}),[limit,setLimit]=state(10),[groups,setGroups]=state(areas)
  const [rows,setRows]=state(()=>draft.length>1?draft.slice(1).map(row):[row('')]),[extra,setExtra]=state('')
  const [waiting,setWaiting]=state(false)
  const [options,setOptions]=state(()=>location.hash==='#keyword'?{...defaults,scope:'keyword'}:defaults)
@@ -259,16 +273,15 @@ function App(){
  async function run(input){
   if(input.mode==='text'){
    if(input.target.trim().length<40){error('Paste at least 40 characters of text.');field.current?.focus();return}
-   navigate('New audit');settings(false);error('')
+   go('SLOP check');settings(false);error('')
    const result=textReport(input.target);result.id=crypto.randomUUID()
    save(prev=>[result,...prev].slice(0,40));setReport(result);window.scrollTo(0,0);return
   }
   if(!input.target.trim()){error(input.mode==='slop'?'Enter the page URL to check.':'Enter a public website URL.');field.current?.focus();return}
-  if(input.mode!=='slop')return
-  try{new URL(input.target.includes('://')?input.target:'https://'+input.target)}catch{error('Enter a valid page URL.');return}
-  settings(false);error('')
-  if(input.mode==='slop')go('SLOP check')
-  else navigate('New audit')
+  if(input.mode==='slop'){
+   try{new URL(input.target.includes('://')?input.target:'https://'+input.target)}catch{error('Enter a valid page URL.');return}
+   settings(false);error('');go('SLOP check')
+  }else{navigate('New audit');settings(false);error('')}
   const abort=new AbortController();controller.current=abort
   status({message:'Starting the audit'})
   try{
@@ -285,7 +298,7 @@ function App(){
   if(a==='View report')open(r)
   if(a==='scores')show('scores')
   if(a==='Run again'&&!busy){const i=r.input
-   if(i.mode==='slop'||i.mode==='text'){edit({...values,[i.mode]:i.target});setGroups(i.groups||['SLOP']);run(i);return}
+   if(i.mode==='slop'||i.mode==='text'){const key=i.mode==='text'?'slopText':'slop';edit({...values,[key]:i.target});setGroups(['SLOP']);run(i);return}
    setOptions({...defaults,scope:i.scope||'full',size:i.size||20,seconds:i.seconds||0,phrases:i.phrases||(i.keyword?[i.keyword]:[]),observations:i.observations||(i.snapshot?[i.snapshot]:[]),settings:i.settings||defaults.settings});switchMode(i.compare?'compare':i.mode);edit({...values,[i.mode]:i.target});setLimit(i.mode==='github'?i.limit:10);setRows(i.compare?(i.others||'').split(/[\s,]+/).filter(Boolean).map(row):[row('')]);setExtra(i.extra||'');setGroups(i.groups);run({...i,scope:i.scope||'full'})}
   if(a==='Remove'){prompt(r);show('remove')}
   if(a==='Export JSON'){
@@ -306,7 +319,7 @@ function App(){
  {warning&&<div className="notice wrap">{warning}</div>}
  <main>
  <AnimatePresence mode="wait" initial={false}>
- {report?<m.div className="wrap" key={report.id} {...shift}><Report report={report} update={snapshots=>{const next={...report,snapshots};setReport(next);save(h=>h.map(r=>r.id===next.id?next:r))}} back={()=>navigate(page)} action={action} previous={list.find(p=>p.input.target===report.input.target&&p.date<report.date&&p.mode===report.mode&&p.input.scope===report.input.scope&&p.input.keyword===report.input.keyword)}/></m.div>:page==='History'?<m.div key="history" className="wrap" {...shift}><HistoryView list={list} open={open} action={action}/></m.div>:page==='SLOP check'?<m.div key="slop" className="wrap" {...shift}><SlopCheck value={values.slop} change={v=>edit({...values,slop:v})} run={run} busy={busy?.message} err={err} error={error} field={field} list={list} open={open} action={action}/></m.div>:page==='Check library'?<m.div key="lib" className="wrap" {...shift}><Library install={()=>show('install')}/></m.div>:
+ {report?<m.div className="wrap" key={report.id} {...shift}><Report report={report} update={snapshots=>{const next={...report,snapshots};setReport(next);save(h=>h.map(r=>r.id===next.id?next:r))}} back={()=>navigate(page)} action={action} previous={list.find(p=>p.input.target===report.input.target&&p.date<report.date&&p.mode===report.mode&&p.input.scope===report.input.scope&&p.input.keyword===report.input.keyword)}/></m.div>:page==='History'?<m.div key="history" className="wrap" {...shift}><HistoryView list={list} open={open} action={action}/></m.div>:page==='SLOP check'?<m.div key="slop" className="wrap" {...shift}><SlopCheck url={values.slop} changeUrl={v=>edit({...values,slop:v})} text={values.slopText} changeText={v=>edit({...values,slopText:v})} run={run} busy={busy?.message} err={err} error={error} field={field} list={list} open={open} action={action}/></m.div>:page==='Check library'?<m.div key="lib" className="wrap" {...shift}><Library install={()=>show('install')}/></m.div>:
  <m.div key="home" {...shift}>
  <section className="hero"><div className={'wrap stage '+(compare?'expand':mode==='live'&&values.live.trim()?'typing':'')}>
  <Sculpture busy={!!busy}/>
@@ -315,32 +328,23 @@ function App(){
  <p className="sub">{compare?'See how your SEO, AEO, and GEO compare with competitors.':'Check your SEO, AEO, and GEO readiness in one place.'}</p>
  <form onSubmit={e=>{e.preventDefault();if(waiting)return;if(compare&&!others){error('Enter at least one competitor URL to compare.');return}if(!busy)run({...(compare?options.scope==='keyword'?options:{scope:options.scope,size:options.size,seconds:options.seconds}:{}),mode,target:values[mode],limit:mode==='live'?'all':limit,groups,extra:mode==='live'?extra:'',compare:mode==='live'&&compare,others:mode==='live'&&compare?others:''})}}>
  {busy&&compare?<RunStatus run={busy}/>:<>
- <div className="modeLine"><div className="segments modes" role="group" aria-label="Audit type">{[['live',Globe,'Live URL'],['github',Github,'GitHub repo'],['compare',Columns2,'Compare'],['text',Terminal,'Paste text']].map(([k,I,v])=><button type="button" disabled={!!busy||waiting} aria-pressed={source===k} key={k} className={source===k?'selected':''} onClick={()=>switchMode(k)}>
+ <div className="modeLine"><div className="segments modes" role="group" aria-label="Audit type">{[['live',Globe,'Live URL'],['github',Github,'GitHub repo'],['compare',Columns2,'Compare']].map(([k,I,v])=><button type="button" disabled={!!busy||waiting} aria-pressed={source===k} key={k} className={source===k?'selected':''} onClick={()=>switchMode(k)}>
  {source===k&&<m.span layoutId="segment" transition={{type:'spring',stiffness:420,damping:35}}/>}<I/>{v}</button>)}</div>
  </div>
  {compare&&<CompareOptions waiting={waiting} setWaiting={setWaiting} options={options} change={v=>{setOptions(v);error('')}} sites={[values.live,...rows.map(r=>r.value)]} addSite={v=>{setRows([...rows.filter(r=>r.value.trim()),row(v)]);error('')}} busy={!!busy}/>}
- {mode==='text'?
- <div className="siteInputs"><div className="url mainUrl" onClick={()=>field.current?.focus()}>
- <FileText/>
- <textarea id="text-input" aria-label="Paste text to check" rows={4} placeholder="Paste an article, ad, or marketing copy…" value={values.text} onChange={e=>{edit({...values,text:e.target.value});error('')}} disabled={busy} style={{width:'100%',resize:'vertical',minHeight:64,fontFamily:'inherit',fontSize:14,border:'none',outline:'none',background:'transparent',color:'var(--ink)',padding:'14px'}}/>
- <button type="submit" className="primary" disabled={busy||values.text.trim().length<40}>Check text <ArrowRight/></button>
- </div>
- {values.text.trim().length>0&&values.text.trim().length<40&&<p className="hint">Paste at least 40 characters for a meaningful score.</p>}
- {values.text.trim().length>=40&&<p className="hint">{values.text.split(/\s+/).length} words · local analysis, no network</p>}
- </div>:
- <WebsiteInputs waiting={waiting} mode={mode} field={field} value={values[mode]} change={v=>{edit({...values,[mode]:v});error('')}} resume={compare?null:()=>{switchMode('compare');requestAnimationFrame(()=>document.getElementById('peer-'+(rows.find(r=>!r.value.trim())||rows[0])?.id)?.focus())}} rows={compare?rows:[]} setRows={r=>{setRows(r.length?r:[row('')]);if(!compare)switchMode('compare');error('')}} invalid={!!err} busy={!!busy} cancel={()=>controller.current?.abort()}/>}
+ <WebsiteInputs waiting={waiting} mode={mode} field={field} value={values[mode]} change={v=>{edit({...values,[mode]:v});error('')}} resume={compare?null:()=>{switchMode('compare');requestAnimationFrame(()=>document.getElementById('peer-'+(rows.find(r=>!r.value.trim())||rows[0])?.id)?.focus())}} rows={compare?rows:[]} setRows={r=>{setRows(r.length?r:[row('')]);if(!compare)switchMode('compare');error('')}} invalid={!!err} busy={!!busy} cancel={()=>controller.current?.abort()}/>
  {err&&<div className="error" role="alert"><AlertCircle/>{err}</div>}
  {busy?<div className="progress" role="status"><LoaderCircle/>{busy.message}{busy.total?' · '+busy.done+' / '+busy.total+(mode==='live'?(compare&&options.scope!=='full'?' in sample':' discovered'):''):''}</div>:
  <div className="options" ref={config}>
  <button aria-expanded={filter} type="button" onClick={()=>settings(!filter)}><SlidersHorizontal/>Audit settings<ChevronDown/></button>
- <span className="sep"/><span>{mode==='text'?'Paste text · SLOP only':mode==='live'?(compare&&options.scope!=='full'?(options.scope==='smart'?'Smart sample':'Keyword'):'Whole website'):'Public repo · '+limit+' files'}</span>
+ <span className="sep"/><span>{mode==='live'?(compare&&options.scope!=='full'?(options.scope==='smart'?'Smart sample':'Keyword'):'Whole website'):'Public repo · '+limit+' files'}</span>
  <span className="sep"/><span>{groups.length===areas.length?'All checks':groups.join(' + ')}</span>
  <AnimatePresence>{filter&&<m.div {...shift} className="pop">
  <h3>Audit settings</h3>
  {mode==='github'&&<label>Source file limit<select value={limit} onChange={e=>setLimit(+e.target.value)}>{[1,5,10,20,40].map(n=><option key={n}>{n}</option>)}</select></label>}
  {mode==='live'&&<div className="otherSites"><label htmlFor="inventory">Additional public URLs (optional)</label><textarea id="inventory" rows="2" value={extra} onChange={e=>setExtra(e.target.value)} placeholder="Paste a list of full URLs, one per line"/><small>Include pages behind JavaScript, or unlinked pages from a CMS. Use only domains in this audit. Omit query strings.</small></div>}
- {mode!=='text'&&areas.map(a=><label key={a}>{a} <small>{names[a]}</small><input type="checkbox" disabled={groups.length===1&&groups.includes(a)} checked={groups.includes(a)} onChange={()=>setGroups(groups.includes(a)?groups.filter(x=>x!==a):[...groups,a])}/></label>)}
- <p>{mode==='text'?'Analyzed in this browser only. No crawl, no network request, nothing is sent or stored.':'Keep this tab open until the scan finishes. Add unlinked URLs here. Sample limits still apply. Imported ranking URLs take priority.'}</p>
+ {areas.map(a=><label key={a}>{a} <small>{names[a]}</small><input type="checkbox" disabled={groups.length===1&&groups.includes(a)} checked={groups.includes(a)} onChange={()=>setGroups(groups.includes(a)?groups.filter(x=>x!==a):[...groups,a])}/></label>)}
+ <p>Keep this tab open until the scan finishes. Add unlinked URLs here. Sample limits still apply. Imported ranking URLs take priority.</p>
  <button type="button" className="outline" onClick={()=>settings(false)}>Done <Check/></button>
  </m.div>}</AnimatePresence>
  </div>}
