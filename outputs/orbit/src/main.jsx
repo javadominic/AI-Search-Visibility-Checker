@@ -53,7 +53,7 @@ function Modal({children,close}){
 }
 function Score({score,big=false}){
  if(score==null)return <span className="muted">—</span>
- const color=score>=80?'var(--green)':score>=60?'var(--amber)':'var(--red)'
+ const color=score>=80?'#1eae78':score>=60?'#f4a323':'#f36b50'
  return <div className={'score '+(big?'big':'')}><svg viewBox="0 0 32 32" style={{color}} aria-hidden="true"><circle cx="16" cy="16" r="13" opacity=".16"/><m.circle cx="16" cy="16" r="13" initial={{pathLength:0}} animate={{pathLength:score/100}} transition={{duration:.7,ease:'easeOut'}}/></svg>{score}</div>
 }
 function Badge({r}){
@@ -206,7 +206,7 @@ function IntroLoader({done}){
  return <m.div className="intro-loader" aria-hidden="true" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0,scale:1.06}} transition={{duration:.45,ease:[.22,1,.36,1]}}>
   <div className="intro-stack">
    <m.svg className="intro-mark" viewBox="0 0 40 40" initial={{rotate:-35,scale:.86,opacity:0}} animate={{rotate:0,scale:1,opacity:1}} transition={{duration:.75,ease:[.22,1,.36,1]}}>
-    <g fill="none" stroke="var(--accent)" strokeWidth="3.4" strokeLinecap="round" transform="rotate(-42 20 20)">
+    <g fill="none" stroke="#ff5c28" strokeWidth="3.4" strokeLinecap="round" transform="rotate(-42 20 20)">
      {[17.7,14,9].map((ry,i)=><m.ellipse key={ry} cx="20" cy="20" rx="18" ry={ry} initial={{pathLength:0,opacity:.25}} animate={{pathLength:1,opacity:1}} transition={{duration:.55,delay:.1+i*.14,ease:[.22,1,.36,1]}}/>)}
     </g>
    </m.svg>

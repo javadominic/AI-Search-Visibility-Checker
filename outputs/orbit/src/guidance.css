@@ -37,8 +37,8 @@
 .findingMeta{color:var(--muted);flex-wrap:wrap;gap:5px 9px;font-size:12px;line-height:1.5;font-weight:450}
 .findingMeta span+span{border-left:1px solid var(--line);padding-left:9px;line-height:1.1}
 .priority{gap:7px;font-weight:550;color:var(--body)}
-.priority:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--amber)}
-.priority.High:before{background:var(--red)}
+.priority:before{content:'';width:7px;height:7px;border-radius:50%;background:#dd9c2a}
+.priority.High:before{background:#e35c4c}
 .findingHeading h3{font-size:18px;line-height:1.3;margin:7px 0 14px;letter-spacing:-.03em;font-weight:625}
 .exampleLine{font-size:13px;line-height:1.5;color:var(--muted)}
 .exampleLine b,.exampleLine select,.pageEvidence button,.briefPath{font:500 12.5px/1.5 ui-monospace,'SFMono-Regular',Consolas,monospace;color:var(--ink);max-width:100%}
