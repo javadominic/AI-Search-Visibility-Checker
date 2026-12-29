@@ -98,7 +98,7 @@ export async function collect(config,signal,onProgress,send=call){
  return first
 }
 async function collectOne(config,signal,onProgress,send){
- if(config.mode==='github')return call(config,signal,onProgress)
+ if(config.mode==='github'||config.mode==='slop')return call(config,signal,onProgress)
  const sites=targets(config.target,config.others||'')
  if(config.compare&&sites.length<2)throw Error('Add at least one different competitor domain.')
  const urls=(config.extra||'').trim().split(/\s+/).filter(Boolean)

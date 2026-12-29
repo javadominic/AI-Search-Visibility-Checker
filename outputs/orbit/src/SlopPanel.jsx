@@ -3,7 +3,7 @@ import {motion as m} from 'framer-motion'
 import {panelData} from './slop.mjs'
 import './slop.css'
 
-const LEVEL={clean:['Clean','#1eae78'],low:['Low','#4f8f6b'],medium:['Moderate','#f4a323'],high:['High','#f36b50']}
+const LEVEL={clean:['Clean','var(--green)'],low:['Low','color-mix(in srgb,var(--green) 60%,var(--muted))'],medium:['Moderate','var(--amber)'],high:['High','var(--red)']}
 
 function Ring({score,level,big=true}){
  const [label,color]=LEVEL[level]||['—','var(--faint)']

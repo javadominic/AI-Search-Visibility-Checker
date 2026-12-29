@@ -7,7 +7,7 @@ import robots from 'robots-parser'
 import {setTimeout as wait} from 'node:timers/promises'
 import {gunzipSync} from 'node:zlib'
 import {discover,publicPath} from '../skill/scripts/discovery.mjs'
-import {eligible,rank,sourceReport,readPage} from '../skill/scripts/signals.mjs'
+import {eligible,rank,sourceReport,readPage,summarize} from '../skill/scripts/signals.mjs'
 const agents=['OAI-SearchBot','Claude-SearchBot','PerplexityBot']
 export function validate(raw){
  const url=new URL(raw)
@@ -25,7 +25,7 @@ export function prepare({target,mode,limit,groups}){
  if(mode==='github'){
   if(url.hostname!=='github.com'||!/^\/[\w.-]+\/[\w.-]+(?:\/tree\/[\w./-]+)?\/?$/.test(url.pathname))throw Error('Use github.com/owner/repo or its /tree/branch/folder URL.')
   url.pathname=url.pathname.replace(/\/$/,'').replace(/\.git$/,'')
- }else if(mode!=='live')throw Error('Choose a supported input.')
+ }else if(!['live','slop'].includes(mode))throw Error('Choose a supported input.')
  const selected=['SEO','AEO','GEO','SLOP'].filter(k=>!groups||groups.includes(k))
  if(!selected.length)throw Error('Select at least one area.')
  return {target:url.href,mode,limit:mode==='live'?'all':([1,5,10,20,40].includes(limit)?limit:10),groups:selected}
@@ -174,9 +174,34 @@ async function chunk(input,job,signal,progress){
  }
  return {origin,stopped,entries:streaming?[]:entries,maps,warning}
 }
+// Fetch exactly one HTML document and score it. No crawl, no robots.txt, no sitemap,
+// no other pages. Follows same-origin redirects, scores the final document.
+async function slopPage(input,signal,progress){
+ progress('Fetching '+new URL(input.target).pathname)
+ let url=input.target,hops=0
+ const origin=new URL(url).origin
+ const started=Date.now()
+ while(true){
+  const r=await request(new URL(url),signal,4e6)
+  if([301,302,303,307,308].includes(r.status)&&r.headers.location&&hops++<4){
+   const dest=new URL(r.headers.location,r.href)
+   if(!publicPath(dest.href,origin))throw Error('The page redirects outside its host or to an asset. Use the final URL.')
+   url=dest.href
+   continue
+  }
+  if(r.status!==200)throw Error('The page returned HTTP '+r.status+'.')
+  if(!/html/i.test(r.headers['content-type']||''))throw Error('The URL is not an HTML page.')
+  const row=readPage(r.text,url,{status:r.status,ms:Date.now()-started,bytes:r.bytes})
+  for(const v of Object.values(row.results))if(v)v[1]=String(v[1]).slice(0,200)
+  return summarize({target:input.target,mode:'slop',groups:input.groups},[row],'live',
+   ['Fetched one public HTML document. No crawl, no robots.txt and no other pages were read.'],
+   {origin,href:url})
+ }
+}
 export async function run(config,signal,progress=()=>{}){
  const input=prepare(config)
  if(input.mode==='github')return github(input,signal,progress)
+ if(input.mode==='slop')return slopPage(input,signal,progress)
  if(config.batch)return chunk(input,config.batch,signal,progress)
  return discover(input,q=>chunk(input,q.batch,signal,progress),e=>progress(e.message,e.done,e.total))
 }

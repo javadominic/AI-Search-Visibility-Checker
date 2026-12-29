@@ -96,6 +96,7 @@ Level mapping: `0–15` Clean, `16–35` Low, `36–60` Medium, `61–100` High.
 | Entry point | Where | What it does |
 | --- | --- | --- |
 | **Paste text** | New audit → *Paste text* | Runs `analyzeText` in-browser on the pasted copy. Instant, private, no server. |
+| **SLOP check (single page)** | Top nav → *SLOP check* | Enter one URL. The server fetches that one HTML document (same-origin redirects followed, no crawl, no `robots.txt`, no other pages) and returns the SLOP analysis with per-page `slop`/`layout` data. Reports open with the SLOP panel by default. |
 | **Page / site audit** | New audit → *Live URL* | `readPage` scores each crawled page's main text and aggregates with `siteSlop` (worst-first). Surfaces as the SLOP area score and the panel in the report. |
 | **Layout genericity** | Per crawled page (raw HTML) | `scanLayout` applies 21 regex rules (hue gradients, glass blur, emoji-as-icons, hype copy, unverified claims, three-card rows, status badges, …). Feeds the **generic UI layout** and **honest interface claims** checks. |
 | **Image forensics** | — | Not implemented in this version (P2). Text, site, and layout layers ship now. |

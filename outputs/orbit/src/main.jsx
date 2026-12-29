@@ -53,11 +53,11 @@ function Modal({children,close}){
 }
 function Score({score,big=false}){
  if(score==null)return <span className="muted">—</span>
- const color=score>=80?'#1eae78':score>=60?'#f4a323':'#f36b50'
+ const color=score>=80?'var(--green)':score>=60?'var(--amber)':'var(--red)'
  return <div className={'score '+(big?'big':'')}><svg viewBox="0 0 32 32" style={{color}} aria-hidden="true"><circle cx="16" cy="16" r="13" opacity=".16"/><m.circle cx="16" cy="16" r="13" initial={{pathLength:0}} animate={{pathLength:score/100}} transition={{duration:.7,ease:'easeOut'}}/></svg>{score}</div>
 }
 function Badge({r}){
- return <span className="source">{r.input.compare?<><Columns2/>Compare</>:r.mode==='live'?<><Globe/>Live URL</>:r.mode==='text'?<><FileText/>Pasted text</>:<><Github/>GitHub</>}</span>
+ return <span className="source">{r.input.compare?<><Columns2/>Compare</>:r.mode==='live'?<><Globe/>Live URL</>:r.mode==='text'?<><FileText/>Pasted text</>:r.mode==='slop'?<><Search/>SLOP check</>:<><Github/>GitHub</>}</span>
 }
 function Identity({r}){
  const name=title(r)
@@ -92,8 +92,26 @@ function SearchBox({value,change,label}){
 function HistoryView({list,open,action}){
  const [q,set]=state(''),[filter,choose]=state('all')
  return <section className="page"><h1>Audit history</h1><p className="sub">Reports are private to this browser and stored locally.</p>
- <div className="tools"><SearchBox value={q} change={set} label="Search projects"/><select value={filter} onChange={e=>choose(e.target.value)}><option value="all">All sources</option><option value="live">Live URL</option><option value="compare">Compare sites</option><option value="github">GitHub</option><option value="text">Pasted text</option></select></div>
+ <div className="tools"><SearchBox value={q} change={set} label="Search projects"/><select value={filter} onChange={e=>choose(e.target.value)}><option value="all">All sources</option><option value="live">Live URL</option><option value="compare">Compare sites</option><option value="github">GitHub</option><option value="text">Pasted text</option><option value="slop">SLOP check</option></select></div>
  <ResultsList list={list.filter(r=>title(r).toLowerCase().includes(q.toLowerCase())&&(filter==='all'||(r.input.compare?'compare':r.mode)===filter))} open={open} action={action} history/></section>
+}
+function SlopCheck({value,change,run,busy,err,error,field,list,open,action}){
+ const recent=list.filter(r=>r.mode==='slop').slice(0,6)
+ return <section className="page"><h1>SLOP check<span>.</span></h1>
+ <p className="sub">Fetch one page and score its AI-slop risk, generic UI patterns and hidden characters. One document, no crawl, no robots.txt.</p>
+ <form onSubmit={e=>{e.preventDefault();if(!busy)run({mode:'slop',target:value,groups:areas,limit:'all'})}}>
+ <div className="siteInputs"><div className={'url mainUrl '+(err?'invalid':'')}>
+ <Globe/>
+ <input aria-label="Page URL" inputMode="url" ref={field} placeholder="https://example.com/pricing" value={value} spellCheck={false} autoComplete="off" autoCapitalize="off" disabled={busy} onChange={e=>{change(e.target.value);error('')}}/>
+ <button type="submit" className="primary" disabled={busy}>{busy&&<LoaderCircle/>}Check page <ArrowRight/></button>
+ </div></div>
+ {err&&<div className="error" role="alert"><AlertCircle/>{err}</div>}
+ {busy&&<div className="progress" role="status"><LoaderCircle/>{busy}</div>}
+ <p className="hint">The public HTML document is read once and analyzed. Nothing is sent to a third party and no other pages are touched.</p>
+ </form>
+ {recent.length>0&&<section className="wrap recent"><div className="section-title"><h2>Recent SLOP checks</h2></div>
+ <ResultsList list={recent} open={open} action={action} history/></section>}
+ </section>
 }
 function ScoreInfo(){
  return <><h2>How scoring works</h2><p>Each area shows the percentage of evaluated signals that passed, rounded to a whole number. For example, 8 passing observations out of 10 gives 80. Unevaluated areas show a dash.</p>
@@ -144,9 +162,10 @@ function ReportBody({report:root,action,back,previous,update,multi}){
  </section>
 }
 function SiteReport({r,action,previous,peers,tab,setTab}){
- const [group,setGroup]=state(r.mode==='text'?'SLOP':'All'),[marked,setMarked]=stored('marks-'+r.id,[])
+ const isSlopMode=r.mode==='text'||r.mode==='slop'
+ const [group,setGroup]=state(isSlopMode?'SLOP':'All'),[marked,setMarked]=stored('marks-'+r.id,[])
  const [expanded,setExpanded]=state([])
- const showSlop=group==='SLOP'||r.mode==='text'
+ const showSlop=group==='SLOP'||isSlopMode
  const source=r.mode==='github',units=source?'files':'pages'
  const checks=r.checks.filter(x=>group==='All'||x.group===group)
  const changes=checks.filter(x=>x.misses.length)
@@ -187,7 +206,7 @@ function IntroLoader({done}){
  return <m.div className="intro-loader" aria-hidden="true" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0,scale:1.06}} transition={{duration:.45,ease:[.22,1,.36,1]}}>
   <div className="intro-stack">
    <m.svg className="intro-mark" viewBox="0 0 40 40" initial={{rotate:-35,scale:.86,opacity:0}} animate={{rotate:0,scale:1,opacity:1}} transition={{duration:.75,ease:[.22,1,.36,1]}}>
-    <g fill="none" stroke="#ff5c28" strokeWidth="3.4" strokeLinecap="round" transform="rotate(-42 20 20)">
+    <g fill="none" stroke="var(--accent)" strokeWidth="3.4" strokeLinecap="round" transform="rotate(-42 20 20)">
      {[17.7,14,9].map((ry,i)=><m.ellipse key={ry} cx="20" cy="20" rx="18" ry={ry} initial={{pathLength:0,opacity:.25}} animate={{pathLength:1,opacity:1}} transition={{duration:.55,delay:.1+i*.14,ease:[.22,1,.36,1]}}/>)}
     </g>
    </m.svg>
@@ -201,7 +220,7 @@ function App(){
  const [draft]=state(()=>draftSites(window.location.hash))
  const [source,setSource]=state(()=>draft.length>1||['#compare','#keyword'].includes(location.hash)?'compare':location.hash==='#github'?'github':'live')
  const compare=source==='compare',mode=compare?'live':source
- const [values,edit]=state({live:draft[0]||'',github:'',text:''}),[limit,setLimit]=state(10),[groups,setGroups]=state(areas)
+ const [values,edit]=state({live:draft[0]||'',github:'',text:'',slop:''}),[limit,setLimit]=state(10),[groups,setGroups]=state(areas)
  const [rows,setRows]=state(()=>draft.length>1?draft.slice(1).map(row):[row('')]),[extra,setExtra]=state('')
  const [waiting,setWaiting]=state(false)
  const [options,setOptions]=state(()=>location.hash==='#keyword'?{...defaults,scope:'keyword'}:defaults)
@@ -244,8 +263,12 @@ function App(){
    const result=textReport(input.target);result.id=crypto.randomUUID()
    save(prev=>[result,...prev].slice(0,40));setReport(result);window.scrollTo(0,0);return
   }
-  if(!input.target.trim()){error(input.mode==='live'?'Enter a public website URL.':'Enter a GitHub repository URL.');field.current?.focus();return}
-  navigate('New audit');settings(false);error('')
+  if(!input.target.trim()){error(input.mode==='slop'?'Enter the page URL to check.':'Enter a public website URL.');field.current?.focus();return}
+  if(input.mode!=='slop')return
+  try{new URL(input.target.includes('://')?input.target:'https://'+input.target)}catch{error('Enter a valid page URL.');return}
+  settings(false);error('')
+  if(input.mode==='slop')go('SLOP check')
+  else navigate('New audit')
   const abort=new AbortController();controller.current=abort
   status({message:'Starting the audit'})
   try{
@@ -261,7 +284,9 @@ function App(){
  function action(a,r){
   if(a==='View report')open(r)
   if(a==='scores')show('scores')
-  if(a==='Run again'&&!busy){const i=r.input;setOptions({...defaults,scope:i.scope||'full',size:i.size||20,seconds:i.seconds||0,phrases:i.phrases||(i.keyword?[i.keyword]:[]),observations:i.observations||(i.snapshot?[i.snapshot]:[]),settings:i.settings||defaults.settings});switchMode(i.compare?'compare':i.mode);edit({...values,[i.mode]:i.target});setLimit(i.mode==='github'?i.limit:10);setRows(i.compare?(i.others||'').split(/[\s,]+/).filter(Boolean).map(row):[row('')]);setExtra(i.extra||'');setGroups(i.groups);run({...i,scope:i.scope||'full'})}
+  if(a==='Run again'&&!busy){const i=r.input
+   if(i.mode==='slop'||i.mode==='text'){edit({...values,[i.mode]:i.target});setGroups(i.groups||['SLOP']);run(i);return}
+   setOptions({...defaults,scope:i.scope||'full',size:i.size||20,seconds:i.seconds||0,phrases:i.phrases||(i.keyword?[i.keyword]:[]),observations:i.observations||(i.snapshot?[i.snapshot]:[]),settings:i.settings||defaults.settings});switchMode(i.compare?'compare':i.mode);edit({...values,[i.mode]:i.target});setLimit(i.mode==='github'?i.limit:10);setRows(i.compare?(i.others||'').split(/[\s,]+/).filter(Boolean).map(row):[row('')]);setExtra(i.extra||'');setGroups(i.groups);run({...i,scope:i.scope||'full'})}
   if(a==='Remove'){prompt(r);show('remove')}
   if(a==='Export JSON'){
    const el=document.createElement('a');el.download='arviq-visibility-'+title(r).replace(/[^a-z0-9.-]/gi,'-')+'.json'
@@ -275,13 +300,13 @@ function App(){
  <div className="app">
  <header><div className="wrap bar">
  <button className="brand" onClick={()=>navigate('New audit')}><img src="/mark.svg" alt=""/><span>AI Search Visibility Checker <small className="brand-sub">| Arviq</small></span></button>
- <nav>{[[ScanLine,'New audit'],[History,'History'],[BookOpen,'Check library']].map(([Icon,t])=><button key={t} className={active===t?'active':''} onClick={()=>navigate(t)} disabled={!!busy}><Icon/>{t}{active===t&&<m.i layoutId="navline"/>}</button>)}</nav>
+ <nav>{[[ScanLine,'New audit'],[Search,'SLOP check'],[History,'History'],[BookOpen,'Check library']].map(([Icon,t])=><button key={t} className={active===t?'active':''} onClick={()=>navigate(t)} disabled={!!busy}><Icon/>{t}{active===t&&<m.i layoutId="navline"/>}</button>)}</nav>
  <div className="right"><button className="icon" aria-label="Toggle color theme" onClick={()=>toggle(!dark)}>{dark?<Sun/>:<Moon/>}</button><button className="outline install" onClick={()=>show('install')}><Terminal/> Install skill <ArrowUpRight/></button></div>
  </div></header>
  {warning&&<div className="notice wrap">{warning}</div>}
  <main>
  <AnimatePresence mode="wait" initial={false}>
- {report?<m.div className="wrap" key={report.id} {...shift}><Report report={report} update={snapshots=>{const next={...report,snapshots};setReport(next);save(h=>h.map(r=>r.id===next.id?next:r))}} back={()=>navigate(page)} action={action} previous={list.find(p=>p.input.target===report.input.target&&p.date<report.date&&p.mode===report.mode&&p.input.scope===report.input.scope&&p.input.keyword===report.input.keyword)}/></m.div>:page==='History'?<m.div key="history" className="wrap" {...shift}><HistoryView list={list} open={open} action={action}/></m.div>:page==='Check library'?<m.div key="lib" className="wrap" {...shift}><Library install={()=>show('install')}/></m.div>:
+ {report?<m.div className="wrap" key={report.id} {...shift}><Report report={report} update={snapshots=>{const next={...report,snapshots};setReport(next);save(h=>h.map(r=>r.id===next.id?next:r))}} back={()=>navigate(page)} action={action} previous={list.find(p=>p.input.target===report.input.target&&p.date<report.date&&p.mode===report.mode&&p.input.scope===report.input.scope&&p.input.keyword===report.input.keyword)}/></m.div>:page==='History'?<m.div key="history" className="wrap" {...shift}><HistoryView list={list} open={open} action={action}/></m.div>:page==='SLOP check'?<m.div key="slop" className="wrap" {...shift}><SlopCheck value={values.slop} change={v=>edit({...values,slop:v})} run={run} busy={busy?.message} err={err} error={error} field={field} list={list} open={open} action={action}/></m.div>:page==='Check library'?<m.div key="lib" className="wrap" {...shift}><Library install={()=>show('install')}/></m.div>:
  <m.div key="home" {...shift}>
  <section className="hero"><div className={'wrap stage '+(compare?'expand':mode==='live'&&values.live.trim()?'typing':'')}>
  <Sculpture busy={!!busy}/>
