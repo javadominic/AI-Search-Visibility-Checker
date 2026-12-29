@@ -1,6 +1,6 @@
 # Arviq — AI Search Visibility Checker (repo)
 
-Working repository for the [AI Search Visibility Checker](https://github.com/javadominic/AI-Search-Visibility-Checker) by Arviq Digital Solution: SEO / AEO / GEO audit tool, IDE skill, and local scratch space for audits against live sites.
+Working repository for the [AI Search Visibility Checker](https://github.com/javadominic/AI-Search-Visibility-Checker) by Arviq Digital Solution: SEO / AEO / GEO / AI-slop audit tool, IDE skill, and local scratch space for audits against live sites.
 
 ## Layout
 
@@ -8,6 +8,8 @@ Working repository for the [AI Search Visibility Checker](https://github.com/jav
 | --- | --- |
 | `outputs/orbit/` | The web app (source of truth). React + Vite + Node 22. Docs: [`outputs/orbit/README.md`](outputs/orbit/README.md). |
 | `outputs/orbit/skill/` | The IDE skill package (search-visibility) and its source scripts. |
+| `outputs/orbit/skill/scripts/slop.mjs` | The AI-slop engine: 5-dimension 0–100 scorer, language gate, layout scanner, and site aggregator. Pure — no Node, no network. |
+| `outputs/orbit/tests/slop.test.mjs` | 9 tests for the slop engine (reference verdicts, human vs. LLM text, language gate, invisible chars, site aggregation, layout signals). |
 | `outputs/search-visibility/` | Staging copy of the skill used to build the distributable ZIP. |
 | `outputs/search-ci.py` | Dependency-free prototype CI checker for built HTML. Docs: [`outputs/README-search-ci.md`](outputs/README-search-ci.md). |
 | `work/` | **Not in git** — local scratch: audit evidence, screenshots, runtimes. |

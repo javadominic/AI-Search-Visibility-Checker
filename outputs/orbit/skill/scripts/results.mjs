@@ -20,7 +20,13 @@ const definitions=[
  ['GEO','sources','Supporting sources','For factual claims, cite the relevant primary source next to the claim.','Check the link and verify the claim, publication date and scope.'],
  ['GEO','date','Explicit dates','Show a meaningful publication, review or event date when time matters.','Confirm the visible date agrees with the underlying event or change.'],
  ['GEO','social','Sharing metadata','Add an Open Graph title and image with a public URL in the shared layout.','Refresh the social preview and verify that the image loads.'],
- ['GEO','bots','AI search access','Review crawler instructions against the publisher’s choices. Keep training policy separate.','Inspect the robots groups and, if available, confirm delivery in server logs.']
+ ['GEO','bots','AI search access','Review crawler instructions against the publisher’s choices. Keep training policy separate.','Inspect the robots groups and, if available, confirm delivery in server logs.'],
+ ['SLOP','text','AI-slop copy risk','Rewrite padded copy with specific facts, named examples and concrete numbers. Remove generic buzzwords.','Reread the page in isolation. It should survive with the adjectives and buzzwords taken out.'],
+ ['SLOP','vocab','Slop vocabulary','Cut repeated marketing verbs and buzzwords. Keep only terms that carry a real, specific claim.','Search the page for each flagged word. Replace it with a plain description or remove it.'],
+ ['SLOP','phrases','Cliché phrases','Replace formulaic openers, fillers and platitude closings with direct, specific statements.','Read the flagged phrases in context. Each should say something the page could not say otherwise.'],
+ ['SLOP','invisible','Invisible characters','Remove zero-width, BOM and non-breaking space artifacts, usually pasted from a generator or CMS editor.','Reopen the source and search for the flagged characters. The visible page is unchanged after cleanup.'],
+ ['SLOP','layout','Generic UI layout','Replace generic visual patterns with intentional ones. Keep motion subtle, glows rare and status labels honest.','Compare the flagged pattern against the surrounding design. Remove it or replace it with a specific alternative.'],
+ ['SLOP','ui','Honest interface claims','State only claims you can verify, with the basis and date. Remove emoji-as-icons and self-assigned badges.','Open the interface. Each remaining claim has a visible source or link and the UI has no decorative emoji.']
 ]
 export const rules=definitions.map(([group,key,title,fix,verify])=>({group,key,title,fix,verify}))
 export function summarize(input,units,mode,limits=[],meta={}){

@@ -26,7 +26,7 @@ export function prepare({target,mode,limit,groups}){
   if(url.hostname!=='github.com'||!/^\/[\w.-]+\/[\w.-]+(?:\/tree\/[\w./-]+)?\/?$/.test(url.pathname))throw Error('Use github.com/owner/repo or its /tree/branch/folder URL.')
   url.pathname=url.pathname.replace(/\/$/,'').replace(/\.git$/,'')
  }else if(mode!=='live')throw Error('Choose a supported input.')
- const selected=['SEO','AEO','GEO'].filter(k=>!groups||groups.includes(k))
+ const selected=['SEO','AEO','GEO','SLOP'].filter(k=>!groups||groups.includes(k))
  if(!selected.length)throw Error('Select at least one area.')
  return {target:url.href,mode,limit:mode==='live'?'all':([1,5,10,20,40].includes(limit)?limit:10),groups:selected}
 }

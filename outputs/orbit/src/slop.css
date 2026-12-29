@@ -1,0 +1,37 @@
+/* AI-slop panel. One accent, quiet chrome, no motion beyond a single ring draw. */
+.slop{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px;margin:22px 0}
+.slopTop{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.slopRing{position:relative;flex-shrink:0}
+.slopRing svg{width:64px;height:64px;transform:rotate(-90deg);fill:none}
+.slopRing circle{stroke:var(--faint);stroke-width:2.6}
+.slopRing circle:nth-child(2){stroke:currentColor;stroke-linecap:round}
+.slopRingText{position:absolute;inset:0;display:grid;place-content:center;gap:1px;text-align:center}
+.slopRingText b{font-size:19px;font-weight:650;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+.slopRingText small{font-size:11px;font-weight:560;color:currentColor;letter-spacing:.02em}
+.slopIntro{min-width:0}
+.slopIntro h3{margin:0 0 6px;font-size:17px;font-weight:640;letter-spacing:-.02em}
+.slopIntro p{margin:0;font-size:13px;color:var(--muted);line-height:1.5}
+.slopNote{font-size:12px!important;color:var(--faint)!important}
+.slopWorst{margin-top:8px!important;font-family:ui-monospace,'SFMono-Regular',Consolas,monospace;font-size:11.5px!important}
+.slopBars{margin:22px 0 4px;display:grid;gap:14px}
+.slopBarHead{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--body)}
+.slopBarHead b{font-weight:620;font-variant-numeric:tabular-nums}
+.slopBarHead b small{font-size:10.5px;color:var(--faint);font-weight:500}
+.slopBarTrack{height:5px;background:var(--track);border-radius:99px;margin:5px 0 4px;overflow:hidden}
+.slopBarTrack i{display:block;height:100%;background:var(--accent);border-radius:inherit}
+.slopBar em{font-style:normal;font-size:11.5px;color:var(--muted);display:block}
+.slopBlocks{margin-top:20px;display:grid;gap:15px}
+.slopBlock h4{margin:0 0 7px;font-size:11px;font-weight:640;letter-spacing:.03em;text-transform:uppercase;color:var(--faint)}
+.slopChips{display:flex;flex-wrap:wrap;gap:6px}
+.slopChips span{font-size:12px;background:var(--chip);border-radius:6px;padding:4px 8px;color:var(--body);font-weight:500;font-variant-numeric:tabular-nums}
+.slopStats{margin:0;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.slopEmpty{margin:14px 0 0;font-size:13px;color:var(--muted)}
+
+@media(max-width:420px){
+.slop{padding:16px}
+.slopRing svg{width:56px;height:56px}
+.slopRingText b{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){
+.slopRing circle:nth-child(2){transition:none!important}
+}

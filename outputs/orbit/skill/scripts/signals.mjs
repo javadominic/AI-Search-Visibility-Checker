@@ -2,7 +2,9 @@
 import {inspect} from './page.mjs'
 import {load} from 'cheerio'
 import {summarize} from './results.mjs'
+import {analyzeText,siteSlop,scanLayout} from './slop.mjs'
 export {rules,summarize,liveReport} from './results.mjs'
+export {analyzeText,siteSlop,scanLayout} from './slop.mjs'
 export function readPage(html,href,info={}){
  const p=inspect(html,href),$=load(html)
  $('script,style,nav,footer,template,[hidden]').remove()
@@ -13,6 +15,18 @@ export function readPage(html,href,info={}){
  const repeat=parts.length>1&&(parts.at(-1)===parts.at(-2)||parts.length>2&&parts.at(-1).startsWith(parts.at(-2)+' '))
  const pub=p.entities.filter(e=>/Organization|Business|Service|Person|Corporation|Store|WebSite/.test(e.type)&&e.label).map(e=>e.label)
  const dates=[...p.dates,...$('meta[property="article:published_time"],meta[property="article:modified_time"]').toArray().map(e=>$(e).attr('content')).filter(Boolean)]
+ // Slop signals: score the main text and scan the raw layout for generic UI tells.
+ const mainText=body.text()
+ const slop=analyzeText(mainText)
+ const layout=scanLayout(html)
+ const slopOut={score:slop.score,level:slop.level,lang:slop.lang,partial:slop.partial,short:slop.short,
+  stats:slop.stats,bonus:slop.bonus,dims:slop.dimensions.map(d=>({name:d.name,score:d.score,note:(d.details||[]).slice(0,2)})),
+  wordCounts:(slop.wordCounts||[]).slice(0,8),phraseList:(slop.phraseList||[]).slice(0,12),
+  findings:(slop.findings||[]).slice(0,10),invisible:(slop.invisible||[]).slice(0,6)}
+ const hardLayout=(layout||[]).filter(l=>l.sev!=='low')
+ const uiBad=(layout||[]).filter(l=>['unverified-claim','emoji-icon','sparkle-ai','status-badge','hype-copy'].includes(l.id)&&l.sev!=='low')
+ const strongWords=(slop.wordCounts||[]).filter(w=>w.tier<=2)
+ const topNote=slop.findings?.[0]?.why||''
  const blocked=info.blocked
  const result={
  title:[p.titles.length===1&&!!t&&!repeat,t||'No title in HTML'],
@@ -33,13 +47,20 @@ export function readPage(html,href,info={}){
  sources:evidence(p.sources.map(h=>new URL(h).hostname),'No external reference in main text'),
  date:evidence(dates,'No machine-readable date found'),
  social:[!!(p.openGraph.title[0]&&p.openGraph.image[0]),p.openGraph.image.length+' OG images · '+p.openGraph.title.length+' OG titles'],
- bots:blocked?[!blocked.length,blocked.length?'Restricted for '+blocked.join(', '):'Search agents allowed by robots policy']:null
+ bots:blocked?[!blocked.length,blocked.length?'Restricted for '+blocked.join(', '):'Search agents allowed by robots policy']:null,
+ text:slop.short?null:[slop.level==='clean'||slop.level==='low',slop.short?'':slop.level+' slop risk · score '+slop.score+(slop.partial?' · cross-language (universal signals)':'')+(topNote?' · '+topNote:'')],
+ vocab:slop.short?null:[!strongWords.length,strongWords.length?strongWords.slice(0,5).map(w=>'"'+w.word+'"').join(', '):'No strong buzzwords detected'],
+ phrases:slop.short?null:[!(slop.phraseList||[]).length,(slop.phraseList||[]).slice(0,5).map(h=>'"'+h.phrase+'"').join(', ')||'No cliché phrases detected'],
+ invisible:[!(slop.invisible||[]).some(x=>x.severity==='critical'),(slop.invisible||[]).filter(x=>x.severity==='critical').map(x=>x.label+' ×'+x.count).join(', ')||'No hidden characters'],
+ layout:[!hardLayout.length,hardLayout.length?hardLayout.map(l=>l.msg+' ('+l.count+')').slice(0,3).join(', '):'No generic layout patterns'],
+ ui:[!uiBad.length,uiBad.length?uiBad.map(l=>l.msg).slice(0,3).join(', '):'No generic interface claims']
  }
  // Save a bounded outline for the local content planner, never full body copy.
  const sections=body.find('h2,h3').toArray().map(n=>$(n).text().replace(/\s+/g,' ').trim().slice(0,100)).filter(Boolean)
  const content={heading:(p.h1[0]||'').slice(0,120),sections:[...new Set(sections)].slice(0,10),
   lead:!!body.find('p').first().text().trim(),chars:p.chars,questionCount:p.questions.length}
- return {path:new URL(href).pathname,href,title:t,content,results:result,links:p.links,...info}
+ // Attach bounded slop data for site aggregation. Keep it small: no full copy, no raw layout rules.
+ return {path:new URL(href).pathname,href,title:t,content,results:result,links:p.links,slop:slopOut,layout:hardLayout,...info}
 }
 const patterns={
  title:/<title\b|\b(title|generateMetadata|useHead)\s*[:=(]|\btitle\s*:/i,

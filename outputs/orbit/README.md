@@ -1,18 +1,21 @@
 # AI Search Visibility Checker | Arviq
 
-A web-based **SEO, AEO, and GEO** visibility audit tool built by [Arviq Digital Solution](https://www.arviqdigitalsolution.live).
+A web-based **SEO, AEO, GEO, and AI-slop (SLOP)** visibility audit tool built by [Arviq Digital Solution](https://www.arviqdigitalsolution.live).
 
-Run up to 22 automated checks on any **live public URL** or **public GitHub repository** to review technical and content signals. An audit score cannot establish actual search position or AI citations.
+Run up to 28 automated checks on any **live public URL**, **public GitHub repository**, or **pasted text** to review technical, content, and generated-copy signals. An audit score cannot establish actual search position or AI citations.
 
 ## Features
 
-- **22 Automated Checks** across three areas:
+- **28 Automated Checks** across four areas:
   - **SEO (10 checks):** Title, meta description, canonical URL, HTML `lang`, mobile zoom, indexing controls, image `alt` attributes, internal links, unique page titles, and XML sitemap discovery.
   - **AEO (6 checks):** Main H1 heading, readable initial-HTML text, H2/H3 section structure, question/summary answers, snippet eligibility, and scannable tables/lists.
   - **GEO (6 checks):** Structured data (JSON-LD, Microdata, RDFa), identifiable publisher/author, external primary sources, explicit dates, Open Graph metadata, and AI search crawler access (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`).
-- **Two Audit Modes:**
+  - **SLOP (6 checks):** AI-slop copy risk, slop vocabulary, cliché phrases, invisible characters, generic UI layout, and honest interface claims. See [AI-slop detection](#ai-slop-detection-slop) below.
+- **Four Audit Modes:**
   - **Live URL:** Crawls discoverable public HTML pages without a fixed page count, checking response timings, `robots.txt`, and sitemaps.
   - **GitHub Repo:** Inspects eligible public web source files without executing repository code.
+  - **Compare:** Side-by-side pass rates across competitor domains.
+  - **Paste text:** Instant, fully local AI-slop check on pasted copy — no crawl, no network request.
 - **Browser-Private History:** Audit reports and review checkboxes stay in each user's browser (`localStorage`).
 - **Export & Print:** Export full JSON reports or print/save as PDF.
 - **IDE Skill:** Downloadable `search-visibility.zip` skill for deeper Lighthouse, CrUX, and browser-rendered audits in Codex, Claude Code, GitHub Copilot, or Cursor.
@@ -72,6 +75,34 @@ The comparison history and JSON export include selected phrases, imported observ
 
 For large sites browser memory and storage quotas still apply. Use JSON export for archival copies. The site report covers detected HTML and is not an index count.
 
+
+## AI-slop detection (SLOP)
+
+The app detects **AI-slop** — generic, formulaic generated copy and UI patterns — across four entry points, all computed **locally in the browser or the audit pipeline** with a deterministic engine (no model, no network call, no extra dependency). The engine is `skill/scripts/slop.mjs`; keep all tuning (word tiers, cliché lists, curves, language gate, layout rules) in that one file.
+
+**How it scores.** `analyzeText` rates a text on five weighted dimensions (Vocabulary, Cliché phrases, Structure, Diversity, Substance — 0–20 each) plus transparent bonuses, capped at 100:
+
+- **Slop vocabulary** — curated three-tier word weights (strong/medium/light), clamped per word count.
+- **Cliché phrases** — a curated list of ~140 openers, fillers, authority claims, buzzwords and platitude endings, matched non-overlapping and scored by density on a curve.
+- **Structure** — uniform sentence length, transition-word openers, em-dash and bullet density (universal, any language).
+- **Vocabulary diversity** — TTR, rolling 3-gram repetition and intensifier load.
+- **Content substance** — absence of concrete numbers/dates/names/links, vague subjects, platitude endings.
+- **Bonuses** — combo (heavy vocab + phrases), invisible characters, and a B-lite rhythm tell (uniform sentence length + low bigram entropy).
+
+Level mapping: `0–15` Clean, `16–35` Low, `36–60` Medium, `61–100` High. A language gate keeps the English-tuned word/phrase lists from firing on non-English text; universal signals still apply, and partial results are labeled. Invisible/zero-width characters are detected in any language.
+
+**The four entry points.**
+
+| Entry point | Where | What it does |
+| --- | --- | --- |
+| **Paste text** | New audit → *Paste text* | Runs `analyzeText` in-browser on the pasted copy. Instant, private, no server. |
+| **Page / site audit** | New audit → *Live URL* | `readPage` scores each crawled page's main text and aggregates with `siteSlop` (worst-first). Surfaces as the SLOP area score and the panel in the report. |
+| **Layout genericity** | Per crawled page (raw HTML) | `scanLayout` applies 21 regex rules (hue gradients, glass blur, emoji-as-icons, hype copy, unverified claims, three-card rows, status badges, …). Feeds the **generic UI layout** and **honest interface claims** checks. |
+| **Image forensics** | — | Not implemented in this version (P2). Text, site, and layout layers ship now. |
+
+**Where it shows up.** A new **SLOP** area appears in the audit areas, the report header score, the "How scoring works" guide, and the check library. Selecting the SLOP group in a report (or any paste-text audit) renders the `SlopPanel`: an overall ring + five dimension bars + buzzword/phrase/invisible-character chips + the top generic-UI findings. Each page also carries compact `slop` and `layout` fields for site-level aggregation.
+
+**Design notes.** The panel follows the app's existing quiet-chrome conventions (one accent color, no emoji-as-icons, reduced-motion respected). Signals only — a SLOP score is a diagnostic of genericity, never an authorship claim.
 
 ## Repair and content guidance
 
